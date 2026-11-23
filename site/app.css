@@ -345,6 +345,3 @@ html.story-snap{scroll-snap-type:y mandatory}
 .strengths b{font:500 20px/1.15 var(--display)}
 .strengths span{font-size:15px;color:var(--graphite);max-width:62ch}
 
-/* spookee: a side game, at the very end of Profile. Same button as Résumé, one small line under it (3 Nov) */
-.spk{margin:64px 0 0;display:grid;gap:8px;justify-items:start}
-.spk p{margin:0;font-size:13px;color:var(--graphite);max-width:36ch}
