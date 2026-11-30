@@ -121,7 +121,17 @@ design/concepts.html  seven low-fi motion concepts (reference only)
 design/archive/     retired directions and branches (may not render; their shared files were replaced)
 design/notes/       HANDOFF, first-visitor navigation test, design-grade report
 .claude/skills/design-grade/  grading rubric
+thrive/             unlisted Thrive tool (peterhua.fyi/thrive/): never link it from the site
 ```
+
+## Thrive (peterhua.fyi/thrive/, unlisted)
+
+Peter's customer-insights tool for the DoDance team (Nov 30, 2026). Not part of the portfolio: never link it, never list it, keep `noindex`. Its own design system (Thrive green notebook: Fraunces / IBM Plex), so the portfolio's hard rules above do not apply to it, except rule 9 (no explainer text).
+
+- **Everything in `thrive/data/` is encrypted.** The repo is public. Transcripts (`data/t/*.enc`) and the analysis (`data/analysis.enc`) are AES-256-GCM with a key derived from the team passphrase (PBKDF2-SHA256, 600k iterations, salt in `data/meta.json`). Never commit plaintext transcripts, quotes or the passphrase anywhere in this repo, including commit messages.
+- **Adding transcripts:** on the page (needs a fine-grained GitHub token with contents write on this repo, stored only in that browser), or in chat: `THRIVE_PASS=… python3 thrive/tools/vault.py add file.txt --title … --who … --date …`.
+- **Analysis happens in chat with Claude, not on the page.** Workflow: `vault.py dump /tmp/dump.json` → read every transcript → code verbatim excerpts against the codebook (ids `t1…`), sentiment −1/0/1, per-interview `summary`, project `synthesis` with `[Q1]` citations mapped to `{i: transcript id, x: excerpt index}`, optional `notes` → `vault.py publish analysis.json` (refuses non-verbatim excerpts) → commit and push. The page computes all counts from the coding.
+- Analysis JSON: `{project, codebook:[{id,name,definition,include,exclude}], interviews:{<id>:{title,who,date,words,summary,excerpts:[{t,th:[ids],s}]}}, synthesis:{md,quotes:{Q1:{i,x}}}, notes}`.
 
 ## Working agreement
 
