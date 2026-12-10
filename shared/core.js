@@ -36,7 +36,25 @@ const DATA={
               ["Strong relationships","Authenticity, reciprocal, warm",["The first time I felt a genuine hug in my life... came from my grandma... There was just something about it that made me want to cry... it is just so different."]]]},
             {t:"Conflicts with adapting to AI",codes:[
               ["Improving","Being useful, freeing up cognitive space, benefiting life",["Creatives are very, very anti AI... instant backlash... But the people who are actually like making the models... they’re making this because they genuinely want to make people’s lives easier; I see... AI... as a collaborative tool for creativity."]],
-              ["Degrading","Reducing creativity, intelligence, and ingenuity",["I feel like people will get dumber as AI, like, advances.","I feel like people are becoming overly reliant on it... We’re just gonna forget how to do things ourselves."]]]}]},
+              ["Degrading","Reducing creativity, intelligence, and ingenuity",["I feel like people will get dumber as AI, like, advances.","I feel like people are becoming overly reliant on it... We’re just gonna forget how to do things ourselves.","Younger kids should not have access to AI. Not how kids should learn to grow up, because, like, they’re gonna be dumb in college… would you really want that person to, like, be a doctor?"]]]}],
+          /* Interactive codebook. From the paper's Results: word counts across the 7 interviews, and the participants the paper names for each code
+             (quoted = their words are the exemplar; raised = the paper says they mentioned it). Codes the paper doesn't attribute have no entry. */
+          codebook:{
+            words:[["“tool”",9,["Utility","Dependence","Habit formation","Lack of awareness of time","Contrasts between in-person and digital connection"]],
+              ["“essential” / “need”",14,["Utility","Dependence"]],
+              ["“scroll” / “scrolling”",13,["Habit formation","Lack of awareness of time"]],
+              ["“time”",35,["Habit formation","Lack of awareness of time"]],
+              ["“face to face” / “in person”",15,["Contrasts between in-person and digital connection"]],
+              ["“text” / “message”",30,["Contrasts between in-person and digital connection"]],
+              ["“friends”",40,["Strong relationships"]],
+              ["“family” / “parents” / relatives",22,["Strong relationships"]],
+              ["“talk” / “conversation”",28,["Strong relationships"]],
+              ["“AI” · helpful",20,["Improving"],"pos"],
+              ["“AI” · harmful",28,["Degrading"],"neg"]],
+            people:{"Utility":{2:"quoted",5:"quoted"},"Dependence":{5:"quoted",6:"quoted"},
+              "Strong relationships":{1:"quoted",5:"quoted",2:"raised",3:"raised",4:"raised",6:"raised",7:"raised"},
+              "Improving":{7:"quoted",2:"raised",3:"raised"},"Degrading":{1:"quoted",5:"quoted",6:"quoted"}},
+            n:7}},
         {h:"Findings",p:["Technology that Gen Z utilized consisted of AI, social media, and software."],
           split:[["Led to beneficial outcomes",["Mindful use","Purposeful use","Social use"]],["Led to negative outcomes in subjective well-being",["Lack of awareness","Social comparison","Degraded critical thinking skills"]]]},
         {h:"Outcome",p:["This study extended existing literature on tech use, grounded in modern constructs such as AI. Some individuals felt lonely, some felt stuck, and this study sought to explain why users felt this way and how to counteract these stressors.",
@@ -272,6 +290,31 @@ const treeHTML=T=>`<div class="c-tree">${T.map(t=>`<div class="t-br"><b>${esc(t.
   document.addEventListener("pointermove",e=>{const n=e.target.closest&&e.target.closest("[data-tip]");n?show(n.dataset.tip,e.clientX,e.clientY):hide()});
   document.addEventListener("focusin",e=>{const n=e.target.closest&&e.target.closest("[data-tip]");if(n){const r=n.getBoundingClientRect();show(n.dataset.tip,r.left,r.bottom)}else hide()});
   document.addEventListener("focusout",hide);})();
+/* ---------- interactive codebook (Technology and well-being study). Same chart standard: real data, tooltip + keyboard on every mark, Show data. ---------- */
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function codebookHTML(b){
+  const C=b.codebook,codes=[];b.themes.forEach((th,ti)=>th.codes.forEach(([c,d,qs])=>codes.push({c,d,qs,th:th.t,ti})));
+  const max=Math.ceil(Math.max(...C.words.map(w=>w[1]))/10)*10,ticks=[];for(let v=0;v<=max;v+=10)ticks.push(v);
+  const who=c=>C.people[c]||null;
+  const idx=b.themes.map((th,ti)=>`<div class="cbk-g" role="none"><p class="cbk-th" role="none">${esc(th.t)}</p>${th.codes.map(([c])=>`<button type="button" role="tab" class="cbk-tab" id="cbk-t-${slug(c)}" data-code="${esc(c)}" aria-controls="cbk-panel" aria-selected="false" tabindex="-1">${esc(c)}</button>`).join("")}</div>`).join("");
+  const panels=codes.map(o=>{const W=who(o.c);
+    const ppl=W?`<div class="cbk-ppl"><p class="v-t">Participants</p><div class="cbk-sq">${Array.from({length:C.n},(_,i)=>{const s=W[i+1];return `<span class="cbk-p${s?" on":""}"${tipA(`Participant ${i+1}: ${s==="quoted"?"quoted":s==="raised"?"raised it":"not named for this code"}`)}><i></i>P${i+1}</span>`}).join("")}<b>${Object.keys(W).length}/${C.n}</b></div></div>`:"";
+    const qs=o.qs.flatMap(q=>q.split("; ")).map(q=>`<blockquote>“${esc(q.replace(/^“|”$/g,""))}”</blockquote>`).join("");
+    return `<div class="cbk-pane" data-code="${esc(o.c)}" hidden><h3>${esc(o.c)}</h3><p class="cbk-def">${esc(o.d)}</p>${qs}${ppl}</div>`}).join("");
+  const rows=C.words.map(([w,v,cs,tone],k)=>`<div class="cbk-row" data-codes="${esc(cs.join("|"))}"><span class="cbk-w">${esc(w)}</span><span class="cbk-track"><span class="cbk-bar${tone?" "+tone:""}" style="width:${(v/max*100).toFixed(2)}%" data-k="${k}" role="button" tabindex="0" data-tip="${esc(`${w}: ${v} mentions · ${cs.length>2?"Technology as a tool":cs.join(", ")}`)}" aria-label="${esc(`${w}: ${v} mentions. Show ${cs[0]}`)}"></span></span><span class="cbk-v">${v}</span></div>`).join("");
+  const axis=`<div class="cbk-row cbk-ax" aria-hidden="true"><span></span><span class="cbk-track">${ticks.map(v=>`<i style="left:${v/max*100}%">${v}</i>`).join("")}</span><span></span></div>`;
+  const tbl=`<details class="c-data"><summary>Show data</summary><div class="c-tbl-w"><table class="c-tbl"><caption>Codebook: themes, codes, participants named in the paper, and words counted</caption><thead><tr><th scope="col">Theme</th><th scope="col">Code</th><th scope="col">Definition</th><th scope="col">Participants</th><th scope="col">Words counted</th></tr></thead><tbody>${codes.map(o=>{const W=who(o.c);return `<tr><td>${esc(o.th)}</td><td>${esc(o.c)}</td><td>${esc(o.d)}</td><td>${W?Object.entries(W).sort((a,b)=>a[0]-b[0]).map(([p,s])=>`P${p} (${s})`).join(", "):"Not named"}</td><td>${C.words.filter(w=>w[2].includes(o.c)).map(w=>`${esc(w[0])} ${w[1]}`).join("; ")}</td></tr>`}).join("")}</tbody></table></div></details>`;
+  return `<div class="cbk" data-cbk><div class="cbk-top"><div class="cbk-idx" role="tablist" aria-orientation="vertical" aria-label="Codes">${idx}</div><div class="cbk-panel" id="cbk-panel" role="tabpanel" tabindex="0">${panels}</div></div>
+  <div class="cbk-words"><p class="v-t">Words counted across all ${C.n} interviews</p><div class="cbk-chart" role="group" aria-label="Word counts: ${esc(C.words.map(w=>`${w[0]} ${w[1]}`).join(", "))}">${rows}${axis}</div></div>${tbl}</div>`;
+}
+function wireCodebook(root){root.querySelectorAll("[data-cbk]").forEach(el=>{
+  const tabs=[...el.querySelectorAll(".cbk-tab")],panes=[...el.querySelectorAll(".cbk-pane")],rows=[...el.querySelectorAll(".cbk-row[data-codes]")],panel=el.querySelector(".cbk-panel");
+  const pick=(code,focus)=>{tabs.forEach(t=>{const on=t.dataset.code===code;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on){panel.setAttribute("aria-labelledby",t.id);if(focus)t.focus()}});
+    panes.forEach(p=>p.hidden=p.dataset.code!==code);rows.forEach(r=>r.classList.toggle("on",r.dataset.codes.split("|").includes(code)));el.dataset.code=code};
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t.dataset.code);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+    if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length].dataset.code,1)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();pick(tabs[e.key==="Home"?0:tabs.length-1].dataset.code,1)}}});
+  rows.forEach(r=>{const bar=r.querySelector(".cbk-bar"),go=()=>{const cs=r.dataset.codes.split("|");if(!cs.includes(el.dataset.code))pick(cs[0]);const b=panel.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)panel.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})};bar.onclick=go;bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  pick(tabs[0].dataset.code)})}
 function caseHTML(p,opts={}){
   const secs=p.sections||[];
   const H=opts.h||"h2";
@@ -300,12 +343,13 @@ function caseHTML(p,opts={}){
       if(b.after)h+=`<p class="c-note">${esc(b.after)}</p>`;
       if(b.viz&&VIZ[b.viz])h+=`<div class="c-viz">${VIZ[b.viz](b)}</div>`;
       if(b.effect){const E=b.effect;h+=`<details class="c-data"><summary>Show data</summary><div class="c-tbl-w"><table class="c-tbl"><thead><tr><th scope="col">Statistic</th><th scope="col" class="n">Value</th></tr></thead><tbody><tr><td>Pearson r</td><td class="n">${v3(E.r)}</td></tr><tr><td>p</td><td class="n">${esc(E.p)}</td></tr><tr><td>R²</td><td class="n">${v3(E.r2)}</td></tr><tr><td>n</td><td class="n">${E.n}</td></tr></tbody></table></div></details>`}
-      if(b.themes)h+=treeHTML(b.themes);
+      if(b.themes&&!b.codebook)h+=treeHTML(b.themes);
       if(b.table){const T=b.table;const tbl=`<div class="c-tbl-w"><table class="c-tbl"><caption>${esc(T.cap)}</caption><thead><tr>${T.cols.map((c,k)=>`<th scope="col"${T.num.includes(k)?' class="n"':""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((c,k)=>`<td${T.num.includes(k)?' class="n"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;h+=b.viz?`<details class="c-data"><summary>Show data</summary>${tbl}</details>`:tbl}
       if(b.paper){const P=b.paper;h+=`<div class="c-paper-card"><a href="${P.href}" target="_blank" rel="noopener" class="c-paper-cov"><img src="${P.cover.src}" alt="${esc(P.cover.alt)}" width="${P.cover.w}" height="${P.cover.h}" loading="lazy"></a><div><p>${esc(P.note)}</p><b>${esc(P.title)}</b><span class="c-paper-meta">${esc(P.meta)}</span><p class="c-links"><a class="btn" href="${P.href}" target="_blank" rel="noopener">Read the paper ↗</a><a class="btn" href="${P.href}" download>Download PDF</a></p></div></div>`}
       if(b.links)h+=`<p class="c-links">${b.links.map(([t,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</p>`;
       h+=`</div></section>`;
-      if(b.themes)h+=`<div class="c-themes">${b.themes.map((t,k)=>`<section class="c-theme"><h3><span>Theme ${k+1}</span>${esc(t.t)}</h3><dl>${t.codes.map(([c,d,qs])=>`<div class="c-code"><dt>${esc(c)}</dt><dd class="def">${esc(d)}</dd>${qs.map(q=>`<dd><blockquote>“${esc(q)}”</blockquote></dd>`).join("")}</div>`).join("")}</dl></section>`).join("")}</div>`;
+      if(b.codebook)h+=codebookHTML(b);
+      else if(b.themes)h+=`<div class="c-themes">${b.themes.map((t,k)=>`<section class="c-theme"><h3><span>Theme ${k+1}</span>${esc(t.t)}</h3><dl>${t.codes.map(([c,d,qs])=>`<div class="c-code"><dt>${esc(c)}</dt><dd class="def">${esc(d)}</dd>${qs.map(q=>`<dd><blockquote>“${esc(q)}”</blockquote></dd>`).join("")}</div>`).join("")}</dl></section>`).join("")}</div>`;
       if(b.figs)h+=`<div class="c-figs">${b.figs.map(f=>figHTML(f,reg(f))).join("")}</div>`;
       if(b.pair)h+=`<div class="c-figs c-pair">${b.pair.map(f=>figHTML(f,reg(f))).join("")}</div>`;
       if(b.figs2)h+=`<div class="c-figs">${b.figs2.map(f=>figHTML(f,reg(f))).join("")}</div>`;
@@ -325,7 +369,7 @@ function caseHTML(p,opts={}){
   ${secs.length?"":`<p class="c-wip"><span class="label">Write-up in progress</span>The full case study is being written. Ask me about it: <a href="mailto:${CONTACT.email}" data-cta="email">${CONTACT.email}</a></p>`}
   ${secs.map(([h,b])=>`<section class="c-sec"><h2 class="c-h">${h}</h2><p>${b}</p></section>`).join("")}`;
 }
-function wireCase(root,p){if(!p||!p._imgs)return;root.querySelectorAll(".cf-z").forEach(b=>b.onclick=()=>Lightbox.open(+b.dataset.z,b,p._imgs))}
+function wireCase(root,p){wireCodebook(root);if(!p||!p._imgs)return;root.querySelectorAll(".cf-z").forEach(b=>b.onclick=()=>Lightbox.open(+b.dataset.z,b,p._imgs))}
 function resumeHTML(){
   const R=RESUME;
   return `<section class="c-sec" id="resume-edu"><h2 class="c-h">Education</h2><div class="xps">${eduHTML()}</div></section>
