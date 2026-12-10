@@ -62,8 +62,7 @@ const DATA={
         {h:"Implications",p:["These insights point to design directions related to addiction, ethicality, and mental wellness:"],
           chips:["An ethical scrolling mechanism","A social connectivity app","An easy-access mental wellness wearable","A third-space encouraging program"],
           p2:["Amidst the massive structural change of AI, students may also feel a sense of fear related to future directions in their careers and relationships. Companies are now identifying ways to utilize AI in their employees and workflow. This research connects to companies or students, informing many different design directions for different end goals.",
-          "The research here acts as the foundation for any direction of design, led by the stakeholders in the business or problem."],
-          after:"Seven interviews: these are directions to test, not proven effects."},
+          "The research here acts as the foundation for any direction of design, led by the stakeholders in the business or problem."],},
         {h:"Paper",paper:{cover:{src:"media/paper-cover.webp",alt:"Title page: Technology in Social Contexts: Subjective Well-being in Young Adults. Peter Huang. Seminar in Applied Psychology II, Dec 16, 2025",w:1194,h:822},
           title:"Technology in Social Contexts: Subjective Well-being in Young Adults",meta:"Seminar in Applied Psychology II: Theory, Research, and Practice · NYU · Dec 2025 · 27 pages",href:"media/paper-technology-social-contexts.pdf",
           note:"If you’re curious about what this process looks like, I highly recommend reading the full paper."}}
@@ -119,7 +118,7 @@ const DATA={
   ],
   design:[
     /* Chorvivo: in progress and under wraps. Not a project page; it appears only under Work on Profile. */
-    {id:"wayfarer",kind:"design",t:"Wayfarer",short:"Wayfarer",tag:"Design-a-thon winner",ctx:["UX design","Design-a-thon, 1st place"],
+    {id:"wayfarer",kind:"design",t:"Wayfarer",short:"Wayfarer",award:"1st place, CU Design-a-thon 2026 (Cornell)",tag:"Design-a-thon winner",ctx:["UX design","Design-a-thon, 1st place"],
       finding:"Users rejected text-based journaling, so I pivoted the UX strategy toward “frictionless capture” and “somatic grounding,” prioritizing screen-off interactions.",
       kicker:"Cornell University CU Design-a-thon 2026 · Winner",
       line:"An app designed to accompany you on your walk. Asynchronous social connection and easy access to journaling.",
@@ -188,6 +187,17 @@ const DATA={
           figs:[{src:"media/glenergy/summary.webp",alt:"One-slide project summary: Ethical Friction, balancing business incentives and user trust in employee onboarding",cap:"Project summary in one slide",w:1440,h:1024}]}
       ]},
   ],
+  /* Fun: side projects in progress (Peter's own; confidential and client work left out). art = line drawing key */
+  /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
+  fun:[
+    {t:"Game psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"Why games hold us: the psychology and human factors behind them. First study: what 40 indie hits look like, and whether it matters to players."},
+    {t:"Speakeasy",ctx:["Startup","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A little room for two: seven small questions a night, and a wall that glows where you overlap."},
+    {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Two people trade voice memos; the themes that keep coming up surface in one shared picture."},
+    {t:"Agent oversight",ctx:["Research","Prototype"],art:"watch",open:["Open","fun/oversight/"],line:"Supervise an AI assistant's 20 actions, then see what you caught, missed, and believed you missed."},
+    {t:"Idle",ctx:["App","Prototype"],art:"idle",open:["Open","fun/idle/"],line:"A rest app with no streaks, stats, history or notifications."},
+    {t:"Glass study",ctx:["Visual study","Prototype"],art:"glass",open:["Open","fun/glass-study/"],line:"Shared interests as stained glass: themes bloom where two people's notes overlap."},
+    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s indie game."},
+    {t:"Open questions",ctx:["Research","Planning"],art:"rings",line:"How people decide and act under pressure, and how a place shapes whether we feel at home there."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
     {t:"Lorem study no. 1",note:"Piano",src:"media/track-01.mp3"},
@@ -315,10 +325,12 @@ function wireCodebook(root){root.querySelectorAll("[data-cbk]").forEach(el=>{
     if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length].dataset.code,1)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();pick(tabs[e.key==="Home"?0:tabs.length-1].dataset.code,1)}}});
   rows.forEach(r=>{const bar=r.querySelector(".cbk-bar"),go=()=>{const cs=r.dataset.codes.split("|");if(!cs.includes(el.dataset.code))pick(cs[0]);const b=panel.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)panel.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})};bar.onclick=go;bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   pick(tabs[0].dataset.code)})}
+/* first-place mark: a square seal with ribbon tails, ink lines, theme accent tails */
+const awardHTML=a=>`<span class="award" role="img" tabindex="0" aria-label="${esc(a)}" data-tip="${esc(a)}"><svg viewBox="0 0 44 58" aria-hidden="true"><path class="aw-tail" d="M11 38h9v18l-4.5-4-4.5 4z"/><path class="aw-tail" d="M24 38h9v18l-4.5-4-4.5 4z"/><rect class="aw-box" x="2" y="2" width="40" height="40"/><text x="22" y="30" text-anchor="middle">1st</text></svg></span>`;
 function caseHTML(p,opts={}){
   const secs=p.sections||[];
   const H=opts.h||"h2";
-  const title=opts.noTitle?"":`<${H} class="c-t${p.t.length>24?" long":""}">${esc(p.t)}</${H}>`;
+  const title=opts.noTitle?"":`<${H} class="c-t${p.t.length>24?" long":""}">${esc(p.t)}${p.award?awardHTML(p.award):""}</${H}>`;
   /* the project label rides at the start of the line under the title: lowercase, parts split by " / " as in the logo lockup */
   /* Outcome first: the aim (the case's opening question or prompt) sits above the key finding, so a reader sees what was asked and what came of it.
      The question section it came from is then not repeated in the body. */
@@ -393,6 +405,8 @@ const PROFILE={
     "These experiences, coupled with my work helping disadvantaged communities, such as children with disorders and adults with functional impairments, are a testament to my goal of improving how humans interact with the world and with one another.",
     "As an emerging professional, I am driven to craft digital experiences for human connection. This is where the unfinished story stands. I’m eager, creative, and curious about future opportunities in user experience design and product design.",
     "I hope to explore and excel in this career with communication, agency, and an open curiosity."],
+  /* static path diagram under About (from the story chapters and the résumé); the last step stays open */
+  path:[["Psychology","NYU, B.S. 2026"],["Observation","Nordoff-Robbins, 2025"],["Behavioral data","DOROT, 2025"],["Usability testing","Designity, 2026"],["Design + research","Chorvivo, now"],["Next","Open to research and design roles"]],
   substack:{url:"https://petersworld.substack.com/",label:"petersworld.substack.com",note:"Where I share all things philosophy, art, and meaning."}
 };
 /* One entry layout for Profile and the résumé page: organisation + dates, role, context line, confidential note, bullets. */
@@ -416,22 +430,26 @@ function whyParts(){const P=PROFILE,W=P.why;
     `<p class="pf-q">“${esc(P.memory.q)}”</p>`+P.memory.p.map(x=>`<p>${esc(x)}</p>`).join(""),
     W.slice(2,4).map(x=>`<p>${esc(x)}</p>`).join(""),`<p>${esc(W[4])}</p>`]}
 /* Profile, first half = work (about, current work and internship, research experience, skills). Second half, after "Beyond work" = the person (why, photos, outside of work, music, photography). */
+/* photos of Peter and his photography in two justified rows: equal height per row, no cropping */
+const ALL_PHOTOS=[...DATA.mePhotos.map(p=>({...p})),...DATA.photos.map(p=>({...p}))];
+[1,.75,.7338,.6667,1.5,.6667].forEach((ar,i)=>{if(ALL_PHOTOS[i])ALL_PHOTOS[i].ar=ar});
+const PHOTO_ROWS=[[0,3,1],[2,4,5]];
 function profileHTML(opts={}){
   const H=opts.h||"h2",P=PROFILE,W=P.why;
   return `<${H} class="c-t">Profile</${H}>
   <div class="pf-top"><img class="pf-portrait" src="media/portrait.jpg" alt="Portrait of Peter Huang" width="512" height="512"><div class="pf-about">${P.about.map(x=>`<p>${esc(x)}</p>`).join("")}</div></div>
+  <section class="c-sec cb pf-path-s"><h2 class="c-h">Path</h2><div class="cb-b"><ol class="c-flow h pf-path">${P.path.map(([a,b],k)=>`<li${k===P.path.length-1?' class="next"':""}><span class="f-n" aria-hidden="true">${String(k+1).padStart(2,"0")}</span><span class="f-t"><b>${esc(a)}</b>${esc(b)}</span></li>`).join("")}</ol></div></section>
   <section class="c-sec"><h2 class="c-h">Values</h2><div class="pf-long why">
     ${whyParts().map(ps=>`<div class="why-part">${ps}</div>`).join("")}
-    <p class="pf-sub"><a class="btn" href="${P.substack.url}" target="_blank" rel="noopener">Substack ↗</a> <span class="pf-note">${esc(P.substack.note)}</span></p>
-    <p class="pf-mission"><a class="btn" href="#story">Read my mission</a></p></div></section>
-  <section class="pf-photos" aria-label="Photos of Peter"><ul class="photos me-photos">${DATA.mePhotos.map((p,i)=>`<li><button class="ph" data-set="me" data-i="${i}" aria-label="Open ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button></li>`).join("")}</ul></section>
+    <p class="pf-sub"><a class="btn" href="${P.substack.url}" target="_blank" rel="noopener">Substack ↗</a> <span class="pf-note">${esc(P.substack.note)}</span></p></div></section>
+  <section class="c-sec pf-gal"><h2 class="c-h">Photos</h2><div class="jg">${PHOTO_ROWS.map(r=>`<div class="jg-r">${r.map(k=>{const ph=ALL_PHOTOS[k];return `<button class="ph jg-i" data-set="all" data-i="${PHOTO_ROWS.flat().indexOf(k)}" style="flex-grow:${ph.ar};aspect-ratio:${ph.ar}" aria-label="Open ${esc(ph.alt)}"><img src="${ph.src}" alt="${esc(ph.alt)}" loading="lazy"></button>`}).join("")}</div>`).join("")}</div></section>
   <section class="c-sec"><h2 class="c-h">Interests</h2><ul class="me">${DATA.me.map(a=>`<li><b>${esc(a)}</b></li>`).join("")}</ul></section>
   ${opts.resume?resumeHTML():""}
   ${DATA.tracks.length?`<section class="c-sec"><h2 class="c-h">Music</h2><div data-player>
     <ol class="tracks">${DATA.tracks.map((t,i)=>`<li><button class="trk" data-i="${i}" aria-pressed="false"><span class="glyph" aria-hidden="true"></span><span class="tt">${esc(t.t)}</span><span class="tn">${esc(t.note)}</span><span class="td" data-d>–:––</span></button></li>`).join("")}</ol>
     <div class="seekbar"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" data-seek><span data-time>0:00</span></div>
     <audio preload="none"></audio></div></section>`:""}
-  <section class="c-sec"><h2 class="c-h">Photography</h2><ul class="photos">${DATA.photos.map((p,i)=>`<li><button class="ph" data-set="photos" data-i="${i}" aria-label="Open ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy" width="400" height="400"></button></li>`).join("")}</ul></section>`;
+`;
 }
 const fmt=s=>!isFinite(s)?"–:––":`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 function wireProfile(root){
@@ -443,7 +461,7 @@ function wireProfile(root){
   au.addEventListener("play",sync);au.addEventListener("pause",sync);au.addEventListener("ended",()=>{if(cur<btns.length-1)btns[cur+1].click();else sync()});
   au.addEventListener("timeupdate",()=>{const p=au.duration?au.currentTime/au.duration:0;seek.value=Math.round(p*1000);seek.style.setProperty("--p",p*100+"%");time.textContent=fmt(au.currentTime)});
   seek.addEventListener("input",()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration;seek.style.setProperty("--p",seek.value/10+"%")});
-  root.querySelectorAll(".ph").forEach(b=>b.onclick=()=>Lightbox.open(+b.dataset.i,b,b.dataset.set==="me"?DATA.mePhotos:DATA.photos));
+  root.querySelectorAll(".ph").forEach(b=>b.onclick=()=>Lightbox.open(+b.dataset.i,b,b.dataset.set==="all"?PHOTO_ROWS.flat().map(k=>ALL_PHOTOS[k]):b.dataset.set==="me"?DATA.mePhotos:DATA.photos));
 }
 const Lightbox=(()=>{let el,i=0,from=null,set=null;
   function build(){el=document.createElement("div");el.className="lb";el.hidden=true;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Photograph");

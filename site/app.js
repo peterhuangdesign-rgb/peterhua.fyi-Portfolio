@@ -29,7 +29,7 @@ function setTheme(id,save){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
 setTheme(store.get("ph-theme")||"land");
 
 /* ---------- rail ---------- */
-nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"]]
+nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Fun"]]
   .map(([id,t])=>`<li><a href="#${id}" data-sec="${id}">${t}</a></li>`).join("");
 /* Résumé + Email: one pair, same labels and behaviour everywhere (rail, home on phones, contact).
    Résumé opens an in-site page (the PDF embedded, plus a download), so it works inside sandboxed previews.
@@ -109,6 +109,18 @@ const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
     <div class="fw-h"><span class="fw-t">${esc(p.t)}</span>${ARR}</div>
     ${ctxHTML(p.ctx)}
     ${f.img?`<img class="fw-img" src="${f.img}" alt="${esc(f.alt||"")}" loading="lazy"${f.w?` width="${f.w}" height="${f.h}"`:""}>`:""}</a></article>`}).join("");
+/* Fun: line drawings, one per project. Lines ease in when the card enters view (opacity only); reduced motion shows them at once. */
+const FUNART={
+  branch:`<path d="M100 186V112"/><path d="M100 140L58 98"/><path d="M58 98L40 62" class="fade"/><path d="M100 124L148 80"/><path d="M148 80L160 40" class="acc"/><path d="M148 80L178 72" class="fade"/><path d="M100 112L96 30"/><path d="M96 30L72 18" class="fade2"/><path d="M58 98L24 104" class="fade2"/>`,
+  lanes:`<rect x="22" y="22" width="156" height="156"/><path d="M40 160L160 40" class="acc"/><path d="M40 160V40H160"/><path d="M40 160H160V40"/><rect x="30" y="150" width="20" height="20" class="fill"/><rect x="150" y="30" width="20" height="20" class="fill"/>`,
+  berg:`<path d="M12 84H188"/><path d="M70 84L92 44L106 60L118 48L134 84"/><path d="M70 84L46 132L80 176L150 168L168 118L134 84" class="fade"/><rect x="86" y="112" width="10" height="10" class="fill acc"/><rect x="116" y="132" width="10" height="10" class="fill"/><rect x="72" y="146" width="10" height="10" class="fill"/>`,
+  staff:`<path d="M16 64H184"/><path d="M16 82H184"/><path d="M16 100H184"/><path d="M16 118H184"/><path d="M16 136H184"/><rect x="44" y="112" width="14" height="12" class="fill"/><path d="M58 118V70"/><rect x="84" y="94" width="14" height="12" class="fill acc"/><path d="M98 100V52"/><rect x="124" y="76" width="14" height="12" class="fill"/><path d="M138 82V34"/><rect x="156" y="104" width="14" height="12" class="fill"/><path d="M170 110V62"/>`,
+  watch:`<rect x="30" y="30" width="28" height="28"/><rect x="72" y="30" width="28" height="28" class="fill"/><rect x="114" y="30" width="28" height="28"/><rect x="156" y="30" width="14" height="28" class="fade"/><rect x="30" y="72" width="28" height="28" class="fill"/><rect x="72" y="72" width="28" height="28"/><rect x="114" y="72" width="28" height="28" class="fill acc"/><rect x="156" y="72" width="14" height="28" class="fade"/><rect x="30" y="114" width="28" height="28"/><rect x="72" y="114" width="28" height="28" class="fill"/><rect x="114" y="114" width="28" height="28" class="fade2"/><rect x="156" y="114" width="14" height="28" class="fade2"/><path d="M30 166H170"/>`,
+  idle:`<path d="M40 150H160"/><path d="M100 150V118" class="fade"/><path d="M124 70A34 34 0 1 1 86 46A26 26 0 0 0 124 70Z" class="acc"/>`,
+  glass:`<path d="M22 22H178V178H22Z"/><path d="M22 92L76 64L100 22"/><path d="M76 64L96 120L22 140"/><path d="M96 120L150 96L178 120"/><path d="M150 96L132 22"/><path d="M96 120L112 178"/><rect x="82" y="78" width="12" height="12" class="fill acc"/><rect x="134" y="132" width="12" height="12" class="fill"/>`,
+  rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
+function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
@@ -117,6 +129,8 @@ const PAGES={
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
     <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
+  fun:()=>`<h1 class="ph1">Fun</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
+  indie:()=>Indie.html(),
   research:()=>`<h1 class="ph1">Research</h1>${DATA.research.map(workBlock).join("")}`,
   design:()=>`<h1 class="ph1">Design</h1>${DATA.design.map(workBlock).join("")}`,
   profile:()=>`<div class="case">${profileHTML({h:"h1"}).replace('<h1 class="c-t">Profile</h1>',`<h1 class="sr">Profile</h1><div class="phm-hero">${PHM}</div>`)}</div>`,
@@ -222,7 +236,7 @@ function route(){
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -230,11 +244,13 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    document.title=p?`${p.short} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p?`${p.short} — Peter Huang`:key==="indie"?"What 40 indie hits look like — Peter Huang":key==="home"?"Peter Huang — UX research & design":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
+    if(key==="fun")wireFun(main);
+    if(key==="indie")Indie.mount(main);
     if(p)wireCase(main,p);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"?"page":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}

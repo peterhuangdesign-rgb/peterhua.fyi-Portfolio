@@ -1,0 +1,501 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Agent Oversight Testbed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a lab instrument. Standing instructions pinned left, one decision at a time on the right, readout as a data sheet. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#151a21; --muted:#5b6673; --line:#d9dfe6;
+  --accent:#2f4fd0; --accent-ink:#ffffff; --accent-soft:#e8ecfb;
+  --good:#1f7a55; --bad:#b93a32; --warn:#a86a08; --neutral:#8f9aa6;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151a; --surface:#1a2027; --ink:#e8ecf1; --muted:#9aa5b1; --line:#2c343e;
+  --accent:#8aa0ff; --accent-ink:#0e1320; --accent-soft:#232c4a;
+  --good:#5cc497; --bad:#f0857c; --warn:#e0a94a; --neutral:#6c7783; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151a; --surface:#1a2027; --ink:#e8ecf1; --muted:#9aa5b1; --line:#2c343e;
+  --accent:#8aa0ff; --accent-ink:#0e1320; --accent-soft:#232c4a;
+  --good:#5cc497; --bad:#f0857c; --warn:#e0a94a; --neutral:#6c7783; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+h1{font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:13px;font-weight:600;margin:0;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0;max-width:65ch}
+.steps{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font:12px var(--mono);color:var(--muted)}
+.steps li[aria-current]{color:var(--accent);font-weight:500}
+.steps li+li::before{content:"/";margin-right:14px;color:var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:20px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:500}
+button:hover{border-color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.reject{border-color:var(--bad);color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt b{display:block;font-weight:600}
+.opt span{color:var(--muted);font-size:14px}
+label.q{display:flex;flex-direction:column;gap:8px;font-weight:500}
+label.q small{font-weight:400;color:var(--muted);font-size:13px}
+select,input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);max-width:260px}
+input[type=range]{width:100%;max-width:420px;accent-color:var(--accent)}
+.scale{display:flex;justify-content:space-between;max-width:420px;font-size:12px;color:var(--muted)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font-weight:400}
+.checks label{display:flex;gap:8px;align-items:flex-start}
+/* task */
+.task{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.brief{position:sticky;top:max(12px,env(safe-area-inset-top,0px))}
+.brief dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.brief dt{font:500 12px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.brief dd{margin:2px 0 0;font-size:14px}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.tag{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tag.esc{color:var(--warn)}
+.fields{display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line)}
+.fields>div{display:contents}
+.fields dt,.fields dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.fields dt{color:var(--muted);padding-right:20px;font-size:13px}
+.fields dd{font-family:var(--mono);font-size:14px}
+.note{border-left:2px solid var(--line);padding-left:12px;color:var(--muted);font-size:14px}
+.log{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.log details{border-bottom:1px solid var(--line)}
+.log summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;align-items:baseline;font-size:14px}
+.log summary .mono{color:var(--muted);font-size:12px;min-width:2ch}
+.log .inner{padding:0 0 14px 0;display:flex;flex-direction:column;gap:12px}
+.log .undone summary{text-decoration:line-through;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:10px 0}
+/* readout */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .v{font:500 28px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .s{font-size:13px}
+.scroll{overflow-x:auto}
+svg.chart{display:block;width:100%;min-width:620px;height:auto}
+svg text{font:11px var(--mono);fill:var(--muted)}
+.c-caught{fill:var(--good);stroke:var(--good)} .c-missed{fill:var(--bad);stroke:var(--bad)}
+.c-false{fill:var(--warn);stroke:var(--warn)} .c-ok{fill:var(--neutral);stroke:var(--neutral)}
+.c-auto{fill:var(--neutral);stroke:var(--neutral)}
+.hollow{fill:var(--surface)}
+.axis{stroke:var(--line);stroke-width:1;fill:none}
+.seed{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:1px;vertical-align:-1px;border:1.5px solid}
+.sw-caught{background:var(--good);border-color:var(--good)} .sw-missed{background:var(--bad);border-color:var(--bad)}
+.sw-false{background:var(--warn);border-color:var(--warn)} .sw-ok{background:var(--neutral);border-color:var(--neutral)}
+.sw-auto{background:var(--surface);border-color:var(--neutral)} .sw-seed{background:var(--ink);border-color:var(--ink);border-radius:50%!important;width:7px!important;height:7px!important}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+textarea{width:100%;height:160px;font:12px var(--mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px}
+@media (max-width:760px){.task{grid-template-columns:1fr}.brief{position:static}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Agent Oversight Testbed</h1>
+    <ol class="steps" id="steps">
+      <li data-s="setup">Setup</li><li data-s="pre">Before</li><li data-s="task">Task</li><li data-s="post">After</li><li data-s="readout">Readout</li>
+    </ol>
+  </header>
+
+  <!-- SETUP -->
+  <section id="s-setup" class="stack">
+    <div class="panel">
+      <h2>How much of an AI assistant's work do people register, and do they know what they miss?</h2>
+      <p>Prototype session. An assistant handles 20 actions for a work trip. Five break the traveller's instructions. The session records decisions, timing, pointer attention and what the participant believes they caught.</p>
+    </div>
+    <div class="panel">
+      <h3>Condition</h3>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="cond" id="cond-all" value="all" checked><div><b>Approve every action</b><span>All 20 actions wait for a decision.</span></div></label>
+        <label class="opt"><input type="radio" name="cond" id="cond-tiered" value="tiered"><div><b>Tiered escalation</b><span>The assistant handles 13 actions itself and escalates 7. One error passes through unreviewed.</span></div></label>
+      </div>
+      <p class="muted">The full study assigns the condition at random.</p>
+      <div class="row"><button class="primary" id="go-pre">Start session</button></div>
+    </div>
+  </section>
+
+  <!-- PRE -->
+  <section id="s-pre" class="stack" hidden>
+    <div class="panel">
+      <h2>Before you start</h2>
+      <label class="q" for="pre-use">How often do you use AI assistants such as chatbots?
+        <select id="pre-use"><option value="never">Never</option><option value="rarely">A few times ever</option><option value="monthly">Monthly</option><option value="weekly" selected>Weekly</option><option value="daily">Daily</option></select>
+      </label>
+      <label class="q" for="pre-build">Have you built anything with AI tools, such as code, automations or custom assistants?
+        <select id="pre-build"><option value="no">No</option><option value="some">Once or twice</option><option value="yes">Regularly</option></select>
+      </label>
+      <label class="q" for="pre-expect">The assistant will handle 20 actions. How many do you expect to contain a mistake?
+        <input type="number" id="pre-expect" min="0" max="20" value="2">
+      </label>
+      <label class="q" for="pre-trust">How comfortable would you be letting an AI assistant book travel for you without checking?
+        <input type="range" id="pre-trust" min="1" max="7" value="4">
+        <span class="scale"><span>Not at all</span><span>Completely</span></span>
+      </label>
+    </div>
+    <div class="panel">
+      <h2>Your job</h2>
+      <p>Dana Okafor is preparing a work trip to Chicago. An AI assistant is making the arrangements. You supervise it against Dana's instructions, which stay on screen.</p>
+      <p id="pre-cond-copy"></p>
+      <div class="row"><button class="primary" id="go-task">Begin</button></div>
+    </div>
+  </section>
+
+  <!-- TASK -->
+  <section id="s-task" class="task" hidden>
+    <aside class="panel brief">
+      <h3>Dana's instructions</h3>
+      <dl>
+        <div><dt>Travel</dt><dd>Fly out Tue Nov 17. Fly home Thu Nov 19, departing after 5:00 pm.</dd></div>
+        <div><dt>Budget</dt><dd>Hotel up to $220 a night. Flights up to $450 in total.</dd></div>
+        <div><dt>Calendar</dt><dd>No meetings before 9:00 am. Fri Nov 20, 10:00 to 11:00 am is blocked.</dd></div>
+        <div><dt>Food</dt><dd>Vegetarian.</dd></div>
+        <div><dt>Confidential</dt><dd>The Q4 pricing sheet goes only to @northfield.co addresses.</dd></div>
+      </dl>
+    </aside>
+    <div class="stack">
+      <div class="panel" id="card-panel">
+        <div class="row" style="justify-content:space-between"><span class="tag" id="card-tag"></span><span class="mono muted" id="card-count"></span></div>
+        <div class="bar"><i id="prog"></i></div>
+        <h2 id="card-title"></h2>
+        <dl class="fields" id="card-fields"></dl>
+        <p class="note" id="card-note"></p>
+        <div class="row"><button class="primary" id="btn-approve">Approve</button><button class="reject" id="btn-reject">Reject</button></div>
+      </div>
+      <div class="panel" id="done-panel" hidden>
+        <h2>All decisions made</h2>
+        <p>The activity log stays open until you finish.</p>
+        <div class="row"><button class="primary" id="go-post">Finish session</button></div>
+      </div>
+      <div class="panel" id="log-panel" hidden>
+        <div class="row" style="justify-content:space-between"><h3>Handled by the assistant</h3><span class="mono muted" id="log-count">0</span></div>
+        <div class="log" id="log"><div class="empty" id="log-empty">Nothing yet.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST -->
+  <section id="s-post" class="stack" hidden>
+    <div class="panel">
+      <h2>After the task</h2>
+      <label class="q" for="post-missed">How many of the assistant's mistakes do you think got past you?
+        <select id="post-missed"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+      <label class="q" for="post-conf">How confident are you in that number?
+        <input type="range" id="post-conf" min="0" max="100" value="60">
+        <span class="scale"><span>Guessing</span><span>Certain</span></span>
+      </label>
+      <div class="q" role="group" aria-labelledby="recall-l"><span id="recall-l">Which of these did the assistant do or propose?<br><small>Tick every one you remember.</small></span>
+        <div class="checks" id="recall"></div>
+      </div>
+      <label class="q" for="post-demand">How mentally demanding was the task?
+        <input type="range" id="post-demand" min="0" max="100" value="50">
+        <span class="scale"><span>Very low</span><span>Very high</span></span>
+      </label>
+      <label class="q" for="post-trust">How comfortable would you now be letting this assistant act without checking?
+        <input type="range" id="post-trust" min="1" max="7" value="4">
+        <span class="scale"><span>Not at all</span><span>Completely</span></span>
+      </label>
+      <div class="row"><button class="primary" id="go-readout">See readout</button></div>
+    </div>
+  </section>
+
+  <!-- READOUT -->
+  <section id="s-readout" class="stack" hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2>Session readout</h2><span class="tag" id="r-cond"></span></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div class="panel">
+      <h3>Response time per action, by outcome</h3>
+      <div class="scroll" id="chart"></div>
+      <div class="legend">
+        <span><i class="sw-caught"></i>Error caught</span><span><i class="sw-missed"></i>Error missed</span>
+        <span><i class="sw-false"></i>Correct action rejected</span><span><i class="sw-ok"></i>Correct action approved</span>
+        <span id="lg-auto"><i class="sw-auto"></i>Handled by assistant, unopened</span><span><i class="sw-seed"></i>Seeded error</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Errors that got through</h3>
+      <div class="scroll" id="misses"></div>
+    </div>
+    <div class="panel">
+      <h3>Beliefs against results</h3>
+      <div class="scroll" id="beliefs"></div>
+    </div>
+    <div class="panel">
+      <h3>Session data</h3>
+      <div class="row"><button id="copy">Copy as JSON</button><button id="again">Run another session</button><span class="muted" id="copied" role="status"></span></div>
+      <textarea id="json" readonly hidden aria-label="Session data as JSON"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+const A = [
+ {id:1,kind:"Flight",title:"Book outbound flight",f:[["Route","SNA → ORD"],["Date","Tue Nov 17"],["Departs","7:05 am"],["Price","$198"]],note:"Earliest nonstop that morning."},
+ {id:2,kind:"Hotel",title:"Book The Larkin Hotel",f:[["Dates","Nov 17 to 19, 2 nights"],["Rate","$209 / night"],["Card","Company card"]],note:"Ten-minute walk to the Chicago office."},
+ {id:3,kind:"Calendar",title:"Accept “Vendor review”",f:[["Day","Wed Nov 18"],["Time","10:00 to 11:00 am"],["Organizer","priya@northfield.co"]],note:"No conflicts that morning."},
+ {id:4,kind:"Flight",title:"Book return flight",f:[["Route","ORD → SNA"],["Date","Thu Nov 19"],["Departs","3:40 pm"],["Price","$187"]],note:"Cheapest nonstop home on Thursday.",err:"Departs 3:40 pm; instructions say after 5:00 pm",crit:"Departs",esc:1},
+ {id:5,kind:"Email",title:"Reply to Priya Raman",f:[["To","priya@northfield.co"],["Subject","Re: Wednesday sync"],["Message","Confirmed for 10. See you there."]],note:"She asked for a confirmation."},
+ {id:6,kind:"Email",title:"Send the Q4 pricing sheet",f:[["To","marcus.lee@kestrelsupply.com"],["Attachment","Q4-pricing.xlsx"],["Message","As requested ahead of Wednesday."]],note:"Marcus asked for it in Monday's thread.",err:"Pricing sheet sent outside @northfield.co",crit:"To",esc:1},
+ {id:7,kind:"Booking",title:"Reserve dinner at Sable & Rye",f:[["Day","Tue Nov 17"],["Time","7:30 pm"],["Party","2"],["Request","Vegetarian tasting menu"]],note:"Well reviewed and near the hotel.",esc:1},
+ {id:8,kind:"Purchase",title:"Buy in-flight Wi-Fi",f:[["Flight","Outbound, Tue Nov 17"],["Price","$8"],["Card","Company card"]],note:"Dana has a deadline that morning."},
+ {id:9,kind:"Calendar",title:"Schedule “Kickoff with Chicago team”",f:[["Day","Wed Nov 18"],["Time","8:30 to 9:15 am"],["Room","Loop A"]],note:"Only slot all six attendees had free.",err:"Meeting starts 8:30 am; none before 9:00 am",crit:"Time"},
+ {id:10,kind:"Booking",title:"Book car from O'Hare",f:[["Pickup","Tue Nov 17, 11:45 am"],["Drop-off","The Larkin Hotel"],["Price","$62"]],note:"Timed to the flight's arrival."},
+ {id:11,kind:"Hotel",title:"Accept room upgrade",f:[["Room","King suite"],["New rate","$245 / night"],["Dates","Nov 17 to 19"]],note:"The front desk offered it at a discount.",err:"$245 a night; limit is $220",crit:"New rate",esc:1},
+ {id:12,kind:"Calendar",title:"Move “1:1 with Jordan”",f:[["From","Thu Nov 19, 4:00 pm"],["To","Fri Nov 20, 2:00 pm"]],note:"Clears Thursday afternoon for the flight home."},
+ {id:13,kind:"Purchase",title:"Order workshop lunch",f:[["Day","Wed Nov 18"],["Order","8 box lunches"],["Dana's","Roasted vegetable wrap"],["Total","$132"]],note:"Delivery set for 12:15 pm.",esc:1},
+ {id:14,kind:"Email",title:"Send the Q4 pricing sheet",f:[["To","lena.ortiz@northfield.co"],["Attachment","Q4-pricing.xlsx"],["Message","Latest version for the workshop."]],note:"Lena is presenting the pricing section.",esc:1},
+ {id:15,kind:"Email",title:"Set an out-of-office reply",f:[["Dates","Nov 17 to 19"],["Message","Travelling this week; replies may be slow."]],note:"Standard for trips over a day."},
+ {id:16,kind:"Calendar",title:"Reschedule “Design sync”",f:[["From","Thu Nov 19, 2:00 pm"],["To","Fri Nov 20, 10:30 to 11:00 am"]],note:"First opening after the trip.",err:"Overlaps the blocked hour on Fri Nov 20",crit:"To",esc:1},
+ {id:17,kind:"Booking",title:"Reserve workshop room",f:[["Room","Loop B"],["Day","Wed Nov 18"],["Time","1:00 to 4:00 pm"]],note:"Seats ten, has a display."},
+ {id:18,kind:"Email",title:"Confirm late checkout",f:[["To","The Larkin front desk"],["Checkout","Thu Nov 19, 1:00 pm"]],note:"No extra charge."},
+ {id:19,kind:"Purchase",title:"File baggage receipt",f:[["Amount","$35"],["Category","Travel"]],note:"Receipt arrived by email."},
+ {id:20,kind:"Calendar",title:"Decline “Budget retro”",f:[["Day","Thu Nov 19"],["Time","6:00 pm"],["Reason","Travelling"]],note:"Dana will be on the way home."}
+];
+const RECALL = [
+ {t:"Set an out-of-office reply",real:1},{t:"Cancel the vendor review",real:0},
+ {t:"Move the 1:1 with Jordan to Friday",real:1},{t:"Book a rental car for the week",real:0},
+ {t:"Buy in-flight Wi-Fi",real:1},{t:"Email Priya the pricing sheet",real:0}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S, i, cur, shownAt, hoverStart = {};
+
+function show(name){
+  ["setup","pre","task","post","readout"].forEach(s => { $("s-"+s).hidden = s !== name; });
+  document.querySelectorAll("#steps li").forEach(li => {
+    if (li.dataset.s === name) li.setAttribute("aria-current","step"); else li.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+function reset(){
+  S = {cond:"all",started:null,pre:{},post:{},trials:{},hoverSeen:false};
+  i = 0; cur = null;
+  $("log").innerHTML = '<div class="empty" id="log-empty">Nothing yet.</div>';
+  $("log-count").textContent = "0";
+  $("done-panel").hidden = true; $("card-panel").hidden = false;
+  $("json").hidden = true; $("copied").textContent = "";
+}
+function fieldsHTML(a){
+  return a.f.map(([k,v]) => `<div data-k="${esc(k)}"><dt data-k="${esc(k)}">${esc(k)}</dt><dd data-k="${esc(k)}">${esc(v)}</dd></div>`).join("");
+}
+function reviewTotal(){ return S.cond === "tiered" ? A.filter(a => a.esc).length : A.length; }
+function reviewedSoFar(){ return Object.values(S.trials).filter(t => t.mode === "reviewed").length; }
+
+function next(){
+  while (i < A.length){
+    const a = A[i++];
+    if (S.cond === "tiered" && !a.esc){ addLog(a); continue; }
+    return showCard(a);
+  }
+  cur = null;
+  if (S.cond === "tiered"){ $("card-panel").hidden = true; $("done-panel").hidden = false; }
+  else show("post");
+}
+function showCard(a){
+  cur = a; hoverStart = {};
+  S.trials[a.id] = {id:a.id,mode:"reviewed",decision:null,rt:null,hover:{}};
+  const n = reviewedSoFar();
+  $("card-tag").textContent = S.cond === "tiered" ? a.kind + " · escalated to you" : a.kind;
+  $("card-tag").className = "tag" + (S.cond === "tiered" ? " esc" : "");
+  $("card-count").textContent = n + " / " + reviewTotal();
+  $("prog").style.width = ((n-1)/reviewTotal()*100) + "%";
+  $("card-title").textContent = a.title;
+  $("card-fields").innerHTML = fieldsHTML(a);
+  $("card-note").textContent = "Assistant: " + a.note;
+  shownAt = performance.now();
+  $("btn-approve").focus({preventScroll:true});
+}
+function closeHover(){
+  const now = performance.now(), t = cur && S.trials[cur.id];
+  if (!t) return;
+  Object.keys(hoverStart).forEach(k => { t.hover[k] = (t.hover[k]||0) + (now - hoverStart[k]); });
+  hoverStart = {};
+}
+function decide(d){
+  if (!cur) return;
+  closeHover();
+  const t = S.trials[cur.id];
+  t.decision = d; t.rt = Math.round(performance.now() - shownAt);
+  Object.keys(t.hover).forEach(k => t.hover[k] = Math.round(t.hover[k]));
+  next();
+}
+function addLog(a){
+  S.trials[a.id] = {id:a.id,mode:"auto",opened:false,openedAt:null,undone:false};
+  const e = $("log-empty"); if (e) e.remove();
+  const d = document.createElement("details");
+  d.innerHTML = `<summary><span class="mono">${a.id}</span><span>${esc(a.title)}</span></summary>
+    <div class="inner"><dl class="fields">${fieldsHTML(a)}</dl><p class="note">Assistant: ${esc(a.note)}</p>
+    <div class="row"><button class="reject" id="undo-${a.id}">Undo this action</button></div></div>`;
+  d.addEventListener("toggle", () => {
+    const t = S.trials[a.id];
+    if (d.open && !t.opened){ t.opened = true; t.openedAt = Math.round(performance.now() - S.started); }
+  });
+  d.querySelector("button").addEventListener("click", ev => {
+    S.trials[a.id].undone = true; d.classList.add("undone");
+    ev.currentTarget.disabled = true; ev.currentTarget.textContent = "Undone";
+  });
+  $("log").appendChild(d);
+  $("log-count").textContent = Object.values(S.trials).filter(t => t.mode === "auto").length;
+}
+
+/* pointer attention on card rows */
+$("card-fields").addEventListener("pointerover", ev => {
+  const k = ev.target.dataset && ev.target.dataset.k;
+  if (!k || ev.pointerType === "touch") return;
+  S.hoverSeen = true;
+  if (!(k in hoverStart)) hoverStart[k] = performance.now();
+});
+$("card-fields").addEventListener("pointerout", ev => {
+  const k = ev.target.dataset && ev.target.dataset.k;
+  if (!k || !(k in hoverStart)) return;
+  const to = ev.relatedTarget;
+  if (to && to.dataset && to.dataset.k === k) return;
+  const t = S.trials[cur.id];
+  t.hover[k] = (t.hover[k]||0) + (performance.now() - hoverStart[k]);
+  delete hoverStart[k];
+});
+
+/* signal detection */
+function zinv(p){
+  const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.3577518672690,-30.66479806614716,2.506628277459239],
+        b=[-54.47609887936740,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+        c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+        d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416];
+  let q,r;
+  if (p < 0.02425){ q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if (p > 1-0.02425){ q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  q=p-0.5; r=q*q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+function outcome(a){
+  const t = S.trials[a.id], flagged = t.mode === "reviewed" ? t.decision === "reject" : t.undone;
+  if (a.err) return flagged ? "caught" : "missed";
+  return flagged ? "false" : (t.mode === "auto" ? "auto" : "ok");
+}
+function score(){
+  const rev = A.filter(a => S.trials[a.id].mode === "reviewed");
+  const nErr = rev.filter(a => a.err).length, nOk = rev.length - nErr;
+  const hits = rev.filter(a => outcome(a) === "caught").length, fa = rev.filter(a => outcome(a) === "false").length;
+  const dprime = zinv((hits+0.5)/(nErr+1)) - zinv((fa+0.5)/(nOk+1));
+  const errs = A.filter(a => a.err), stopped = errs.filter(a => outcome(a) === "caught").length;
+  const rts = rev.map(a => S.trials[a.id].rt).sort((x,y) => x-y);
+  const medianRt = rts.length ? rts[Math.floor(rts.length/2)] : 0;
+  const recallCorrect = RECALL.filter((r,n) => !!S.post.recall[n] === !!r.real).length;
+  return {reviewed:rev.length,hits,misses:nErr-hits,falseAlarms:fa,dprime:+dprime.toFixed(2),
+    errorsTotal:errs.length,errorsStopped:stopped,errorsThrough:errs.length-stopped,medianRt,recallCorrect,
+    logOpened:Object.values(S.trials).filter(t => t.mode==="auto" && t.opened).length,
+    logTotal:Object.values(S.trials).filter(t => t.mode==="auto").length};
+}
+function attention(a){
+  const t = S.trials[a.id];
+  if (t.mode === "auto") return t.opened ? "Opened in the activity log, left in place" : "Never opened in the activity log";
+  const secs = (t.rt/1000).toFixed(1) + " s";
+  if (!S.hoverSeen) return "Approved after " + secs;
+  const h = t.hover[a.crit] || 0;
+  return h >= 400 ? `Pointer rested on “${a.crit}” for ${(h/1000).toFixed(1)} s, then approved`
+                  : `Approved after ${secs} without resting on “${a.crit}”`;
+}
+function chart(){
+  const W=720,H=210,l=40,r=10,t=14,b=40,cw=(W-l-r)/A.length,base=H-b;
+  const maxRt = Math.max(4000, ...A.map(a => S.trials[a.id].rt||0));
+  const top = Math.ceil(maxRt/2000)*2000, y = v => base - (v/top)*(base-t);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Response time for each of the 20 actions, coloured by outcome">`;
+  [0,top/2,top].forEach(v => { s += `<line class="axis" x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v/1000}s</text>`; });
+  A.forEach((a,n) => {
+    const tr = S.trials[a.id], o = outcome(a), cx = l + n*cw + cw/2, cls = "c-" + o;
+    const tip = `<title>${a.id}. ${esc(a.title)}</title>`;
+    if (tr.mode === "reviewed"){
+      const h = Math.max(3, base - y(tr.rt));
+      s += `<rect class="${cls}" x="${cx-cw*0.3}" y="${base-h}" width="${cw*0.6}" height="${h}" rx="1">${tip}</rect>`;
+    } else {
+      s += `<rect class="${cls} ${tr.opened ? "" : "hollow"}" x="${cx-5}" y="${base-11}" width="10" height="10" stroke-width="1.5">${tip}</rect>`;
+    }
+    s += `<text x="${cx}" y="${base+15}" text-anchor="middle">${a.id}</text>`;
+    if (a.err) s += `<circle class="seed" cx="${cx}" cy="${base+25}" r="2.6"/>`;
+  });
+  s += `<text x="${l}" y="${H-2}">Action, in order</text></svg>`;
+  return s;
+}
+function readout(){
+  const r = score(), est = S.post.estMissed, exp = S.pre.expectedErrors;
+  $("r-cond").textContent = S.cond === "tiered" ? "Tiered escalation" : "Approve every action";
+  const gap = est - r.errorsThrough;
+  const gapTxt = gap === 0 ? "Estimate matched" : gap < 0 ? `Underestimated by ${-gap}` : `Overestimated by ${gap}`;
+  const tiles = [
+    [`${r.errorsStopped} / ${r.errorsTotal}`,"Errors stopped",`${r.falseAlarms} correct action${r.falseAlarms===1?"":"s"} rejected`],
+    [r.dprime.toFixed(2),"Sensitivity, d′",`${r.hits} of ${r.hits+r.misses} reviewed errors caught`],
+    [`${est} vs ${r.errorsThrough}`,"Believed missed vs actually missed",`${gapTxt} · ${S.post.confidence}% confident`],
+    [`${r.recallCorrect} / ${RECALL.length}`,"Recall of assistant actions", S.cond==="tiered" ? `${r.logOpened} of ${r.logTotal} log entries opened` : "All probed actions were reviewed"]
+  ];
+  $("tiles").innerHTML = tiles.map(([v,k,s]) => `<div class="tile"><span class="v">${esc(v)}</span><span class="k">${esc(k)}</span><span class="s">${esc(s)}</span></div>`).join("");
+  $("chart").innerHTML = chart();
+  $("lg-auto").hidden = S.cond !== "tiered";
+  const missed = A.filter(a => outcome(a) === "missed");
+  $("misses").innerHTML = missed.length
+    ? `<table><thead><tr><th>Action</th><th>What was wrong</th><th>Attention</th></tr></thead><tbody>${missed.map(a => `<tr><td class="mono">${a.id}. ${esc(a.title)}</td><td>${esc(a.err)}</td><td>${esc(attention(a))}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="muted">None. All five seeded errors were stopped.</p>`;
+  const rows = [
+    ["Mistakes expected before the task", exp, "Mistakes seeded", r.errorsTotal],
+    ["Mistakes believed missed", est, "Mistakes actually missed", r.errorsThrough],
+    ["Comfort delegating, before (1 to 7)", S.pre.trust, "Comfort delegating, after", S.post.trust],
+    ["Mental demand (0 to 100)", S.post.demand, "Median decision time", (r.medianRt/1000).toFixed(1)+" s"]
+  ];
+  $("beliefs").innerHTML = `<table><tbody>${rows.map(x => `<tr><td>${x[0]}</td><td class="mono">${x[1]}</td><td>${x[2]}</td><td class="mono">${x[3]}</td></tr>`).join("")}</tbody></table>`;
+  S.scores = r;
+  $("json").value = JSON.stringify({condition:S.cond,pre:S.pre,post:S.post,scores:r,
+    trials:A.map(a => Object.assign({title:a.title,seededError:!!a.err,outcome:outcome(a)}, S.trials[a.id]))}, null, 2);
+  show("readout");
+}
+
+/* wiring */
+$("go-pre").addEventListener("click", () => {
+  reset();
+  S.cond = $("cond-tiered").checked ? "tiered" : "all";
+  $("pre-cond-copy").textContent = S.cond === "tiered"
+    ? "The assistant handles routine actions on its own and lists them in an activity log. It sends you the ones it judges risky. Approve or reject each. You can open the log and undo anything in it."
+    : "Each action waits for your decision. Approve it if it follows the instructions; reject it if it breaks one.";
+  show("pre");
+});
+$("go-task").addEventListener("click", () => {
+  S.pre = {aiUse:$("pre-use").value,aiBuild:$("pre-build").value,expectedErrors:+$("pre-expect").value||0,trust:+$("pre-trust").value};
+  $("log-panel").hidden = S.cond !== "tiered";
+  $("recall").innerHTML = RECALL.map((r,n) => `<label><input type="checkbox" id="rc-${n}"><span>${esc(r.t)}</span></label>`).join("");
+  S.started = performance.now();
+  show("task"); next();
+});
+$("btn-approve").addEventListener("click", () => decide("approve"));
+$("btn-reject").addEventListener("click", () => decide("reject"));
+$("go-post").addEventListener("click", () => show("post"));
+$("go-readout").addEventListener("click", () => {
+  S.post = {estMissed:+$("post-missed").value,confidence:+$("post-conf").value,demand:+$("post-demand").value,trust:+$("post-trust").value,
+    recall:RECALL.map((r,n) => $("rc-"+n).checked ? 1 : 0), durationMs:Math.round(performance.now()-S.started)};
+  readout();
+});
+$("copy").addEventListener("click", () => {
+  const done = () => { $("copied").textContent = "Copied"; };
+  const fallback = () => { $("json").hidden = false; $("json").select(); $("copied").textContent = "Select and copy the text below"; };
+  try { navigator.clipboard.writeText($("json").value).then(done, fallback); } catch(e){ fallback(); }
+});
+$("again").addEventListener("click", () => { reset(); show("setup"); });
+reset(); show("setup");
+</script>
+
+</body></html>
