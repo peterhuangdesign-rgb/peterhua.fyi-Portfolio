@@ -313,7 +313,7 @@ function wireCodebook(root){root.querySelectorAll("[data-cbk]").forEach(el=>{
     panes.forEach(p=>p.hidden=p.dataset.code!==code);rows.forEach(r=>r.classList.toggle("on",r.dataset.codes.split("|").includes(code)));el.dataset.code=code};
   tabs.forEach((t,i)=>{t.onclick=()=>pick(t.dataset.code);t.onkeydown=e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
     if(k){e.preventDefault();pick(tabs[(i+k+tabs.length)%tabs.length].dataset.code,1)}else if(e.key==="Home"||e.key==="End"){e.preventDefault();pick(tabs[e.key==="Home"?0:tabs.length-1].dataset.code,1)}}});
-  rows.forEach(r=>{const bar=r.querySelector(".cbk-bar"),go=()=>{const cs=r.dataset.codes.split("|");if(!cs.includes(el.dataset.code))pick(cs[0]);const b=panel.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)panel.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})};bar.onclick=go;bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  rows.forEach(r=>{const bar=r.querySelector(".cbk-bar"),go=()=>{const cs=r.dataset.codes.split("|");if(!cs.includes(el.dataset.code))pick(cs[0]);const b=panel.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)panel.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})};bar.onclick=go;bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   pick(tabs[0].dataset.code)})}
 function caseHTML(p,opts={}){
   const secs=p.sections||[];
