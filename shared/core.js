@@ -44,7 +44,8 @@ const DATA={
         {h:"Implications",p:["These insights point to design directions related to addiction, ethicality, and mental wellness:"],
           chips:["An ethical scrolling mechanism","A social connectivity app","An easy-access mental wellness wearable","A third-space encouraging program"],
           p2:["Amidst the massive structural change of AI, students may also feel a sense of fear related to future directions in their careers and relationships. Companies are now identifying ways to utilize AI in their employees and workflow. This research connects to companies or students, informing many different design directions for different end goals.",
-          "The research here acts as the foundation for any direction of design, led by the stakeholders in the business or problem."]},
+          "The research here acts as the foundation for any direction of design, led by the stakeholders in the business or problem."],
+          after:"Seven interviews: these are directions to test, not proven effects."},
         {h:"Paper",paper:{cover:{src:"media/paper-cover.webp",alt:"Title page: Technology in Social Contexts: Subjective Well-being in Young Adults. Peter Huang. Seminar in Applied Psychology II, Dec 16, 2025",w:1194,h:822},
           title:"Technology in Social Contexts: Subjective Well-being in Young Adults",meta:"Seminar in Applied Psychology II: Theory, Research, and Practice · NYU · Dec 2025 · 27 pages",href:"media/paper-technology-social-contexts.pdf",
           note:"If you’re curious about what this process looks like, I highly recommend reading the full paper."}}
@@ -159,6 +160,7 @@ const DATA={
         {h:"Outcome",p:["Through user testing and a client meeting, our team identified user pushback on the manipulative design: users felt reduced trust in using the portal, software, and business. We then translated the results into the next steps for more human-centered design."],
           pull:["I feel like AI is everywhere, and incorporating it here would be great, but I don’t know how much I would trust or rely on it for my financials.","Tell me more where my money is going? Explain more about the charities and why I should donate to certain charity."]},
         {h:"Takeaways",pre:"dots",of:5,dots:[[3,"declined the AI chatbot feature"],[4,"were skeptical of donating to charity through a corporation"],[5,"felt confused by the client-recommended employer-match design"]],p:["The data revealed a critical business trade-off. Users recognized the manipulation, demonstrating that short-term financial gains via dark patterns create long-term risks to employee retention and brand perception."],
+          note:"Five users in early testing: a signal to test at scale, not a proven effect.",
           figs:[{src:"media/glenergy/ba-home.webp",alt:"Home page before and after feedback: before has competing calls to action and a chatbot prompt; after shows the chosen plans and no pending actions",cap:"Before / after: home page",w:1418,h:800},
                 {src:"media/glenergy/ba-retirement.webp",alt:"Retirement plan page before and after feedback: before is a bare dropdown; after shows three clearly labelled investment options",cap:"Before / after: retirement plan page",w:1403,h:736}],
           pair:[{src:"media/glenergy/hifi-choice.webp",alt:"High-fidelity Select Your Retirement Plan page: contribution choices, an employer-match slider and investment option",cap:"High-fidelity choice page",w:1728,h:3062},
@@ -275,11 +277,14 @@ function caseHTML(p,opts={}){
   const H=opts.h||"h2";
   const title=opts.noTitle?"":`<${H} class="c-t${p.t.length>24?" long":""}">${esc(p.t)}</${H}>`;
   /* the project label rides at the start of the line under the title: lowercase, parts split by " / " as in the logo lockup */
-  const lineHTML=`${ctxHTML(p.ctx)}${p.finding?`<p class="c-find"><span class="label">Key finding</span>${esc(p.finding)}</p>`:""}${p.line&&!(p.body&&p.body[0]&&p.body[0].quote)?`<p class="c-line">${esc(p.line)}</p>`:""}`;
+  /* Outcome first: the aim (the case's opening question or prompt) sits above the key finding, so a reader sees what was asked and what came of it.
+     The question section it came from is then not repeated in the body. */
+  const aim=p.body&&p.body[0]&&p.body[0].quote?p.body[0].quote:"";
+  const lineHTML=`${ctxHTML(p.ctx)}${aim?`<p class="c-aim"><span class="label">Aim</span>${esc(aim)}</p>`:""}${p.finding?`<p class="c-find"><span class="label">Key finding</span>${esc(p.finding)}</p>`:""}${p.line&&!aim?`<p class="c-line">${esc(p.line)}</p>`:""}`;
   const imgs=[];const reg=f=>{imgs.push(f);return imgs.length-1};
   if(p.body){
     const hero=p.hero?figHTML(p.hero,reg(p.hero)).replace('class="cf"','class="cf cf-hero"'):"";
-    const blocks=p.body.map(b=>{
+    const blocks=p.body.filter((b,k)=>!(k===0&&aim)).map(b=>{
       let h=`<section class="c-sec cb"><h2 class="c-h">${esc(b.h)}</h2><div class="cb-b">`;
       if(b.quote)h+=`<blockquote class="c-quote">${esc(b.quote)}</blockquote>`;
       if(b.pre&&VIZ[b.pre])h+=`<div class="c-viz">${VIZ[b.pre](b)}</div>`;
@@ -292,6 +297,7 @@ function caseHTML(p,opts={}){
       if(b.split)h+=`<div class="c-div">${b.split.map(([t,xs],k)=>`${k?'<span class="ax" aria-hidden="true"></span>':""}<div class="${k?"r":"l"}"><p class="v-t">${esc(t)}</p><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
       if(b.chips)h+=`<ul class="c-chips">${b.chips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
       (b.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
+      if(b.after)h+=`<p class="c-note">${esc(b.after)}</p>`;
       if(b.viz&&VIZ[b.viz])h+=`<div class="c-viz">${VIZ[b.viz](b)}</div>`;
       if(b.effect){const E=b.effect;h+=`<details class="c-data"><summary>Show data</summary><div class="c-tbl-w"><table class="c-tbl"><thead><tr><th scope="col">Statistic</th><th scope="col" class="n">Value</th></tr></thead><tbody><tr><td>Pearson r</td><td class="n">${v3(E.r)}</td></tr><tr><td>p</td><td class="n">${esc(E.p)}</td></tr><tr><td>R²</td><td class="n">${v3(E.r2)}</td></tr><tr><td>n</td><td class="n">${E.n}</td></tr></tbody></table></div></details>`}
       if(b.themes)h+=treeHTML(b.themes);
