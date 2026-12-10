@@ -146,7 +146,7 @@ const DATA={
           "This project sprint needed to account for financial motivations by the business.",
           "The technical features needed to be more profit-oriented and business-centric, tasking us with changing minor details related to the user experience.",
           "This project needs to include an AI-integrated chatbot.",
-          "By the end of the two-week sprint, we need to have conducted user interviews and present findings alongside a pitch for the client."]},
+          "By the end of the four-week sprint, we need to have conducted user interviews and present findings alongside a pitch for the client."]},
         {h:"Process",p:["As designers, my team stands between the business and the user. In this scenario, we have the responsibility to balance both parties' needs effectively. I initiated conversations in our team about the ethical considerations that result from our design decisions, establishing a consensus about how we approach this project.",
           "We developed three progressively assertive interface iterations. By conducting user testing on the early stages, we measured how specific behavioral nudges, such as altered visual hierarchy and friction in the opt-out processes, impacted both user decision-making and psychological sentiment.",
           "We began by iterating on user flow and low-fidelity mockups."],
