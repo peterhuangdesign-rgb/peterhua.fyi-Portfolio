@@ -17,10 +17,11 @@ UX research + design portfolio for peterhua.fyi. The live site is the repo root,
 | Technology and well-being: an independent interview study | Research, featured 1st | 7 interviews, ages 19–24, Oct–Nov 2025; paper PDF hosted; interactive codebook |
 | Personality, resilience, and life satisfaction | Research | RM2, Aug 2025, n = 52 + 1 interview. Resilience results left out until the scoring is re-checked |
 | Career within spirituality and religion | Research | Cultures of Psychology, Apr 2025, one participant |
-| Wayfarer | Design, featured 2nd | 1st place, CUXD Design-a-thon 2026 (Cornell); two-day sprint, 71 participants |
+| Wayfarer | Design, featured 2nd | 1st place, CUXD Design-a-thon 2026 (Cornell); two-day sprint, 71 participants; first-place mark beside the case title (`award`, `awardHTML`) |
 | Glenergy | Design, featured 3rd | Team of 3, four-week sprint, Fall 2025; dark-patterns study |
 | Chorvivo | Profile/résumé only | Founding Designer, Sep 2026 – present. Confidential: never a project page |
 | Designity, DOROT, Nordoff-Robbins, NOVA | Résumé page | Same data as Profile (`RESUME.experience`) |
+| Fun projects | Fun page (`DATA.fun`) | Game psychology (→ `#indie`), Speakeasy (demo), Iceberg, Agent oversight, Idle, Glass study (hosted under `fun/`), Game soundtrack, Open questions |
 
 Never fabricate participant or judge quotes, results, numbers, dates or methods. Leave `[quote]` / `[ key finding ]` slots for Peter. Flag conflicts; don't silently fix Peter's text.
 
@@ -38,18 +39,21 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 10. **Section headings are one capitalized word:** "Problem", not "The problem".
 11. **Charts:** the 9 Nov 2026 charts (`VIZ` in `shared/core.js`, styles at the end of `shared/core.css`) are the minimum standard. Real data only; validated colours (`--pos` / `--neg`, both themes); hover and keyboard tooltip on every mark; data table behind "Show data"; one axis; no explainer captions. Keep looking into newer forms, never below this.
 12. **One number, everywhere.** A figure (sample size, ages, sprint length, GPA, dates) must match across the case page, Home, résumé page, PDF and LinkedIn. State which comparison a number comes from.
-13. **Say what was tested.** Each case opens with its aim, then the key finding. Directions that weren't tested carry a one-line note saying so (pattern: "Seven interviews: these are directions to test, not proven effects.").
+13. **Say what was tested.** Each case opens with its aim, then the key finding. Where a claim outruns its sample, say so in one line (Glenergy: "Five users in early testing: a signal to test at scale, not a proven effect."). Peter removed the Technology study's note on 10 Dec; don't re-add it.
 
 ## The site now
 
 - **Entry:** every visit opens on `#home`. The scroll story (`#story`, copy in `STORY` in `site/app.js`) is optional, opened from "Read my mission" on Profile.
-- **Rail (desktop) / bottom bar (phones):** p-over-h logo lockup with "Peter Huang" and "UX RESEARCH / HUMAN FACTORS", then Research · Design · Profile · Contact, the section's sub-list, Résumé and Email, and the theme swatch.
+- **Rail (desktop) / bottom bar (phones, five columns):** p-over-h logo lockup with "Peter Huang" and "UX RESEARCH / HUMAN FACTORS", then Research · Design · Profile · Contact · Fun, the section's sub-list, Résumé and Email, and the theme swatch.
 - **Logo:** "p over h" (Peter / Huang, psychology / human factors). The bar appears only in the logo, spans exactly the outer edges of p and h, equidistant between them. The animated logo on Profile cycles the only allowed pairs: peter / huang → psychology / human factors → prototype / hypothesis → product / heuristics (`PAIRS` in `site/app.js`), weight 500, Pause button, still under reduced motion.
 - **Home:** "Hello! I'm Peter Huang." → "I'm a UX researcher trained in psychology and human-computer interaction at NYU. I'm curious about how we design safer systems and more effective experiences." → fact row: Education (NYU, B.S. Applied Psychology · GPA 3.57 / Minor: Integrated Design & Media (HCI)) · Now (Founding Designer at Chorvivo) · Next (Open to research and design roles) → Résumé / Email → smiling photo. Then "Projects": the three featured items in `FEATURED` (`site/app.js`), each with its context line and one image, then "All research" / "All design".
 - **Context line:** every project, job and résumé entry has one lowercase line under its title, parts joined by " / " (`ctx`, rendered by `ctxHTML`).
 - **Case pages** (`caseHTML` in `shared/core.js`): title → context line → **Aim** (the case's opening question or prompt, lifted from the first `quote` section so it isn't repeated) → **Key finding** → lede → meta row → one-word sections.
 - **Interactive codebook** (Technology study, Themes section; `codebookHTML` / `wireCodebook`, data in `codebook` on that section): codes grouped by theme as tabs (arrow keys, Home/End), a panel with definition, verbatim Appendix B quotes and the participants the paper names (quoted / raised it), and a "Words counted across all 7 interviews" bar chart linked to the selected code (bars select codes; tooltips; Show data). All figures come from the paper's Results section.
-- **Profile:** the person only — animated logo, portrait and about, "Beyond work" (What guides me?, Substack button, "Read my mission"), photos of Peter, Outside of work, Photography. Music hidden (`SHOW_MUSIC=false`) until real tracks or links. Education, work, strengths and skills live on the Résumé page.
+- **Profile (10 Dec):** animated logo → portrait and About → **Path** (static diagram from `PROFILE.path`, built with the process-line component: Psychology → Observation → Behavioral data → Usability testing → Design + research → Next, open to research and design roles; the last box dashed) → **Values** (Peter's why text, Substack button; no mission button) → **Photos** (photos of Peter and his photography together in two justified rows, `PHOTO_ROWS`, uncropped, one lightbox) → **Interests**. The story route (`#story`) still exists but nothing links to it. Music hidden (`SHOW_MUSIC=false`). Education, work, strengths and skills live on the Résumé page.
+- **Contact:** label/value rows share one vertical centre (`.kv`, 60px rows).
+- **Fun (`#fun`, 10 Dec):** one card per side project: a line drawing (`FUNART`, ink with one earth accent, lines fade in on view, still under reduced motion), title, context line, one line, and an open button. Apps are static copies of Peter's claude.ai artifacts under `fun/<name>/`, each with its own design system (portfolio rules don't apply inside them). Speakeasy's two-person database only exists on claude.ai, so the copy opens its built-in demo room. Left off on purpose: Thrive (unlisted), Spookee (discontinued), Muskie, Chorvivo/DoDance, client and personal tools.
+- **What 40 indie hits look like (`#indie`, `site/indie.js`, data `media/indie/games.json`):** Steam reviews and screenshot measures for 40 indie games (pulled 10 Dec 2026). Sections: Looks (shelf of 40 palette bars, height = chosen measure), Detail (one game drawn from its numbers: 8×8 detail map with the two most-detailed regions, palette, facts), Reception (Spearman ρ with 95% intervals; 18 tests, one nominal p < .05), Styles (% positive by art, view or HUD on one axis), Play (higher-or-lower between two games, best streak saved in the browser), Method. No screenshots are shown; every drawing comes from the data. Charts size to their container so labels stay readable on phones.
 - **Résumé page (`#resume`):** Education, Experience, Research, Strengths, Skills, from `RESUME`, same renderers as the PDF build.
 - **Themes:** Land (mist ground `#FCFCFA`, ink `#15181A`, earth bar `#7A5636`) and Sea (`#0D3640` ground, `#F5FCFA` letters, aqua bar `#9FE0D2`). One square swatch in the rail toggles them, saved per visitor. Background: the fog and contour texture is drawn once per page, theme or resize, faded toward the page colour (`S.still` in `Fog`); no cursor lens, drift or wipe.
 - **Code:** content in `shared/core.js` (`DATA`, `RESUME`, `PROFILE`, `CONTACT`, `THEMES`, `VIZ`, codebook, case renderer), router and pages in `site/app.js`, styles in `site/app.css` and `shared/core.css`.
@@ -78,11 +82,13 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 ```
 index.html            the website (peterhua.fyi). Hash routes: #home #research #design #profile #contact #resume #story + project ids
 home/index.html       redirects /home → /#home
-site/app.js           router, pages, FEATURED, PAIRS, STORY, theme toggle
+site/app.js           router, pages, FEATURED, PAIRS, STORY, FUNART, theme toggle
+site/indie.js         the indie-games piece (#indie)
+fun/                  hosted side-project apps (speakeasy, iceberg, oversight, idle, glass-study)
 site/app.css          layout, rail, home, case openings (aim, key finding), profile, themes
 shared/core.js        content (DATA, RESUME, PROFILE, CONTACT), case renderer, charts (VIZ), codebook, background
 shared/core.css       tokens, shared components, charts, codebook
-media/                fonts, signature/logo, photos, case images, paper PDF, résumé PDF
+media/                fonts, signature/logo, photos, case images, paper PDF, résumé PDF, indie/games.json
 design/notes/         HANDOFF, field notes, sources, résumé PDF build, grade and nav reports
 design/concepts.html  motion concepts (reference only)
 design/archive/       retired directions (may not render)
