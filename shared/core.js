@@ -191,11 +191,10 @@ const DATA={
   /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
   fun:[
     {t:"Game psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"Why games hold us: the psychology and human factors behind them. First study: what 40 indie hits look like, and whether it matters to players."},
+    {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding. Data stays encrypted behind a passphrase."},
     {t:"Speakeasy",ctx:["Startup","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A little room for two: seven small questions a night, and a wall that glows where you overlap."},
     {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Two people trade voice memos; the themes that keep coming up surface in one shared picture."},
     {t:"Agent oversight",ctx:["Research","Prototype"],art:"watch",open:["Open","fun/oversight/"],line:"Supervise an AI assistant's 20 actions, then see what you caught, missed, and believed you missed."},
-    {t:"Idle",ctx:["App","Prototype"],art:"idle",open:["Open","fun/idle/"],line:"A rest app with no streaks, stats, history or notifications."},
-    {t:"Glass study",ctx:["Visual study","Prototype"],art:"glass",open:["Open","fun/glass-study/"],line:"Shared interests as stained glass: themes bloom where two people's notes overlap."},
     {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s indie game."},
     {t:"Open questions",ctx:["Research","Planning"],art:"rings",line:"How people decide and act under pressure, and how a place shapes whether we feel at home there."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
@@ -326,7 +325,7 @@ function wireCodebook(root){root.querySelectorAll("[data-cbk]").forEach(el=>{
   rows.forEach(r=>{const bar=r.querySelector(".cbk-bar"),go=()=>{const cs=r.dataset.codes.split("|");if(!cs.includes(el.dataset.code))pick(cs[0]);const b=panel.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)panel.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"})};bar.onclick=go;bar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
   pick(tabs[0].dataset.code)})}
 /* first-place mark: a square seal with ribbon tails, ink lines, theme accent tails */
-const awardHTML=a=>`<span class="award" role="img" tabindex="0" aria-label="${esc(a)}" data-tip="${esc(a)}"><svg viewBox="0 0 44 58" aria-hidden="true"><path class="aw-tail" d="M11 38h9v18l-4.5-4-4.5 4z"/><path class="aw-tail" d="M24 38h9v18l-4.5-4-4.5 4z"/><rect class="aw-box" x="2" y="2" width="40" height="40"/><text x="22" y="30" text-anchor="middle">1st</text></svg></span>`;
+const awardHTML=(a,inLink)=>`<span class="award" role="img"${inLink?"":` tabindex="0"`} aria-label="${esc(a)}" data-tip="${esc(a)}"><svg viewBox="0 0 44 58" aria-hidden="true"><path class="aw-tail" d="M11 38h9v18l-4.5-4-4.5 4z"/><path class="aw-tail" d="M24 38h9v18l-4.5-4-4.5 4z"/><rect class="aw-box" x="2" y="2" width="40" height="40"/><text x="22" y="30" text-anchor="middle">1st</text></svg></span>`;
 function caseHTML(p,opts={}){
   const secs=p.sections||[];
   const H=opts.h||"h2";
@@ -554,5 +553,5 @@ function Fog(canvas,{blob=true,blobAt=null}={}){
   return S;
 }
 
-window.Presence={wireCase,DATA,L,CONTACT,RESUME,THEMES,THEME_ALIAS,PROFILE,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Lightbox,Fog,reduce,esc};
+window.Presence={awardHTML,wireCase,DATA,L,CONTACT,RESUME,THEMES,THEME_ALIAS,PROFILE,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Lightbox,Fog,reduce,esc};
 })();

@@ -21,7 +21,7 @@ UX research + design portfolio for peterhua.fyi. The live site is the repo root,
 | Glenergy | Design, featured 3rd | Team of 3, four-week sprint, Fall 2025; dark-patterns study |
 | Chorvivo | Profile/résumé only | Founding Designer, Sep 2026 – present. Confidential: never a project page |
 | Designity, DOROT, Nordoff-Robbins, NOVA | Résumé page | Same data as Profile (`RESUME.experience`) |
-| Fun projects | Fun page (`DATA.fun`) | Game psychology (→ `#indie`), Speakeasy (demo), Iceberg, Agent oversight, Idle, Glass study (hosted under `fun/`), Game soundtrack, Open questions |
+| Fun projects | Fun page (`DATA.fun`) | Game psychology (→ `#indie`), Thrive (→ `thrive/`), Speakeasy (demo), Iceberg, Agent oversight (hosted under `fun/`), Game soundtrack, Open questions. Idle and Glass study were removed (10 Dec) |
 
 Never fabricate participant or judge quotes, results, numbers, dates or methods. Leave `[quote]` / `[ key finding ]` slots for Peter. Flag conflicts; don't silently fix Peter's text.
 
@@ -53,6 +53,9 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 - **Profile (10 Dec):** animated logo → portrait and About → **Path** (static diagram from `PROFILE.path`, built with the process-line component: Psychology → Observation → Behavioral data → Usability testing → Design + research → Next, open to research and design roles; the last box dashed) → **Values** (Peter's why text, Substack button; no mission button) → **Photos** (photos of Peter and his photography together in two justified rows, `PHOTO_ROWS`, uncropped, one lightbox) → **Interests**. The story route (`#story`) still exists but nothing links to it. Music hidden (`SHOW_MUSIC=false`). Education, work, strengths and skills live on the Résumé page.
 - **Contact:** label/value rows share one vertical centre (`.kv`, 60px rows).
 - **Fun (`#fun`, 10 Dec):** one card per side project: a line drawing (`FUNART`, ink with one earth accent, lines fade in on view, still under reduced motion), title, context line, one line, and an open button. Apps are static copies of Peter's claude.ai artifacts under `fun/<name>/`, each with its own design system (portfolio rules don't apply inside them). Speakeasy's two-person database only exists on claude.ai, so the copy opens its built-in demo room. Left off on purpose: Thrive (unlisted), Spookee (discontinued), Muskie, Chorvivo/DoDance, client and personal tools.
+- **Fun buttons:** each card's button is pinned to the card foot (`.fun-go`, `margin-top:auto`), same width, so buttons in a row sit on one line.
+- **1st-place mark (`awardHTML`):** square one cap-height tall on the title baseline, ribbons hang like descenders; sized in `em` so it matches whatever title it sits beside. On Home, Design and the case title (no tab stop inside a link).
+- **Indie piece (`#indie`, `site/indie.js`, `media/indie/games.json`):** Lessons (seven, every number computed from the rows, three outside links), Trends (average-frame colors, brightness by Steam genre, four visual families), Looks, Detail (the game's main Steam screenshot with the two most-detailed regions drawn on it, credited "© developer · Steam store"), Reception, Styles, Play (screenshots revealed with the answer), Method. Screenshots are hotlinked from Steam's image server, never copied into the repo; if one fails, the drawn map stands in.
 - **What 40 indie hits look like (`#indie`, `site/indie.js`, data `media/indie/games.json`):** Steam reviews and screenshot measures for 40 indie games (pulled 10 Dec 2026). Sections: Looks (shelf of 40 palette bars, height = chosen measure), Detail (one game drawn from its numbers: 8×8 detail map with the two most-detailed regions, palette, facts), Reception (Spearman ρ with 95% intervals; 18 tests, one nominal p < .05), Styles (% positive by art, view or HUD on one axis), Play (higher-or-lower between two games, best streak saved in the browser), Method. No screenshots are shown; every drawing comes from the data. Charts size to their container so labels stay readable on phones.
 - **Résumé page (`#resume`):** Education, Experience, Research, Strengths, Skills, from `RESUME`, same renderers as the PDF build.
 - **Themes:** Land (mist ground `#FCFCFA`, ink `#15181A`, earth bar `#7A5636`) and Sea (`#0D3640` ground, `#F5FCFA` letters, aqua bar `#9FE0D2`). One square swatch in the rail toggles them, saved per visitor. Background: the fog and contour texture is drawn once per page, theme or resize, faded toward the page colour (`S.still` in `Fog`); no cursor lens, drift or wipe.
@@ -84,7 +87,7 @@ index.html            the website (peterhua.fyi). Hash routes: #home #research #
 home/index.html       redirects /home → /#home
 site/app.js           router, pages, FEATURED, PAIRS, STORY, FUNART, theme toggle
 site/indie.js         the indie-games piece (#indie)
-fun/                  hosted side-project apps (speakeasy, iceberg, oversight, idle, glass-study)
+fun/                  hosted side-project apps (speakeasy, iceberg, oversight)
 site/app.css          layout, rail, home, case openings (aim, key finding), profile, themes
 shared/core.js        content (DATA, RESUME, PROFILE, CONTACT), case renderer, charts (VIZ), codebook, background
 shared/core.css       tokens, shared components, charts, codebook
@@ -93,12 +96,12 @@ design/notes/         HANDOFF, field notes, sources, résumé PDF build, grade a
 design/concepts.html  motion concepts (reference only)
 design/archive/       retired directions (may not render)
 .claude/skills/design-grade/  grading rubric
-thrive/               unlisted Thrive tool (peterhua.fyi/thrive/): never link it from the site
+thrive/               Thrive tool (peterhua.fyi/thrive/): linked from Fun only
 ```
 
-## Thrive (peterhua.fyi/thrive/, unlisted)
+## Thrive (peterhua.fyi/thrive/, linked from Fun)
 
-Peter's customer-insights tool for the DoDance team (Nov 30, 2026). Not part of the portfolio: never link it, never list it, keep `noindex`. Its own design system (Thrive green notebook: Fraunces / IBM Plex), so the portfolio's hard rules above do not apply to it, except rule 9 (no explainer text).
+Peter's customer-insights tool for the DoDance team (Nov 30, 2026). Linked from the Fun page only, at Peter's request (10 Dec 2026); never from Research, Design or Home. Card copy names no team or client. Keep `noindex`. Its own design system (Thrive green notebook: Fraunces / IBM Plex), so the portfolio's hard rules above do not apply to it, except rule 9 (no explainer text).
 
 - **Everything in `thrive/data/` is encrypted.** The repo is public. Transcripts (`data/t/*.enc`) and the analysis (`data/analysis.enc`) are AES-256-GCM with a key derived from the team passphrase (PBKDF2-SHA256, 600k iterations, salt in `data/meta.json`). Never commit plaintext transcripts, quotes or the passphrase anywhere in this repo, including commit messages.
 - **Adding transcripts:** on the page (needs a fine-grained GitHub token with contents write on this repo, stored only in that browser), or in chat: `THRIVE_PASS=… python3 thrive/tools/vault.py add file.txt --title … --who … --date …`.

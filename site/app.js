@@ -2,7 +2,7 @@
    Every visit opens on #home: who Peter is in a few lines, then three featured projects.
    The scroll story (#story) is optional, opened from the "Read my story" button on Profile. */
 (function(){
-const {wireCase,DATA,CONTACT,THEMES,THEME_ALIAS,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Fog,reduce,esc}=Presence;
+const {awardHTML,wireCase,DATA,CONTACT,THEMES,THEME_ALIAS,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Fog,reduce,esc}=Presence;
 const $=id=>document.getElementById(id);
 const main=$("main"),nav4=$("nav4"),sub=$("sub"),subList=$("sub-list"),prog=$("prog"),story=$("story");
 const byId=id=>DATA.all.find(p=>p.id===id);
@@ -90,7 +90,7 @@ function typeIntro(root){
 /* ---------- pages ---------- */
 const idxRows=list=>`<ol class="idx">${list.map(p=>`<li><a href="#${p.id}"><span class="t">${esc(p.t)}</span><span class="k">${esc(p.tag)}</span></a></li>`).join("")}</ol>`;
 const workBlock=p=>`<article class="work${p.kind==="research"?" r":""}" id="w-${p.id}" data-id="${p.id}"><a href="#${p.id}">
-  <div class="work-h"><h2>${esc(p.t)}</h2>${ARR}</div>
+  <div class="work-h"><h2>${esc(p.t)}${p.award?awardHTML(p.award,1):""}</h2>${ARR}</div>
   ${ctxHTML(p.ctx)}${p.line?`<p class="line">${esc(p.line)}</p>`:""}
   ${p.hero?`<img class="work-img" src="${p.hero.src}" alt="" loading="lazy"${p.hero.w?` width="${p.hero.w}" height="${p.hero.h}"`:""}>`:""}</a></article>`;
 /* Featured work: three projects, one after another, research first. Chorvivo is under wraps: Profile > Work only.
@@ -106,7 +106,7 @@ const FEATURED=[
 ];
 const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
   return `<article class="fw"><a href="#${p.id}">
-    <div class="fw-h"><span class="fw-t">${esc(p.t)}</span>${ARR}</div>
+    <div class="fw-h"><span class="fw-t">${esc(p.t)}${p.award?awardHTML(p.award,1):""}</span>${ARR}</div>
     ${ctxHTML(p.ctx)}
     ${f.img?`<img class="fw-img" src="${f.img}" alt="${esc(f.alt||"")}" loading="lazy"${f.w?` width="${f.w}" height="${f.h}"`:""}>`:""}</a></article>`}).join("");
 /* Fun: line drawings, one per project. Lines ease in when the card enters view (opacity only); reduced motion shows them at once. */
@@ -116,8 +116,7 @@ const FUNART={
   berg:`<path d="M12 84H188"/><path d="M70 84L92 44L106 60L118 48L134 84"/><path d="M70 84L46 132L80 176L150 168L168 118L134 84" class="fade"/><rect x="86" y="112" width="10" height="10" class="fill acc"/><rect x="116" y="132" width="10" height="10" class="fill"/><rect x="72" y="146" width="10" height="10" class="fill"/>`,
   staff:`<path d="M16 64H184"/><path d="M16 82H184"/><path d="M16 100H184"/><path d="M16 118H184"/><path d="M16 136H184"/><rect x="44" y="112" width="14" height="12" class="fill"/><path d="M58 118V70"/><rect x="84" y="94" width="14" height="12" class="fill acc"/><path d="M98 100V52"/><rect x="124" y="76" width="14" height="12" class="fill"/><path d="M138 82V34"/><rect x="156" y="104" width="14" height="12" class="fill"/><path d="M170 110V62"/>`,
   watch:`<rect x="30" y="30" width="28" height="28"/><rect x="72" y="30" width="28" height="28" class="fill"/><rect x="114" y="30" width="28" height="28"/><rect x="156" y="30" width="14" height="28" class="fade"/><rect x="30" y="72" width="28" height="28" class="fill"/><rect x="72" y="72" width="28" height="28"/><rect x="114" y="72" width="28" height="28" class="fill acc"/><rect x="156" y="72" width="14" height="28" class="fade"/><rect x="30" y="114" width="28" height="28"/><rect x="72" y="114" width="28" height="28" class="fill"/><rect x="114" y="114" width="28" height="28" class="fade2"/><rect x="156" y="114" width="14" height="28" class="fade2"/><path d="M30 166H170"/>`,
-  idle:`<path d="M40 150H160"/><path d="M100 150V118" class="fade"/><path d="M124 70A34 34 0 1 1 86 46A26 26 0 0 0 124 70Z" class="acc"/>`,
-  glass:`<path d="M22 22H178V178H22Z"/><path d="M22 92L76 64L100 22"/><path d="M76 64L96 120L22 140"/><path d="M96 120L150 96L178 120"/><path d="M150 96L132 22"/><path d="M96 120L112 178"/><rect x="82" y="78" width="12" height="12" class="fill acc"/><rect x="134" y="132" width="12" height="12" class="fill"/>`,
+  codes:`<rect x="34" y="22" width="132" height="156"/><path d="M52 52H148"/><path d="M52 72H130" class="fade"/><path d="M52 92H142"/><path d="M52 112H120" class="fade"/><path d="M52 132H146"/><path d="M52 152H110" class="fade"/><rect x="170" y="46" width="12" height="12" class="fill acc"/><rect x="170" y="86" width="12" height="12" class="fill"/><rect x="170" y="126" width="12" height="12" class="fill acc"/>`,
   rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
   const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
