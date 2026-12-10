@@ -1,0 +1,107 @@
+# Portfolio Lab — Peter Huang
+
+UX research + design portfolio for peterhua.fyi. The live site is the repo root, served by GitHub Pages from `main`. Design explorations and notes live in `design/`. Read this whole file before touching a page. Rewritten 10 Dec 2026 from `design/notes/HANDOFF.md` and the code; where they disagree, the code and this file win.
+
+## Who it's for
+
+- **Owner:** Peter Huang. B.S. Applied Psychology (NYU, May 2026), minor in Integrated Design & Media (HCI/UX). No Philosophy minor, anywhere.
+- **Positioning:** researcher first, designer second. Open to research and design roles; not committed to human factors or a master's yet, so no copy should promise either.
+- **Contact:** peterhuangdesign@gmail.com · linkedin.com/in/peterhuaux · Orange County, California.
+- **Résumé:** the site uses `media/resume-human-factors.pdf`, built from `RESUME` by `design/notes/build-resume-pdf.js`. Any change to `RESUME` means rebuilding the PDF. GPA 3.57 overall / 3.73 major: Home shows 3.57 only; the résumé page and PDF show both.
+- **Reader:** a hiring researcher or design lead with ~90 seconds. They need: what Peter studies, how he studies it, one proof of outcome. Everything else is optional depth.
+
+## Content (source of truth is Peter's Portfolio Master File — sync from there, never invent)
+
+| Item | Where | Notes |
+|---|---|---|
+| Technology and well-being: an independent interview study | Research, featured 1st | 7 interviews, ages 19–24, Oct–Nov 2025; paper PDF hosted; interactive codebook |
+| Personality, resilience, and life satisfaction | Research | RM2, Aug 2025, n = 52 + 1 interview. Resilience results left out until the scoring is re-checked |
+| Career within spirituality and religion | Research | Cultures of Psychology, Apr 2025, one participant |
+| Wayfarer | Design, featured 2nd | 1st place, CUXD Design-a-thon 2026 (Cornell); two-day sprint, 71 participants |
+| Glenergy | Design, featured 3rd | Team of 3, four-week sprint, Fall 2025; dark-patterns study |
+| Chorvivo | Profile/résumé only | Founding Designer, Sep 2026 – present. Confidential: never a project page |
+| Designity, DOROT, Nordoff-Robbins, NOVA | Résumé page | Same data as Profile (`RESUME.experience`) |
+
+Never fabricate participant or judge quotes, results, numbers, dates or methods. Leave `[quote]` / `[ key finding ]` slots for Peter. Flag conflicts; don't silently fix Peter's text.
+
+## Hard rules (every direction)
+
+1. **Text is minimal.** One title, at most one line under it. No kicker/eyebrow above a title *and* subtitle below it. No welcome copy, no instructions longer than three words.
+2. **Square corners.** `border-radius: 0` on buttons, inputs, media, panels. No pill buttons. (Chart bars keep their small 4px top radius.)
+3. **All sans-serif.** Display: Darker Grotesque; body: Albert Sans (self-hosted). Banned as display: Inter, Roboto, Arial, Helvetica, Open Sans, Lato, Space Grotesk, Clash Display, Raleway, system-ui.
+4. **No AI tropes:** purple/blue gradients, 3-up icon feature grids, centered everything, glass panels, glow-on-black, emoji, stat triplets, "Get started / Learn more", marketing verbs ("unlock", "elevate", "seamless").
+5. **Motion has a job.** One authored motion idea per direction. `transform`/`opacity` only for DOM. Every effect has a `prefers-reduced-motion` still frame. Cap DPR at 1.5; pause rendering when the tab is hidden.
+6. **Complete at rest.** The first still frame shows name, role, and the project list. Animation enhances; it never gates reading.
+7. **Keyboard + touch parity.** Every hover interaction has a click/tap and Enter equivalent. Focus rings visible. Targets ≥ 44px.
+8. **Contrast AA** for all readable text, including text over the background.
+9. **No explainer text.** Never add "how to read this" lines to any design ("Read left to right…", "Filled squares mark…", "Each square is…"). Titles, labels and the design carry the meaning. (Peter, 9 Nov 2026; applies to every design.)
+10. **Section headings are one capitalized word:** "Problem", not "The problem".
+11. **Charts:** the 9 Nov 2026 charts (`VIZ` in `shared/core.js`, styles at the end of `shared/core.css`) are the minimum standard. Real data only; validated colours (`--pos` / `--neg`, both themes); hover and keyboard tooltip on every mark; data table behind "Show data"; one axis; no explainer captions. Keep looking into newer forms, never below this.
+12. **One number, everywhere.** A figure (sample size, ages, sprint length, GPA, dates) must match across the case page, Home, résumé page, PDF and LinkedIn. State which comparison a number comes from.
+13. **Say what was tested.** Each case opens with its aim, then the key finding. Directions that weren't tested carry a one-line note saying so (pattern: "Seven interviews: these are directions to test, not proven effects.").
+
+## The site now
+
+- **Entry:** every visit opens on `#home`. The scroll story (`#story`, copy in `STORY` in `site/app.js`) is optional, opened from "Read my mission" on Profile.
+- **Rail (desktop) / bottom bar (phones):** p-over-h logo lockup with "Peter Huang" and "UX RESEARCH / HUMAN FACTORS", then Research · Design · Profile · Contact, the section's sub-list, Résumé and Email, and the theme swatch.
+- **Logo:** "p over h" (Peter / Huang, psychology / human factors). The bar appears only in the logo, spans exactly the outer edges of p and h, equidistant between them. The animated logo on Profile cycles the only allowed pairs: peter / huang → psychology / human factors → prototype / hypothesis → product / heuristics (`PAIRS` in `site/app.js`), weight 500, Pause button, still under reduced motion.
+- **Home:** "Hello! I'm Peter Huang." → "I'm a UX researcher trained in psychology and human-computer interaction at NYU. I'm curious about how we design safer systems and more effective experiences." → fact row: Education (NYU, B.S. Applied Psychology · GPA 3.57 / Minor: Integrated Design & Media (HCI)) · Now (Founding Designer at Chorvivo) · Next (Open to research and design roles) → Résumé / Email → smiling photo. Then "Projects": the three featured items in `FEATURED` (`site/app.js`), each with its context line and one image, then "All research" / "All design".
+- **Context line:** every project, job and résumé entry has one lowercase line under its title, parts joined by " / " (`ctx`, rendered by `ctxHTML`).
+- **Case pages** (`caseHTML` in `shared/core.js`): title → context line → **Aim** (the case's opening question or prompt, lifted from the first `quote` section so it isn't repeated) → **Key finding** → lede → meta row → one-word sections.
+- **Interactive codebook** (Technology study, Themes section; `codebookHTML` / `wireCodebook`, data in `codebook` on that section): codes grouped by theme as tabs (arrow keys, Home/End), a panel with definition, verbatim Appendix B quotes and the participants the paper names (quoted / raised it), and a "Words counted across all 7 interviews" bar chart linked to the selected code (bars select codes; tooltips; Show data). All figures come from the paper's Results section.
+- **Profile:** the person only — animated logo, portrait and about, "Beyond work" (What guides me?, Substack button, "Read my mission"), photos of Peter, Outside of work, Photography. Music hidden (`SHOW_MUSIC=false`) until real tracks or links. Education, work, strengths and skills live on the Résumé page.
+- **Résumé page (`#resume`):** Education, Experience, Research, Strengths, Skills, from `RESUME`, same renderers as the PDF build.
+- **Themes:** Land (mist ground `#FCFCFA`, ink `#15181A`, earth bar `#7A5636`) and Sea (`#0D3640` ground, `#F5FCFA` letters, aqua bar `#9FE0D2`). One square swatch in the rail toggles them, saved per visitor. Background: the fog and contour texture is drawn once per page, theme or resize, faded toward the page colour (`S.still` in `Fog`); no cursor lens, drift or wipe.
+- **Code:** content in `shared/core.js` (`DATA`, `RESUME`, `PROFILE`, `CONTACT`, `THEMES`, `VIZ`, codebook, case renderer), router and pages in `site/app.js`, styles in `site/app.css` and `shared/core.css`.
+
+## Field notes (behind the scenes)
+
+- `design/notes/sources.md`: the sources the weekly run reads (First of Kind and what its guests follow, AI/product podcasts and newsletters, SF/NYC conferences, startup hiring signals, research and human factors). Edit it to change what gets read.
+- `design/notes/field-notes.md`: dated findings and suggestions, newest first.
+- A scheduled task ("Portfolio field notes", Sundays 5:38pm Pacific) adds an edition on a `field-notes/YYYY-MM-DD` branch and messages Peter. It never touches `main` or any site file; suggestions become changes only when Peter says so.
+- Never link the field notes, sources or Situation Aware (Peter's Substack blog) from the site until Peter asks.
+
+## Reference
+
+- **Motion concepts** (`design/concepts.html`, low-fi, awaiting a pick): line puzzle, soft town, bike ride, story, affinity board, darkroom, piano roll.
+- **What award-winning portfolios do:** one interaction idea executed everywhere; the index is the experience; work first, words last; motion paced to reading; craft visible in the build. Peter's edge: showing method and evidence inside the same frame.
+- **Rejected (don't redo):** see `design/notes/HANDOFF.md` §6 (logo rounds, slash p/h, bar as a site-wide device, 3-card featured row, bento grid, terminal layout).
+
+## Tooling
+
+- **Design grading:** `.claude/skills/design-grade/` (trimmed from gstack `design-review`, MIT). Run after any visual change; regrade until every page is A.
+- **Screenshots:** headless Chrome via Playwright (`/usr/bin/google-chrome`, `--use-gl=swiftshader`); set `localStorage['ph-theme']` to `land` or `sea`.
+- **Figma MCP:** view-only seat; can't read layer data.
+
+## File map
+
+```
+index.html            the website (peterhua.fyi). Hash routes: #home #research #design #profile #contact #resume #story + project ids
+home/index.html       redirects /home → /#home
+site/app.js           router, pages, FEATURED, PAIRS, STORY, theme toggle
+site/app.css          layout, rail, home, case openings (aim, key finding), profile, themes
+shared/core.js        content (DATA, RESUME, PROFILE, CONTACT), case renderer, charts (VIZ), codebook, background
+shared/core.css       tokens, shared components, charts, codebook
+media/                fonts, signature/logo, photos, case images, paper PDF, résumé PDF
+design/notes/         HANDOFF, field notes, sources, résumé PDF build, grade and nav reports
+design/concepts.html  motion concepts (reference only)
+design/archive/       retired directions (may not render)
+.claude/skills/design-grade/  grading rubric
+thrive/               unlisted Thrive tool (peterhua.fyi/thrive/): never link it from the site
+```
+
+## Thrive (peterhua.fyi/thrive/, unlisted)
+
+Peter's customer-insights tool for the DoDance team (Nov 30, 2026). Not part of the portfolio: never link it, never list it, keep `noindex`. Its own design system (Thrive green notebook: Fraunces / IBM Plex), so the portfolio's hard rules above do not apply to it, except rule 9 (no explainer text).
+
+- **Everything in `thrive/data/` is encrypted.** The repo is public. Transcripts (`data/t/*.enc`) and the analysis (`data/analysis.enc`) are AES-256-GCM with a key derived from the team passphrase (PBKDF2-SHA256, 600k iterations, salt in `data/meta.json`). Never commit plaintext transcripts, quotes or the passphrase anywhere in this repo, including commit messages.
+- **Adding transcripts:** on the page (needs a fine-grained GitHub token with contents write on this repo, stored only in that browser), or in chat: `THRIVE_PASS=… python3 thrive/tools/vault.py add file.txt --title … --who … --date …`.
+- **Analysis happens in chat with Claude, not on the page.** Workflow: `vault.py dump /tmp/dump.json` → read every transcript → code verbatim excerpts against the codebook (ids `t1…`), sentiment −1/0/1, per-interview `summary`, project `synthesis` with `[Q1]` citations mapped to `{i: transcript id, x: excerpt index}`, optional `notes` → `vault.py publish analysis.json` (refuses non-verbatim excerpts) → commit and push. The page computes all counts from the coding.
+- Analysis JSON: `{project, codebook:[{id,name,definition,include,exclude}], interviews:{<id>:{title,who,date,words,summary,excerpts:[{t,th:[ids],s}]}}, synthesis:{md,quotes:{Q1:{i,x}}}, notes}`.
+
+## Working agreement
+
+- Change only what Peter asks for. Use Peter's words. Flag, don't fix, conflicts in his text.
+- Back up first: push a `backup/before-…` branch from `main` (tags are refused by the proxy).
+- Content first, then visuals. Work on a branch; test at 375 / 768 / 1440, both themes, reduced motion on, keyboard only; no sideways scroll, no console errors, no lorem ipsum. Regrade after every visual change.
+- Pushing to `main` updates the live site within a few minutes. Merge only after Peter's go-ahead for that change.
