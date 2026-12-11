@@ -191,6 +191,7 @@ const DATA={
   /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
   fun:[
     {t:"Game psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"Why games hold us: the psychology and human factors behind them. First study: what 40 indie hits look like, and whether it matters to players."},
+    {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A starting structure for inspecting a game's usability with Pinelle, Wong and Stach's ten heuristics: how they were built, how to apply them, and a template to copy."},
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding. Data stays encrypted behind a passphrase."},
     {t:"Speakeasy",ctx:["Startup","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A little room for two: seven small questions a night, and a wall that glows where you overlap."},
     {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Two people trade voice memos; the themes that keep coming up surface in one shared picture."},
@@ -553,5 +554,5 @@ function Fog(canvas,{blob=true,blobAt=null}={}){
   return S;
 }
 
-window.Presence={awardHTML,wireCase,DATA,L,CONTACT,RESUME,THEMES,THEME_ALIAS,PROFILE,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Lightbox,Fog,reduce,esc};
+window.Presence={viz:{sv,tx,hbar,vbar,tipA},awardHTML,wireCase,DATA,L,CONTACT,RESUME,THEMES,THEME_ALIAS,PROFILE,caseHTML,ctxHTML,metaIn,profileHTML,resumeHTML,wireProfile,Lightbox,Fog,reduce,esc};
 })();

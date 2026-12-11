@@ -485,3 +485,67 @@ html[data-theme="sea"] .ind-zoom span{color:#0D3640}
 .fun-b{display:flex;flex-direction:column;min-height:100%}
 .fun-go{margin:auto 0 0!important;padding-top:24px;display:flex;align-items:flex-end;min-height:68px}
 .fun-go .btn{min-width:168px;justify-content:space-between}
+/* heuristics page */
+.heu-prose{max-width:68ch}
+.heu-prose p,.heu-prose-s{font-size:17px;line-height:1.6;margin:0 0 16px}
+.heu-gap{margin-top:36px}
+.heu-flow b{display:block;font:500 19px/1.25 var(--display);margin-bottom:2px}
+.heu-flow .f-t{font-size:15px;color:var(--graphite);line-height:1.5}
+.heu-cats{display:flex;flex-wrap:wrap;gap:3px;max-width:640px;margin:8px 0 14px}
+.heu-cg{display:contents}
+.heu-cg i{width:22px;height:22px;border:1.5px solid var(--ink)}
+.heu-cg.on i{background:var(--pos);border-color:var(--pos)}
+.heu-cg.off i{background:transparent;border-color:var(--graphite)}
+.heu-cats .heu-cg:focus-visible i{outline:2px solid var(--lichen);outline-offset:1px}
+.heu-key{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--graphite)}
+.heu-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--graphite)}
+.heu-key .on i{background:var(--pos);border-color:var(--pos)}
+.heu-key b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.heu-ln{fill:none;stroke:var(--graphite);stroke-width:1.2;opacity:.35}
+.heu-ln.on{stroke:var(--earth);stroke-width:2.5;opacity:1}
+.heu-pb{fill:var(--mist);stroke:var(--ink);stroke-width:1.2}
+.heu-pb.on{fill:var(--earth);stroke:var(--earth)}
+.viz .heu-tn{fill:var(--mist)}
+.heu-hb{cursor:pointer;outline:none}
+.heu-hb rect{fill:var(--mist);stroke:var(--ink);stroke-width:1.2}
+.heu-hb.on rect{fill:var(--ink)}
+.heu-hb.on text{fill:var(--mist)}
+.heu-hb:focus-visible rect{stroke:var(--lichen);stroke-width:3}
+.heu-seg{margin:20px 0 0}
+.heu-seg .btn{min-width:56px;justify-content:center}
+.heu-seg .btn[aria-pressed="true"]{background:var(--ink);color:var(--mist)}
+.heu-card{border-top:1px solid var(--ink);margin-top:20px;padding-top:16px;max-width:68ch}
+.heu-ct{margin:0 0 14px;font:500 24px/1.2 var(--display)}
+.heu-ct span{display:inline-block;min-width:2.4em;color:var(--earth)}
+.heu-dl{margin:0;display:grid;gap:12px}
+.heu-dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}
+.heu-dl dt{font:500 12px/1.6 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--graphite)}
+.heu-dl dd{margin:0;font-size:16px;line-height:1.5}
+.heu-from{display:block}
+.heu-from b{display:inline-block;min-width:1.8em;color:var(--earth);font-weight:500;font-variant-numeric:tabular-nums}
+.heu-sev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px;align-items:end;margin-top:8px}
+.heu-sv{display:grid;gap:6px;outline:none}
+.heu-sv i{display:block;height:calc(var(--n) * 16px);background:var(--neg);opacity:calc(.3 + var(--n) * .175)}
+.heu-sv b{font:500 20px/1 var(--display)}
+.heu-sv span{font-size:14px;color:var(--graphite)}
+.heu-sv:focus-visible{outline:2px solid var(--lichen);outline-offset:4px}
+.heu-dots{margin-top:28px}
+.heu-dots .d-sq i{border-color:var(--pos)}
+.heu-dots .d-sq i.on{background:var(--pos)}
+.heu-dots p{margin:0;font-size:15px}
+.heu-outline{margin:0;padding:0;list-style:none;counter-reset:ho;display:grid;gap:0;max-width:68ch}
+.heu-outline li{counter-increment:ho;display:grid;grid-template-columns:2.4em minmax(0,14em) minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;align-items:baseline}
+.heu-outline li::before{content:counter(ho,decimal-leading-zero);color:var(--earth);font:500 14px var(--display);font-variant-numeric:tabular-nums}
+.heu-outline b{font-weight:500}
+.heu-outline span{color:var(--graphite)}
+.heu-go{margin:24px 0 0}
+.heu-lim,.heu-src{margin:0;padding-left:1.1em;display:grid;gap:10px;max-width:68ch;font-size:16px;line-height:1.55}
+.heu-src a{color:inherit;text-underline-offset:3px;word-break:break-word}
+@media (max-width:560px){.heu-outline li{grid-template-columns:2.4em minmax(0,1fr)}.heu-outline span{grid-column:2}.heu-dl div{grid-template-columns:1fr;gap:2px}}
+.viz .heu-alt{fill:var(--graphite)}
+.cb-b .heu-gap{margin-top:40px!important}
+.c-flow.heu-flow .f-t b{display:block;font:500 19px/1.25 var(--display);color:var(--ink);margin-bottom:2px}
+.heu-dots .d-row p{grid-column:3}
+.heu-log .c-tbl td:nth-child(3),.heu-log .c-tbl td:nth-child(8){min-width:220px}
+.heu-log .c-tbl{min-width:900px}
+.cb-b .heu-go{margin:28px 0 0}

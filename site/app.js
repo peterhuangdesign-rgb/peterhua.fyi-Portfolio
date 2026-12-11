@@ -117,6 +117,7 @@ const FUNART={
   staff:`<path d="M16 64H184"/><path d="M16 82H184"/><path d="M16 100H184"/><path d="M16 118H184"/><path d="M16 136H184"/><rect x="44" y="112" width="14" height="12" class="fill"/><path d="M58 118V70"/><rect x="84" y="94" width="14" height="12" class="fill acc"/><path d="M98 100V52"/><rect x="124" y="76" width="14" height="12" class="fill"/><path d="M138 82V34"/><rect x="156" y="104" width="14" height="12" class="fill"/><path d="M170 110V62"/>`,
   watch:`<rect x="30" y="30" width="28" height="28"/><rect x="72" y="30" width="28" height="28" class="fill"/><rect x="114" y="30" width="28" height="28"/><rect x="156" y="30" width="14" height="28" class="fade"/><rect x="30" y="72" width="28" height="28" class="fill"/><rect x="72" y="72" width="28" height="28"/><rect x="114" y="72" width="28" height="28" class="fill acc"/><rect x="156" y="72" width="14" height="28" class="fade"/><rect x="30" y="114" width="28" height="28"/><rect x="72" y="114" width="28" height="28" class="fill"/><rect x="114" y="114" width="28" height="28" class="fade2"/><rect x="156" y="114" width="14" height="28" class="fade2"/><path d="M30 166H170"/>`,
   codes:`<rect x="34" y="22" width="132" height="156"/><path d="M52 52H148"/><path d="M52 72H130" class="fade"/><path d="M52 92H142"/><path d="M52 112H120" class="fade"/><path d="M52 132H146"/><path d="M52 152H110" class="fade"/><rect x="170" y="46" width="12" height="12" class="fill acc"/><rect x="170" y="86" width="12" height="12" class="fill"/><rect x="170" y="126" width="12" height="12" class="fill acc"/>`,
+  heur:`<rect x="34" y="26" width="132" height="148"/><path d="M34 63H166M34 100H166M34 137H166"/><path d="M74 26V174" class="fade"/><rect x="46" y="37" width="16" height="16" class="fill acc"/><rect x="46" y="74" width="16" height="16" class="fill"/><rect x="46" y="111" width="16" height="16"/><rect x="46" y="148" width="16" height="16" class="fill"/><path d="M86 45H150M86 82H134M86 119H156M86 156H118" class="fade"/>`,
   rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
   const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
@@ -130,6 +131,7 @@ const PAGES={
     <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
   fun:()=>`<h1 class="ph1">Fun</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
   indie:()=>Indie.html(),
+  heuristics:()=>Heuristics.html(),
   research:()=>`<h1 class="ph1">Research</h1>${DATA.research.map(workBlock).join("")}`,
   design:()=>`<h1 class="ph1">Design</h1>${DATA.design.map(workBlock).join("")}`,
   profile:()=>`<div class="case">${profileHTML({h:"h1"}).replace('<h1 class="c-t">Profile</h1>',`<h1 class="sr">Profile</h1><div class="phm-hero">${PHM}</div>`)}</div>`,
@@ -235,7 +237,7 @@ function route(){
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key==="indie"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -243,13 +245,14 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    document.title=p?`${p.short} — Peter Huang`:key==="indie"?"What 40 indie hits look like — Peter Huang":key==="home"?"Peter Huang — UX research & design":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p?`${p.short} — Peter Huang`:key==="indie"?"What 40 indie hits look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="home"?"Peter Huang — UX research & design":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
     if(key==="indie")Indie.mount(main);
+    if(key==="heuristics")Heuristics.mount(main);
     if(p)wireCase(main,p);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"||key==="indie"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}
