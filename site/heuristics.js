@@ -50,7 +50,7 @@ const flow=steps=>`<ol class="c-flow heu-flow">${steps.map(([n,a,b])=>`<li><span
 
 /* ---------- shell: complete at rest, charts fill in ---------- */
 function shell(){const total=PROB.reduce((s,p)=>s+p[4],0);
-return `<p class="back"><a class="back-a" href="#fun" aria-label="Back to Fun">← Fun</a></p>
+return `<p class="back"><a class="back-a" href="#fun" aria-label="Back to Side Projects">← Side Projects</a></p>
 <div class="case heu">
   <h1 class="c-t long">Heuristic evaluation for games</h1>
   ${ctxHTML(["Games user research","Method template"])}

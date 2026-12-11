@@ -1,0 +1,464 @@
+{
+ "selected": {
+  "reception": [
+   1301060,
+   1302000,
+   1291860,
+   1304320,
+   1286880,
+   1283770,
+   1287130,
+   1296400,
+   269210,
+   2399830,
+   1304090,
+   1468810,
+   1300700,
+   1309990,
+   1288610,
+   1300920,
+   1433140,
+   1295900,
+   299740,
+   903950
+  ],
+  "reach": [
+   1303010,
+   1314620,
+   1316390,
+   1304470,
+   1282370,
+   1300310,
+   1304400,
+   1290980,
+   1314870,
+   1281170,
+   1287540,
+   1295000,
+   1288420,
+   1300060,
+   1316160,
+   1291170,
+   1297270,
+   1304770,
+   1303670,
+   1302230
+  ]
+ },
+ "log": {
+  "reception": [
+   {
+    "appid": 1301060,
+    "name": "EreaDrone : FPV Drone Simulator",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1302000,
+    "name": "Infectious",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1291860,
+    "name": "Rough Justice: '84",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1304320,
+    "name": "重装无限·Metal Infinite",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1286880,
+    "name": "Ship Graveyard Simulator",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1283770,
+    "name": "Grey Skies: A War of the Worlds Story",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1287130,
+    "name": "Island of Penance",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1296400,
+    "name": "Architect Life: A House Design Simulator",
+    "verdict": "OK"
+   },
+   {
+    "appid": 269210,
+    "name": "Hero Siege",
+    "verdict": "OK"
+   },
+   {
+    "appid": 2399830,
+    "name": "ARK: Survival Ascended",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1304090,
+    "name": "Cannibal Crossing",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1468810,
+    "name": "鬼谷八荒 Tale of Immortal",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1300700,
+    "name": "Kingdom Wars 4",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1309990,
+    "name": "Creature Lab",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1288610,
+    "name": "Wildcat Gun Machine",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1300920,
+    "name": "Ghost of Dragon",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1433140,
+    "name": "The Texas Chain Saw Massacre",
+    "verdict": "OK"
+   },
+   {
+    "appid": 292000,
+    "name": "No More Room in Hell 2",
+    "verdict": "released Aug 11, 2026"
+   },
+   {
+    "appid": 1295900,
+    "name": "Draconia",
+    "verdict": "OK"
+   },
+   {
+    "appid": 299740,
+    "name": "Miscreated",
+    "verdict": "OK"
+   },
+   {
+    "appid": 903950,
+    "name": "Last Oasis",
+    "verdict": "OK"
+   }
+  ],
+  "reach": [
+   {
+    "appid": 1303010,
+    "name": "Vincemus - Air Combat",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1314620,
+    "name": "Coronavirus Quarantine Simulator",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4396640,
+    "name": "Last convoy",
+    "verdict": "released Nov 18, 2026"
+   },
+   {
+    "appid": 1316390,
+    "name": "Thermo Sudoku",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4955970,
+    "name": "Epoch Vault",
+    "verdict": "released Nov 13, 2026"
+   },
+   {
+    "appid": 2792080,
+    "name": "Stock:Retail investors",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 3610790,
+    "name": "Hope in the City",
+    "verdict": "released Nov 11, 2026"
+   },
+   {
+    "appid": 1304470,
+    "name": "降妖神兵",
+    "verdict": "OK"
+   },
+   {
+    "appid": 3301490,
+    "name": "RealmWalker",
+    "verdict": "released Nov 16, 2026"
+   },
+   {
+    "appid": 1282370,
+    "name": "GraFi Easter",
+    "verdict": "OK"
+   },
+   {
+    "appid": 3723710,
+    "name": "Escape the Baby Alarm",
+    "verdict": "released Nov 23, 2026"
+   },
+   {
+    "appid": 1517160,
+    "name": "Under The Ghost Mountain",
+    "verdict": "released Nov 25, 2026"
+   },
+   {
+    "appid": 1300310,
+    "name": "Move Code Lines",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1304400,
+    "name": "The End of Dyeus",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1290980,
+    "name": "Extra Coin",
+    "verdict": "OK"
+   },
+   {
+    "appid": 2423290,
+    "name": "Handmancers",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 1520340,
+    "name": "Astario",
+    "verdict": "released Nov 24, 2026"
+   },
+   {
+    "appid": 3476280,
+    "name": "Brickrium",
+    "verdict": "released Nov 25, 2026"
+   },
+   {
+    "appid": 1314870,
+    "name": "KITT.IO",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4452620,
+    "name": "Thieves and Gold",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 5490920,
+    "name": "Infinite Sudoku",
+    "verdict": "released Nov 21, 2026"
+   },
+   {
+    "appid": 4181790,
+    "name": "Broken Horror Anthology",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 1281170,
+    "name": "Pro Strategy Football 2021",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1287540,
+    "name": "Dino Hazard: Chronos Blackout",
+    "verdict": "OK"
+   },
+   {
+    "appid": 5115320,
+    "name": "Jump Bald",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 3737610,
+    "name": "Explosiovania",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 1295000,
+    "name": "The Last Shot",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4191110,
+    "name": "Vampire: The Masquerade - Oaths & Ashes",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 3551820,
+    "name": "Castlebound",
+    "verdict": "released Nov 11, 2026"
+   },
+   {
+    "appid": 3645170,
+    "name": "Blood Sword",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 1288420,
+    "name": "The Secret of Retropolis",
+    "verdict": "OK"
+   },
+   {
+    "appid": 1300060,
+    "name": "SMIB: Mission Cure",
+    "verdict": "OK"
+   },
+   {
+    "appid": 2930250,
+    "name": "幻想郷大激突 : Touhou Impact",
+    "verdict": "released Nov 18, 2026"
+   },
+   {
+    "appid": 3379780,
+    "name": "Dash Dash Dead",
+    "verdict": "released Nov 19, 2026"
+   },
+   {
+    "appid": 4364650,
+    "name": "Space Numbers Go Up",
+    "verdict": "released Nov 11, 2026"
+   },
+   {
+    "appid": 4915740,
+    "name": "Chichi's Desktop Journey",
+    "verdict": "released Nov 11, 2026"
+   },
+   {
+    "appid": 2953940,
+    "name": "Ancient Wars: Sparta HD",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 3724300,
+    "name": "Toto's Journey",
+    "verdict": "released Nov 18, 2026"
+   },
+   {
+    "appid": 1316160,
+    "name": "MEAT",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4933810,
+    "name": "Akuro and Bahaku VS Pollution Monsters",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 1289520,
+    "name": "SHMUP Creator",
+    "verdict": "software: Design & Illustration, Game Development, Software Training"
+   },
+   {
+    "appid": 5019800,
+    "name": "System Arrival",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 3944590,
+    "name": "Relocat",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 2608610,
+    "name": "Gently Packed",
+    "verdict": "released Nov 19, 2026"
+   },
+   {
+    "appid": 3917850,
+    "name": "Football Referee Life Simulator 26",
+    "verdict": "released Nov 15, 2026"
+   },
+   {
+    "appid": 1291170,
+    "name": "Terrordrome - Reign of the Legends",
+    "verdict": "OK"
+   },
+   {
+    "appid": 4085920,
+    "name": "AlterMage",
+    "verdict": "released Nov 17, 2026"
+   },
+   {
+    "appid": 1297270,
+    "name": "Programmer Dungeon Knightress",
+    "verdict": "OK"
+   },
+   {
+    "appid": 5570100,
+    "name": "Deep Shaft",
+    "verdict": "released Nov 26, 2026"
+   },
+   {
+    "appid": 1304770,
+    "name": "The Magister",
+    "verdict": "OK"
+   },
+   {
+    "appid": 5601620,
+    "name": "Dead Signal",
+    "verdict": "released Dec 1, 2026"
+   },
+   {
+    "appid": 2686330,
+    "name": "NOCLIP",
+    "verdict": "released Nov 17, 2026"
+   },
+   {
+    "appid": 2780700,
+    "name": "Hidden Cats in Spooky Carnival",
+    "verdict": "released Nov 16, 2026"
+   },
+   {
+    "appid": 1305150,
+    "name": "UniDuni",
+    "verdict": "released Dec 9, 2025"
+   },
+   {
+    "appid": 5167670,
+    "name": "Starlight Cove",
+    "verdict": "released Nov 10, 2026"
+   },
+   {
+    "appid": 3994800,
+    "name": "White Whisper",
+    "verdict": "released Nov 11, 2026"
+   },
+   {
+    "appid": 1303670,
+    "name": "WORLD OF ART JIGSAW PUZZLES ",
+    "verdict": "OK"
+   },
+   {
+    "appid": 3657320,
+    "name": "Pelikeeper: A TD Adventure",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 3681450,
+    "name": "DUMMY HOUSE",
+    "verdict": "released Nov 20, 2026"
+   },
+   {
+    "appid": 1077310,
+    "name": "Whiskers of Yesterday",
+    "verdict": "released Nov 12, 2026"
+   },
+   {
+    "appid": 1302230,
+    "name": "Dead Containment",
+    "verdict": "OK"
+   }
+  ]
+ }
+}

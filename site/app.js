@@ -29,7 +29,7 @@ function setTheme(id,save){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
 setTheme(store.get("ph-theme")||"land");
 
 /* ---------- rail ---------- */
-nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Fun"]]
+nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"]]
   .map(([id,t])=>`<li><a href="#${id}" data-sec="${id}">${t}</a></li>`).join("");
 /* Résumé + Email: one pair, same labels and behaviour everywhere (rail, home on phones, contact).
    Résumé opens an in-site page (the PDF embedded, plus a download), so it works inside sandboxed previews.
@@ -99,8 +99,6 @@ const workBlock=p=>`<article class="work${p.kind==="research"?" r":""}" id="w-${
 const FEATURED=[
   {id:"connection",kind:"UX research",format:"Self-directed · 7 interviews",year:"2025",img:"media/paper-codebook.webp",w:1355,h:882,alt:"The paper’s codebook (Appendix B): theme, codes, definitions and participant quotes",
     line:"How relationships through technology relate to life satisfaction among emerging adults. 7 semi-structured interviews, grounded-theory coding, and a 27-page paper."},
-  {id:"wayfarer",kind:"UX design + research",format:"Design-a-thon winner",year:"2026",img:"media/wayfarer/hero.webp",w:1414,h:920,alt:"Three Wayfarer app screens",
-    line:"Winner of Cornell University’s CU Design-a-thon 2026: a two-day sprint, 71 participants. An app that accompanies you on your walk, with asynchronous social connection and easy journaling."},
   {id:"glenergy",kind:"UX design + research",format:"Dark patterns study · Team of 3",year:"2025",img:"media/glenergy/feature.webp",w:1728,h:1100,alt:"Glenergy high-fidelity screen: the Give Back retirement plan page, $1 to $2 employer match",
     line:"A design of an Employee Onboarding Portal that incentivizes users to choose cost-effective options for the distributor/business. We tested to identify the effectiveness of “Dark Patterns” and discern perceptions of AI integration in business applications."}
 ];
@@ -124,12 +122,12 @@ function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
-    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology · GPA 3.57<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div><div><dt>Next</dt><dd>Open to research and design roles</dd></div></dl>
+    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology · GPA 3.57<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div><div><dt>Next</dt><dd>Open to Research and Design roles</dd></div></dl>
     <div class="hi-act">${ctaPair()}</div></div>
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
     <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
-  fun:()=>`<h1 class="ph1">Fun</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
+  fun:()=>`<h1 class="ph1">Side Projects</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
   indie:()=>Indie.html(),
   heuristics:()=>Heuristics.html(),
   research:()=>`<h1 class="ph1">Research</h1>${DATA.research.map(workBlock).join("")}`,
@@ -168,8 +166,8 @@ const STORY=[
   {s:"Technology can bring us closer, or distance us from each other.",art:[]},
   {s:"How we use this power depends upon how we research, develop, and apply it in society.",labels:[["Practice",200,95],["Research",88,300],["Theory",312,300]],
     art:[hex(200,95),...arrow(166,126,104,266),hex(88,300),...arrow(156,300,244,300),hex(312,300),...arrow(296,266,234,126)]},
-  {s:"I studied applied psychology at NYU, fascinated by how people think.",...tlStep(0)},
-  {s:"At Nordoff-Robbins, I coded about 130 music therapy sessions and learned to observe behavior closely.",...tlStep(1)},
+  {s:"I studied Applied Psychology at NYU, building a foundation in statistics on top of experience in non-profits and clinics.",...tlStep(0)},
+  {s:"At Nordoff-Robbins, I coded 130 music therapy sessions and learned to observe behavior closely.",...tlStep(1)},
   {s:"At DOROT, I analyzed data from 400+ older adults to find the usability and accessibility barriers in their programs.",...tlStep(2)},
   {s:"At Designity, I ran usability tests and turned what users showed me into design recommendations.",...tlStep(3)},
   {s:"Now, at Chorvivo, I lead design and research, from discovery interviews to user flows.",...tlStep(4)},
@@ -233,9 +231,10 @@ function route(){
   if(!h){h="home";history.replaceState(null,"","#home")}
   if(h==="story"){if(!storyOn)openStory();return}
   if(storyOn)storyCleanup();
-  const p=byId(h);const key=p?p.kind:(PAGES[h]?h:"home");
+  /* an alias (Wayfarer) opens the case it lives in, at its part */
+  const p0=byId(h),p=p0&&p0.alias?byId(p0.alias):p0;const key=p0?p0.kind:(PAGES[h]?h:"home");
   const html=p?projectPage(p):PAGES[key]();
-  const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;scrollTo(0,0);
+  const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
     const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
@@ -245,7 +244,7 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    document.title=p?`${p.short} — Peter Huang`:key==="indie"?"What 40 indie hits look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="home"?"Peter Huang — UX research & design":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
     if(key==="indie")Indie.mount(main);

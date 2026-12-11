@@ -11,17 +11,17 @@ const CONTACT={email:"peterhuangdesign@gmail.com",linkedin:"https://www.linkedin
 
 const DATA={
   research:[
-    {id:"connection",kind:"research",t:"Technology and well-being: an independent interview study",short:"Technology & well-being",tag:"Self-directed UX research",
-      ctx:["UX research","Research paper"],
+    {id:"connection",kind:"research",t:"Technology and Well-being: independent interview study",short:"Technology & well-being",tag:"Self-directed UX research",
+      ctx:["UX research + design","Research paper, Design-a-thon 1st place"],
       finding:"Mindful, purposeful, and social use of technology led to beneficial outcomes; lack of awareness, social comparison, and degraded critical thinking led to negative outcomes in subjective well-being.",
-      line:"How Gen Z’s ubiquitous use of technology relates to mental health and well-being. The themes are technology, social connection, and life satisfaction.",
+      line:"How Gen Z’s use of technology relates to mental health and well-being. The themes are technology, social connection, and life satisfaction.",
       lede:"I interviewed 7 participants aged 19–24, analyzed their pain points with qualitative data, and translated the insights into an academic research paper after receiving critique from 2 psychology professionals.",
-      meta:[["Role","UX researcher, customer discovery, interviewer"],["Timeline","2 months, Oct – Nov 2025"],["Team","Peter H"],["Tools","Zoom"]],
+      meta:[["Role","UX researcher, customer discovery, interviewer, UX designer"],["Research","2 months, Oct – Nov 2025"],["Design","2-day sprint, Apr 2026"],["Team","Peter H"],["Tools","Zoom, Figma, Figma Make"]],
       body:[
         {h:"Question",quote:"To what extent do relationships through technology relate to levels of subjective life satisfaction among emerging adults?"},
         {h:"Problem",p:["Gen Z’s ubiquitous technology use relates to negative consequences in mental health and well-being. Exploring how we can bolster mental health in this era is key to improving life satisfaction and purpose."]},
-        {h:"Rationale",p:["I chose to conduct user interviews because these topics are nuanced and difficult to capture through data. Quantitative data collected relates to hours of use; qualitative methods are key here to explore the underlying dynamics of technology use."]},
-        {h:"Process",steps:["Reviewed current psychological research","Formulated an interview protocol","Conducted 7 semi-structured interviews","Analyzed descriptive data on human motivations","Found insights through qualitative analysis, then grouped the themes in one table","Presented preliminary findings to a psychology class for critique and feedback"]},
+        {h:"Rationale",p:["I chose to conduct user interviews because these topics are nuanced and difficult to capture through just quantitative data. Quantitative data collected relates to hours of use; qualitative methods are key here to explore the underlying dynamics of technology use."]},
+        {h:"Process",steps:["Reviewed current psychological research","Formulated an interview protocol","Conducted 7 semi-structured interviews","Analyzed descriptive data on human motivations","Found insights through qualitative analysis, then grouped the themes in one table","Presented preliminary findings to 2 psychology professors and presented to a psychology class for critique and feedback"]},
         {h:"Participants",viz:"screen",table:{cap:"Table 1. Demographic characteristics of participants",cols:["Participant","Age","Location","Major / work","Screen time (hrs)"],num:[0,1,4],
           rows:[["1","24","WA","Water technician","5"],["2","21","CA","Aviation","8"],["3","21","NY","Sociology","4"],["4","21","NY","NYU IDM","4"],["5","19","NY","NYU IDM","2"],["6","20","NY","NYU IDM","8"],["7","22","CA","Software founder","5"]]}},
         {h:"Themes",note:"Three themes emerged through open and axial coding.",
@@ -60,12 +60,50 @@ const DATA={
         {h:"Outcome",p:["This study extended existing literature on tech use, grounded in modern constructs such as AI. Some individuals felt lonely, some felt stuck, and this study sought to explain why users felt this way and how to counteract these stressors.",
           "With more time and financial support, I would pursue this project further by designing interventions to bolster well-being among Gen Z."]},
         {h:"Implications",p:["These insights point to design directions related to addiction, ethicality, and mental wellness:"],
-          chips:["An ethical scrolling mechanism","A social connectivity app","An easy-access mental wellness wearable","A third-space encouraging program"],
+          chips:["A scrolling accountability habit tracker","A program or intervention for individuals to bolster well-being","An easy-access mental wellness wearable","A third-space encouraging program"],
           p2:["Amidst the massive structural change of AI, students may also feel a sense of fear related to future directions in their careers and relationships. Companies are now identifying ways to utilize AI in their employees and workflow. This research connects to companies or students, informing many different design directions for different end goals.",
           "The research here acts as the foundation for any direction of design, led by the stakeholders in the business or problem."],},
         {h:"Paper",paper:{cover:{src:"media/paper-cover.webp",alt:"Title page: Technology in Social Contexts: Subjective Well-being in Young Adults. Peter Huang. Seminar in Applied Psychology II, Dec 16, 2025",w:1194,h:822},
           title:"Technology in Social Contexts: Subjective Well-being in Young Adults",meta:"Seminar in Applied Psychology II: Theory, Research, and Practice · NYU · Dec 2025 · 27 pages",href:"media/paper-technology-social-contexts.pdf",
-          note:"If you’re curious about what this process looks like, I highly recommend reading the full paper."}}
+          note:"If you’re curious about what this process looks like, I highly recommend reading the full paper."}},
+        /* Research → design. Left: the paper's findings and codes, in its own words. Right: Wayfarer's decisions, in the Wayfarer write-up's words. */
+        {h:"Connection",p:["Wayfarer took this research further: a design that acted on its findings. The interviews showed that mindful, purposeful, and social use of technology supported well-being, while habit, lost time, and social comparison worked against it. Wayfarer was designed around that split."],
+          steps:["7 interviews, Oct – Nov 2025","27-page paper, Dec 2025","Wayfarer, 2-day sprint, Apr 2026","1st place, CU Design-a-thon 2026"],
+          connect:{a:"Research finding",b:"Wayfarer",rows:[
+            ["Lack of awareness","Habit formation · Lack of awareness of time","Frictionless capture and Haptic Feedback","Two taps to record; eyes stay on the city"],
+            ["Social comparison","Led to negative outcomes in subjective well-being","Opt-in, asynchronous social","No live feed; friends’ traces are found on the map"],
+            ["Mindful and purposeful use","Led to beneficial outcomes","Location-based pings","Reflection on how a perspective has changed over time"],
+            ["Social use","Strong relationships · Contrasts between in-person and digital connection","Purpose","Emotional and social relationships within the user’s physical environment"],
+            ["An easy-access mental wellness wearable","Implications","Apple Watch integration","Capture without taking out the phone"]]}},
+        {part:{id:"wayfarer",t:"Wayfarer",award:"1st place, CU Design-a-thon 2026 (Cornell)",ctx:["UX design","Design-a-thon, 1st place"],
+          aim:"Design a digital application or product that reimagines one aspect of daily life.",aimLabel:"Prompt",
+          finding:"Users rejected text-based journaling, so I pivoted the UX strategy toward “frictionless capture” and “somatic grounding,” prioritizing screen-off interactions.",
+          lede:"Wayfarer’s mission is to bring people together, to build a more connected culture through reflection, observation, and presence.",
+          stats:[["Winner","CU Design-a-thon 2026"],["2 days","Design sprint"],["71","Participants"]],
+          meta:[["Focus","UX design + research"],["Date","Apr 19, 2026"],["Role","UX designer, UX researcher, customer discovery"],["Tools","Figma, Figma Make"]],
+          hero:{src:"media/wayfarer/hero.webp",alt:"Three Wayfarer screens: the welcome screen, the home screen with a Begin button, and the Walk Constellation map of past walks",w:1414,h:920}}},
+{h:"Problem",p:["Gen Z is subject to manipulative tools like social media and doomscrolling to stay connected and entertained."]},
+        {h:"Purpose",p:["To design an alternative to doomscrolling and addiction by encouraging emotional and social relationships within the user’s physical environment."]},
+        {h:"Process",p:["Navigation apps are purely functional and prioritize efficiency, contributing to digital burnout and spatial amnesia. I hypothesized that designing a “spatial journal” could encourage users to take a slower look at their commute and experience “soft fascination” (Attention Restoration Theory)."],
+          figs:[{src:"media/wayfarer/sketches.webp",alt:"Nine hand-drawn screen sketches: message, friend profile, home, login, onboarding, profile, walk summary, walk tracking and walk visualization pages",cap:"Initial screen sketches",w:3200,h:506},
+                {src:"media/wayfarer/user-flow.webp",alt:"User flow diagram from the welcome page through onboarding, login, home, walk tracking, walk summary, profile, friends and sharing",cap:"Wireframe ideation",w:2800,h:1167}]},
+        {h:"Testing",p:["I conducted moderated usability testing on my initial prototype, which relied heavily on text-based journaling and live social feeds.",
+          "The users rejected the initial design. They noted that stopping to type a journal entry pulled them out of their physical environment, defeating the app’s purpose. They also found social notifications highly disruptive to the sanctuary of their walk."]},
+        {h:"Solution",items:[
+          ["Frictionless capture and Haptic Feedback","A home-screen widget and Apple Watch integration that allows users to record ambient audio or voice memos in two taps, bypassing the keyboard entirely to keep their eyes on the city. Users also receive information about their environment through haptic and audio feedback."],
+          ["Opt-in, asynchronous social","Social features are strictly opt-in and asynchronous. Friends' traces are left on the map to be discovered organically, transforming the city into a shared canvas without the pressure of a live feed."],
+          ["Location-based pings","A system of gentle, location-based pings that notify users when they walk past a coordinate where they previously left an artifact, fostering reflection on how their perspectives have changed over time."]],
+          figs:[{src:"media/wayfarer/final-screens.webp",alt:"Ten final Wayfarer screens: onboarding, mission, shared presence, home, leave an impression, walk tracking, a saved memory, a friend’s trace and the walk constellation",cap:"Final screens",w:1800,h:1400},
+                {src:"media/wayfarer/final-system.webp",alt:"Wayfarer on the lock screen, Apple Watch, notifications, quick actions and Control Center",cap:"Lock screen, Apple Watch, notifications and Control Center",w:1800,h:969}]},
+        {h:"Future",items:[
+          ["AI transcription","Integrating an AI transcription service for premium users. This would take the frictionless audio recorded during the walk and automatically transcribe it into a searchable, text-based journal for deep reflection once the user is back home."],
+          ["Standalone watchOS app","Expanding the Apple Watch complication into a standalone, fully functional watchOS app, allowing users to leave their iPhones at home completely while still capturing spatial memories."],
+          ["Institutional partnerships","Exploring institutional partnerships (such as university wellness programs or corporate HR). Wayfarer could be licensed as a preventative mental health tool, encouraging physical movement and cognitive decompression for students and employees facing digital burnout."]]},
+        {h:"Gallery",links:[["Event details","https://devpost.com/software/wayfarer-7cb68d"],["Pitch deck","https://www.figma.com/deck/1W9G5n3NwgrHuAjdkzplwi/Wayfarer-Pitch?node-id=1-427&viewport=-108%2C-35%2C0.52&t=4lySBLuYG08w1pSP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"],["Demo video","https://www.youtube.com/watch?v=c-prWIRe-gc"]],
+          gallery:[{src:"media/wayfarer/event-banner.webp",alt:"CUXD Design-a-thon banner, April 17 to 19, 2026",w:1600,h:812},
+                   {src:"media/wayfarer/event-prompt.webp",alt:"The challenge: design a digital application or product that reimagines one aspect of daily life",w:1600,h:747},
+                   {src:"media/wayfarer/event-theme.webp",alt:"The theme statement, Reimagining daily life",w:1600,h:808},
+                   {src:"media/wayfarer/event-rubric.webp",alt:"Judging rubric: problem-solving and impact, innovation, visual design, user research and execution, 10 points each",w:1380,h:1382}]}
       ]},
     /* From Peter's paper "Personality and Life Satisfaction with Resilience as a Mediating Factor in Young Adults: A Mixed-Methods Study" (RM2, Aug 2025).
        Resilience results are left out until the scoring is re-checked: the paper reverse-codes BRS items 1, 3, 5 (the scale's reverse-coded items are 2, 4, 6). */
@@ -118,39 +156,10 @@ const DATA={
   ],
   design:[
     /* Chorvivo: in progress and under wraps. Not a project page; it appears only under Work on Profile. */
-    {id:"wayfarer",kind:"design",t:"Wayfarer",short:"Wayfarer",award:"1st place, CU Design-a-thon 2026 (Cornell)",tag:"Design-a-thon winner",ctx:["UX design","Design-a-thon, 1st place"],
-      finding:"Users rejected text-based journaling, so I pivoted the UX strategy toward “frictionless capture” and “somatic grounding,” prioritizing screen-off interactions.",
-      kicker:"Cornell University CU Design-a-thon 2026 · Winner",
-      line:"An app designed to accompany you on your walk. Asynchronous social connection and easy access to journaling.",
-      lede:"Wayfarer’s mission is to bring people together, to build a more connected culture through reflection, observation, and presence.",
-      stats:[["Winner","CU Design-a-thon 2026"],["2 days","Design sprint"],["71","Participants"]],
-      meta:[["Focus","UX design + research"],["Date","Apr 19, 2026"],["Role","UX designer, UX researcher, customer discovery"],["Tools","Figma, Figma Make"]],
-      hero:{src:"media/wayfarer/hero.webp",alt:"Three Wayfarer screens: the welcome screen, the home screen with a Begin button, and the Walk Constellation map of past walks",w:1414,h:920},
-      body:[
-        {h:"Prompt",quote:"Design a digital application or product that reimagines one aspect of daily life."},
-        {h:"Problem",p:["Gen Z is subject to manipulative tools like social media and doomscrolling to stay connected and entertained."]},
-        {h:"Purpose",p:["To design an alternative to doomscrolling and addiction by encouraging emotional and social relationships within the user’s physical environment."]},
-        {h:"Process",p:["Navigation apps are purely functional and prioritize efficiency, contributing to digital burnout and spatial amnesia. I hypothesized that designing a “spatial journal” could encourage users to take a slower look at their commute and experience “soft fascination” (Attention Restoration Theory)."],
-          figs:[{src:"media/wayfarer/sketches.webp",alt:"Nine hand-drawn screen sketches: message, friend profile, home, login, onboarding, profile, walk summary, walk tracking and walk visualization pages",cap:"Initial screen sketches",w:3200,h:506},
-                {src:"media/wayfarer/user-flow.webp",alt:"User flow diagram from the welcome page through onboarding, login, home, walk tracking, walk summary, profile, friends and sharing",cap:"Wireframe ideation",w:2800,h:1167}]},
-        {h:"Testing",p:["I conducted moderated usability testing on my initial prototype, which relied heavily on text-based journaling and live social feeds.",
-          "The users rejected the initial design. They noted that stopping to type a journal entry pulled them out of their physical environment, defeating the app’s purpose. They also found social notifications highly disruptive to the sanctuary of their walk."]},
-        {h:"Solution",items:[
-          ["Frictionless capture","A home-screen widget and Apple Watch integration that allows users to record ambient audio or voice memos in two taps, bypassing the keyboard entirely to keep their eyes on the city."],
-          ["Opt-in, asynchronous social","Social features are strictly opt-in and asynchronous. Friends' traces are left on the map to be discovered organically, transforming the city into a shared canvas without the pressure of a live feed."],
-          ["Location-based pings","A system of gentle, location-based pings that notify users when they walk past a coordinate where they previously left an artifact, fostering reflection on how their perspectives have changed over time."]],
-          figs:[{src:"media/wayfarer/final-screens.webp",alt:"Ten final Wayfarer screens: onboarding, mission, shared presence, home, leave an impression, walk tracking, a saved memory, a friend’s trace and the walk constellation",cap:"Final screens",w:1800,h:1400},
-                {src:"media/wayfarer/final-system.webp",alt:"Wayfarer on the lock screen, Apple Watch, notifications, quick actions and Control Center",cap:"Lock screen, Apple Watch, notifications and Control Center",w:1800,h:969}]},
-        {h:"Future",items:[
-          ["AI transcription","Integrating an AI transcription service for premium users. This would take the frictionless audio recorded during the walk and automatically transcribe it into a searchable, text-based journal for deep reflection once the user is back home."],
-          ["Standalone watchOS app","Expanding the Apple Watch complication into a standalone, fully functional watchOS app, allowing users to leave their iPhones at home completely while still capturing spatial memories."],
-          ["Institutional partnerships","Exploring institutional partnerships (such as university wellness programs or corporate HR). Wayfarer could be licensed as a preventative mental health tool, encouraging physical movement and cognitive decompression for students and employees facing digital burnout."]]},
-        {h:"Gallery",links:[["Event details","https://devpost.com/software/wayfarer-7cb68d"],["Pitch deck","https://www.figma.com/deck/1W9G5n3NwgrHuAjdkzplwi/Wayfarer-Pitch?node-id=1-427&viewport=-108%2C-35%2C0.52&t=4lySBLuYG08w1pSP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"],["Demo video","https://www.youtube.com/watch?v=c-prWIRe-gc"]],
-          gallery:[{src:"media/wayfarer/event-banner.webp",alt:"CUXD Design-a-thon banner, April 17 to 19, 2026",w:1600,h:812},
-                   {src:"media/wayfarer/event-prompt.webp",alt:"The challenge: design a digital application or product that reimagines one aspect of daily life",w:1600,h:747},
-                   {src:"media/wayfarer/event-theme.webp",alt:"The theme statement, Reimagining daily life",w:1600,h:808},
-                   {src:"media/wayfarer/event-rubric.webp",alt:"Judging rubric: problem-solving and impact, innovation, visual design, user research and execution, 10 points each",w:1380,h:1382}]}
-      ]},
+    /* Wayfarer now lives inside the Technology and Well-being case (research → design). This entry keeps it in the Design list and #wayfarer working. */
+    {id:"wayfarer",alias:"connection",kind:"design",t:"Wayfarer",short:"Wayfarer",award:"1st place, CU Design-a-thon 2026 (Cornell)",tag:"Design-a-thon winner",ctx:["UX design","Design-a-thon, 1st place"],
+      line:"An app designed to accompany you on your walk through haptics and audio. Asynchronous social connection and easy access to journaling.",
+      hero:{src:"media/wayfarer/hero.webp",alt:"Three Wayfarer screens: the welcome screen, the home screen with a Begin button, and the Walk Constellation map of past walks",w:1414,h:920},meta:[]},
     {id:"glenergy",kind:"design",t:"Glenergy",short:"Glenergy",tag:"Product design · Dark patterns study",ctx:["UX design","Team project"],
       finding:"While the aggressive designs successfully skewed user choices toward cost-saving options, they triggered a severe drop in employer trust.",
       kicker:"Product design · Team of 3 · Fall 2025",
@@ -190,13 +199,13 @@ const DATA={
   /* Fun: side projects in progress (Peter's own; confidential and client work left out). art = line drawing key */
   /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
   fun:[
-    {t:"Game psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"Why games hold us: the psychology and human factors behind them. First study: what 40 indie hits look like, and whether it matters to players."},
-    {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A starting structure for inspecting a game's usability with Pinelle, Wong and Stach's ten heuristics: how they were built, how to apply them, and a template to copy."},
-    {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding. Data stays encrypted behind a passphrase."},
-    {t:"Speakeasy",ctx:["Startup","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A little room for two: seven small questions a night, and a wall that glows where you overlap."},
-    {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Two people trade voice memos; the themes that keep coming up surface in one shared picture."},
+    {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
+    {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
+    {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
+    {t:"Speakeasy",ctx:["visual exploration","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A daily game, designed for couples in long-distance relationships."},
+    {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Themed analysis, voice journaling, a concept app for audio processing."},
     {t:"Agent oversight",ctx:["Research","Prototype"],art:"watch",open:["Open","fun/oversight/"],line:"Supervise an AI assistant's 20 actions, then see what you caught, missed, and believed you missed."},
-    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s indie game."},
+    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."},
     {t:"Open questions",ctx:["Research","Planning"],art:"rings",line:"How people decide and act under pressure, and how a place shapes whether we feel at home there."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
@@ -234,14 +243,14 @@ const RESUME={
     {role:"Operations Intern",org:"NOVA Kitchen and Bar",group:"other",when:"Jul – Aug 2024",ctx:["Operations","A restaurant in Orange, California"],pts:["Solved operational problems for 100+ guests a day in a busy restaurant","Worked with a 30+ person team to build faster workflows under time pressure"]}
   ],
   research:[
-    ["Technology and well-being: an independent interview study","7 semi-structured interviews, grounded-theory coding, 27-page paper","Oct – Dec 2025"],
+    ["Technology and Well-being: independent interview study","7 semi-structured interviews, grounded-theory coding, 27-page paper","Oct – Dec 2025"],
     ["Personality, resilience, and life satisfaction","Mixed methods: survey of 52, regression and mediation analysis, 1 interview","Aug 2025"],
     ["Career within spirituality and religion","Ethnography: semi-structured interview and workplace observation","Apr 2025"]
   ],
   education:{school:"New York University",unit:"Steinhardt School of Culture, Education, and Human Development",degree:"B.S. Applied Psychology",gpa:"3.57 overall / 3.73 major",minors:"Minor: Integrated Design & Media (HCI/UX)",when:"May 2026",extra:"Dean’s List, Spring 2024",courses:"Human-Centered Research Methods I & II, Statistics for Behavioral Sciences, Agile Product Design, Ideation & Prototyping, Dark Patterns, Seminar I & II"},
   /* Strengths: Peter's traits, each with one line of context drawn from his own work. Shown on Profile, the résumé page and the PDF. */
   strengths:[
-    ["Cross-functional collaboration","With a founder and engineer at Chorvivo, licensed therapists at Nordoff-Robbins, and stakeholders at Designity"],
+    ["Cross-functional collaboration","Agile Methodologies and Cross-functional communication"],
     ["AI fluency","Claude, ChatGPT and AI workflows, used mindfully"],
     ["Research design rigour","Validated scales and reliability checks (resilience study); grounded-theory coding (interview study)"],
     ["Product thinking","Turned usability findings into design recommendations at Designity"],
@@ -327,6 +336,16 @@ function wireCodebook(root){root.querySelectorAll("[data-cbk]").forEach(el=>{
   pick(tabs[0].dataset.code)})}
 /* first-place mark: a square seal with ribbon tails, ink lines, theme accent tails */
 const awardHTML=(a,inLink)=>`<span class="award" role="img"${inLink?"":` tabindex="0"`} aria-label="${esc(a)}" data-tip="${esc(a)}"><svg viewBox="0 0 44 58" aria-hidden="true"><path class="aw-tail" d="M11 38h9v18l-4.5-4-4.5 4z"/><path class="aw-tail" d="M24 38h9v18l-4.5-4-4.5 4z"/><rect class="aw-box" x="2" y="2" width="40" height="40"/><text x="22" y="30" text-anchor="middle">1st</text></svg></span>`;
+/* Research → design map: each row pairs a finding from the paper with the design decision it informed. */
+const connectHTML=C=>`<div class="c-rd"><div class="cm-head" aria-hidden="true"><p class="v-t">${esc(C.a)}</p><span></span><p class="v-t">${esc(C.b)}</p></div><ol>${C.rows.map(([a,as,b,bs])=>`<li><div class="cm-a"><span class="sr">${esc(C.a)}: </span><b>${esc(a)}</b><span>${esc(as)}</span></div><span class="cm-ln" aria-hidden="true"></span><div class="cm-b"><span class="sr">${esc(C.b)}: </span><b>${esc(b)}</b><span>${esc(bs)}</span></div></li>`).join("")}</ol></div>`;
+/* A second part inside one case (Wayfarer inside the paper): its own title, aim, key finding, lede, stats, hero and meta. */
+function partHTML(P,reg){
+  return `<section class="c-part" id="part-${P.id}" aria-labelledby="pt-${P.id}"><h2 class="c-part-t" id="pt-${P.id}">${esc(P.t)}${P.award?awardHTML(P.award):""}</h2>
+  ${ctxHTML(P.ctx)}${P.aim?`<p class="c-aim"><span class="label">${esc(P.aimLabel||"Aim")}</span>${esc(P.aim)}</p>`:""}${P.finding?`<p class="c-find"><span class="label">Key finding</span>${esc(P.finding)}</p>`:""}
+  ${P.lede?`<p class="c-lede">${esc(P.lede)}</p>`:""}
+  ${P.stats?`<dl class="c-stats">${P.stats.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:""}
+  ${P.hero?figHTML(P.hero,reg(P.hero)).replace('class="cf"','class="cf cf-hero"'):""}
+  ${P.meta?`<dl class="c-meta">${P.meta.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:""}</section>`}
 function caseHTML(p,opts={}){
   const secs=p.sections||[];
   const H=opts.h||"h2";
@@ -339,8 +358,11 @@ function caseHTML(p,opts={}){
   const imgs=[];const reg=f=>{imgs.push(f);return imgs.length-1};
   if(p.body){
     const hero=p.hero?figHTML(p.hero,reg(p.hero)).replace('class="cf"','class="cf cf-hero"'):"";
+    let inPart=false;
     const blocks=p.body.filter((b,k)=>!(k===0&&aim)).map(b=>{
-      let h=`<section class="c-sec cb"><h2 class="c-h">${esc(b.h)}</h2><div class="cb-b">`;
+      if(b.part){inPart=true;return partHTML(b.part,reg)}
+      const HH=inPart?"h3":"h2";
+      let h=`<section class="c-sec cb"><${HH} class="c-h">${esc(b.h)}</${HH}><div class="cb-b">`;
       if(b.quote)h+=`<blockquote class="c-quote">${esc(b.quote)}</blockquote>`;
       if(b.pre&&VIZ[b.pre])h+=`<div class="c-viz">${VIZ[b.pre](b)}</div>`;
       (b.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
@@ -349,6 +371,7 @@ function caseHTML(p,opts={}){
       (b.pull||[]).forEach(q=>h+=`<blockquote class="c-pull">“${esc(q)}”</blockquote>`);
       if(b.note)h+=`<p class="c-note">${esc(b.note)}</p>`;
       if(b.steps)h+=`<ol class="c-flow${b.steps.every(x=>x.length<=44)?" h":""}">${b.steps.map((x,k)=>`<li><span class="f-n" aria-hidden="true">${String(k+1).padStart(2,"0")}</span><span class="f-t">${esc(x)}</span></li>`).join("")}</ol>`;
+      if(b.connect)h+=connectHTML(b.connect);
       if(b.split)h+=`<div class="c-div">${b.split.map(([t,xs],k)=>`${k?'<span class="ax" aria-hidden="true"></span>':""}<div class="${k?"r":"l"}"><p class="v-t">${esc(t)}</p><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
       if(b.chips)h+=`<ul class="c-chips">${b.chips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
       (b.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
@@ -400,7 +423,7 @@ const PROFILE={
     "During my time at NYU in New York City, I met many unique individuals, each with their own story and journey.",
     "I explored topics in philosophy and art, music and media, and research and science. I’m now an avid climber, jazz enthusiast, and cat owner.",
     "I’m fascinated by how people think, which drives me to pursue a career in UX research and human factors. In the future, I hope to travel, read, and create a podcast."]},
-  why:["I find joy in the dynamics of human connection. Through my biology or my upbringing, I’ve noticed that being seen truthfully by others is a guiding value I identify with. Technology has influenced these human connections, for better or for worse. It is a goal of mine to improve the connections people have with one another through digital means. As technology leaps further and further, our humanity is questioned again and again: What defines a human? What are the ideals we strive for? What makes us feel truly alive? My professional aspiration is to enhance the human experience with technology through observation, discussion, and analysis.",
+  why:["I find joy in the dynamics of human connection. Through my biology or my upbringing, I’ve noticed that being seen truthfully by others is a guiding value I identify with. Technology has influenced these human connections, for better or for worse. It is a goal of mine to improve the connections people have with one another through digital means. As technology evolves, we begin to ask: What defines a human? What are the ideals we strive for? What makes us feel truly alive? My professional aspiration is to enhance the human experience with technology through observation, discussion, and analysis.",
     "I graduated from NYU with a Bachelor’s in Applied Psychology, an experience that helped me build analytical, statistical, and empathetic skills. In addition, I focused my efforts on a minor in Integrated Design & Media, becoming familiar with common design tools and processes such as ideation, interviews, and agile product design.",
     "These experiences, coupled with my work helping disadvantaged communities, such as children with disorders and adults with functional impairments, are a testament to my goal of improving how humans interact with the world and with one another.",
     "As an emerging professional, I am driven to craft digital experiences for human connection. This is where the unfinished story stands. I’m eager, creative, and curious about future opportunities in user experience design and product design.",

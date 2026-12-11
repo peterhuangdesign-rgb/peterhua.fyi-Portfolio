@@ -549,3 +549,13 @@ html[data-theme="sea"] .ind-zoom span{color:#0D3640}
 .heu-log .c-tbl td:nth-child(3),.heu-log .c-tbl td:nth-child(8){min-width:220px}
 .heu-log .c-tbl{min-width:900px}
 .cb-b .heu-go{margin:28px 0 0}
+
+/* indie: hits vs misses */
+.ind-sb.h{fill:var(--pos)}.ind-sb.d{fill:var(--neg)}.ind-sb.f{fill:var(--neg);fill-opacity:.4;stroke:var(--neg);stroke-width:1.5}
+.ind-fr-t{margin-bottom:0!important}
+.ind .ind-frame{margin:6px 0 14px}
+.ind-fam-r{margin:10px 0 6px;font-size:13px;color:var(--graphite)}.ind-fam-r b{color:var(--ink);font-weight:500}
+.ind-fam .ind-fam-pal{height:64px}
+.ind-opt-v.s{font:400 14px/1.35 var(--body);font-variant-numeric:tabular-nums}
+#ind-cmp .ind-seg,#ind-styles .ind-seg{margin-bottom:4px}
+#ind-looks .ind-seg+.ind-seg{margin-top:10px}

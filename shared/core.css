@@ -280,3 +280,19 @@ html[data-theme="sea"]{--pos:#18A39B;--neg:#CC7E38;--rest:#2C5A63;--grid:#F5FCFA
 .cbk-ax i{position:absolute;top:4px;transform:translateX(-50%);font:400 12px/1 var(--body);font-style:normal;color:var(--graphite)}
 @container (max-width:520px){.cbk-row{grid-template-columns:minmax(84px,40%) minmax(0,1fr) 3ch;gap:8px}.cbk-w{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.cbk-pane{animation:none}.cbk-bar{transition:none}}
+/* research → design map (Technology and Well-being → Wayfarer) */
+.c-rd{margin:28px 0 0;max-width:880px}
+.c-rd .cm-head{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:0 16px;padding-bottom:8px}
+.c-rd .cm-head .v-t{margin:0}
+.c-rd ol{margin:0;padding:0;list-style:none}
+.c-rd li{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:0 16px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.c-rd li:last-child{border-bottom:1px solid var(--rule)}
+.c-rd b{display:block;font:500 20px/1.2 var(--display);color:var(--ink)}
+.c-rd .cm-a>span:not(.sr),.c-rd .cm-b>span:not(.sr){display:block;margin-top:4px;font-size:14px;line-height:1.45;color:var(--graphite)}
+.cm-ln{position:relative;height:0;border-top:2px solid var(--earth)}
+.cm-ln::after{content:"";position:absolute;right:-1px;top:-6px;width:0;height:0;border-left:9px solid var(--earth);border-top:5px solid transparent;border-bottom:5px solid transparent}
+@media (max-width:560px){.c-rd .cm-head{display:none}.c-rd li{grid-template-columns:1fr;gap:10px}.cm-ln{width:0;height:18px;margin-left:10px;border-top:0;border-left:2px solid var(--earth)}
+  .cm-ln::after{right:auto;left:-6px;top:auto;bottom:-2px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--earth);border-bottom:0}}
+/* a second part inside one case */
+.c-part{margin:96px 0 0;padding-top:28px;border-top:2px solid var(--ink);scroll-margin-top:24px}
+.c-part-t{font:500 clamp(44px,5.4vw,76px)/.92 var(--display);margin:0 0 12px;letter-spacing:-.005em}
