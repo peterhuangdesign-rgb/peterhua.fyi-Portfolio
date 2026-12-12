@@ -204,9 +204,7 @@ const DATA={
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
     {t:"Speakeasy",ctx:["visual exploration","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A daily game, designed for couples in long-distance relationships."},
     {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Themed analysis, voice journaling, a concept app for audio processing."},
-    {t:"Agent oversight",ctx:["Research","Prototype"],art:"watch",open:["Open","fun/oversight/"],line:"Supervise an AI assistant's 20 actions, then see what you caught, missed, and believed you missed."},
-    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."},
-    {t:"Open questions",ctx:["Research","Planning"],art:"rings",line:"How people decide and act under pressure, and how a place shapes whether we feel at home there."}],
+    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
     {t:"Lorem study no. 1",note:"Piano",src:"media/track-01.mp3"},

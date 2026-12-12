@@ -21,7 +21,7 @@ UX research + design portfolio for peterhua.fyi. The live site is the repo root,
 | Glenergy | Design, featured 2nd | Team of 3, four-week sprint, Fall 2025; dark-patterns study |
 | Chorvivo | Profile/résumé only | Founding Designer, Sep 2026 – present. Confidential: never a project page |
 | Designity, DOROT, Nordoff-Robbins, NOVA | Résumé page | Same data as Profile (`RESUME.experience`) |
-| Side projects | Side Projects page (`#fun`, `DATA.fun`; renamed from Fun 11 Dec) | Game Psychology (→ `#indie`), Heuristic evaluation for games (→ `#heuristics`), Thrive (→ `thrive/`), Speakeasy (demo), Iceberg, Agent oversight (hosted under `fun/`), Game soundtrack, Open questions. Idle and Glass study were removed (10 Dec) |
+| Side projects | Side Projects page (`#fun`, `DATA.fun`; renamed from Fun 11 Dec) | Game Psychology (→ `#indie`), Heuristic evaluation for games (→ `#heuristics`), Thrive (→ `thrive/`), Speakeasy (demo), Iceberg, Game soundtrack. Idle and Glass study were removed (10 Dec); Agent oversight and Open questions were removed (12 Dec; the oversight prototype's files still sit unlinked at `fun/oversight/`) |
 
 Never fabricate participant or judge quotes, results, numbers, dates or methods. Leave `[quote]` / `[ key finding ]` slots for Peter. Flag conflicts; don't silently fix Peter's text.
 
