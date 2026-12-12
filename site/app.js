@@ -100,7 +100,9 @@ const FEATURED=[
   {id:"connection",kind:"UX research",format:"Self-directed · 7 interviews",year:"2025",img:"media/paper-codebook.webp",w:1355,h:882,alt:"The paper’s codebook (Appendix B): theme, codes, definitions and participant quotes",
     line:"How relationships through technology relate to life satisfaction among emerging adults. 7 semi-structured interviews, grounded-theory coding, and a 27-page paper."},
   {id:"glenergy",kind:"UX design + research",format:"Dark patterns study · Team of 3",year:"2025",img:"media/glenergy/feature.webp",w:1728,h:1100,alt:"Glenergy high-fidelity screen: the Give Back retirement plan page, $1 to $2 employer match",
-    line:"A design of an Employee Onboarding Portal that incentivizes users to choose cost-effective options for the distributor/business. We tested to identify the effectiveness of “Dark Patterns” and discern perceptions of AI integration in business applications."}
+    line:"A design of an Employee Onboarding Portal that incentivizes users to choose cost-effective options for the distributor/business. We tested to identify the effectiveness of “Dark Patterns” and discern perceptions of AI integration in business applications."},
+  {id:"resilience",kind:"UX research",format:"Mixed methods · Survey (n = 52) + interview",year:"2025",img:"media/resilience-card.webp",w:1414,h:920,alt:"Charts from the paper: Cronbach’s alpha for the three scales, and neuroticism explaining 22.5% of the variance in life satisfaction (r = −.474)",
+    line:"How does neuroticism shape life satisfaction in young adults, and does resilience mediate that relationship?"}
 ];
 const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
   return `<article class="fw"><a href="#${p.id}">
