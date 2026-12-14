@@ -11,6 +11,44 @@ Rules for every edition:
 
 ---
 
+## 13 Dec 2026
+
+Read (published after 10 Dec): Jeff Patton on Lenny's Podcast (13 Dec, full transcript); NN/g, "AI for UX: Getting Started with 6 Core Proficiencies" (Tanner Kohler, 11 Dec); AI Engineer talks by Luke Alvoeiro (Factory) and Lucas Meijer (both posted 11–12 Dec, full transcripts); Figma's "Build with full context using Code Layers and Specs" demo (posted around 10–11 Dec); startup.jobs UX researcher listings (10–11 Dec). Captions are automatic: names may be misspelled.
+Nothing new: First of Kind (newest is still the Kuyda episode, read last edition), Dive Club, South Park Commons, Dwarkesh, Latent Space, Every, Import AI, HFES, FDA (the human factors guidance was last finalised in May 2026). No terms-acceptance blocks this week.
+
+### Findings
+
+1. **Building is not the hard part.** Jeff Patton (User Story Mapping author, Lenny's Podcast) says AI lets teams "do dumb things faster." He judges a team by two habits: talking with users at least weekly, and checking whether a release actually helped them. He also tells output, outcome (the user's benefit) and impact (the business's benefit) apart. *Research; all lanes.*
+2. **Mixed methods, framed as clinical practice.** Patton compares good product work to doctors' SOAP notes: gather subjective and objective data, assess, treat, then follow up. Relying on an AI voice-of-the-customer summary alone is malpractice in his telling, because the model doesn't feel a user's struggle the way an observer does. *Research, human factors.*
+3. **Hire for motivation, not tools.** Patton looks for people who care about the work, lead without authority, collaborate well, and show they have taught themselves new skills before. He says tool skills go stale fast anyway. *All lanes.*
+4. **Journey maps show today; story maps imagine tomorrow.** Patton separates the two and says AI agents now show up as actors in a map, with their own steps and concerns. *Design, research.*
+5. **Checking AI's work is a core skill.** NN/g (Tanner Kohler) lists six AI proficiencies for UX work and puts verification at the centre: spot-check quotes and numbers against the original transcripts or data, keep humans on synthesis, and earn reduced review over time. *Research.*
+6. **Autonomy is earned in levels.** Luke Alvoeiro (Factory, AI Engineer) describes agent work moving from a human checkpoint at every stage up to full auto-merge, one level at a time, as people watch the work. The bar is the "regret-free merge rate," compared side by side for agent and human changes, as with letting self-driving cars on the road. This is levels of automation and trust calibration, classic human factors. *Human factors.*
+7. **"Cognitive ergonomics" for AI operators.** Lucas Meijer (AI Engineer) designs his agent tools around his own mental bandwidth: decisions written as statements he can accept or reject, agents that open their work at the exact screen to check, and a fixed design catalog so agents stop inventing UI. He also has agents test a product as a naive user and report findings as narrated video. *Human factors, design.*
+8. **Research context on the design canvas.** Figma's Code Layers and Specs demo shows a usability-test meta-analysis summarised into a spec, linked to the PRD and code prototypes, then handed to an agent. The findings that shaped the design (one-handed typing, slow connections) stay visible next to it. It's Figma demoing its own product. *Design, research.*
+9. **Research hiring is thin but present.** startup.jobs listed three Lead UX Researcher roles (Austin, SF, NYC) and a Staff UX Researcher at Coder on 10–11 Dec. Pollen posted a combined Senior UX Researcher / Designer role. The listing pages don't show requirements, so this week gives no new evidence on what hires are asked to show. *Research.*
+
+### Suggestions for peterhua.fyi
+
+- [ ] For each research case, add one line on how the findings were checked (e.g. quotes matched to transcripts, a second coder, numbers rerun) (findings 2, 5). Needs Peter's facts.
+- [ ] Where a design case shipped (Chorvivo, Glenergy), say what happened after: who used it and whether anything was measured. If nothing was measured, say so (finding 1, and last edition's "landing"). Needs Peter's facts.
+- [ ] Human factors lane: consider a short piece on trust calibration and earned autonomy in AI agents, read against the human factors literature (findings 6, 7). Could be the AI-related research artifact carried over below; Situation Aware first, not the site.
+- [ ] In one design case, show the research finding that shaped a specific design decision, side by side (finding 8). Needs Peter's facts.
+- [ ] Carried over: for each design case, name what was tested and with how many people (Wayfarer's moderated test has no count yet). Needs Peter's facts.
+- [ ] Carried over: add one research case from paid work (DOROT or Designity): question, method, finding, what changed. Needs Peter's facts.
+- [ ] Carried over: post the codebook as a short piece on Situation Aware once Peter is ready. Not on the site yet.
+- [ ] Carried over: consider an AI-related research artifact (e.g. the Concord-based project) from the research side.
+- Conflict: a narrated walkthrough or "how this was checked" note beside charts would be explainer text (CLAUDE.md rule 9). Keep checking notes inside the case's Method section as content, not as reading instructions.
+
+### Source changes
+
+- Dive Club: a web search for the show returns scuba podcasts. List episodes from podwise.ai/podcasts/2291 or podscan.fm/podcasts/dive-club instead.
+- The Pragmatic Engineer: the 2026 sitemap shows no dates. Use the newsletter home page.
+- startup.jobs: `startup.jobs/roles/ux-researcher` shows dates but not requirements. Open individual listings, or add Wellfound's UX researcher role page.
+- Consider adding NN/g's articles page (dated, weekly) explicitly to section 5. It currently says only "Nielsen Norman Group".
+
+---
+
 ## 10 Dec 2026 (first edition)
 
 Read: 15 First of Kind episodes (Seasons 2–3, Feb–Dec 2026, automatic captions); Config 2026 and AI Engineer coverage; December startup hiring threads and trend posts; the HFES Health Care Symposium program; and a teardown of David Lafond's portfolio (MIT M.Arch, now "product builder").
