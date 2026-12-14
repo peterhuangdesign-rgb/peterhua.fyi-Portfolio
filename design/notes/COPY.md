@@ -19,6 +19,7 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 - **Blog:** new rail and bottom-bar item (sixth), `#blog` lists posts; first post `#blog/what-sells-an-indie-game` (Odds, Measures, Platforms, AI, Method, Sources). Share links `/blog/` and `/blog/what-sells-an-indie-game/`.
 - **Side Projects:** new first card, What sells a game on Steam (`#sells`, share link `/sells/`): a census of 134,077 listed games and a 2% sample of 1,573. Copy and every number are built from the data by `design/notes/steam-study/build_site.py`.
+- **Side Projects:** Speakeasy and Iceberg cards removed (Peter, 14 Dec); their files stay unlinked under `fun/`. New card Stone journal (`fun/stone/`, a static copy of the "Stone journal prototype" artifact; line drawing `cairn`), placed where they were, before Game soundtrack. Card line is new copy: the 30 check-ins / 14 days gate is `CRIT` in the prototype.
 
 ## Changelog, 11 Dec 2026
 
@@ -626,13 +627,10 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - UX research tool / Live
 - Code interview transcripts against a shared codebook; every count is computed from the coding.
 - Open ↗
-- Speakeasy
-- visual exploration / In progress
-- A daily game, designed for couples in long-distance relationships.
-- Try the demo ↗
-- Iceberg
+- Stone journal
 - Concept / Prototype
-- Themed analysis, voice journaling, a concept app for audio processing.
+- A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test.
+- Open ↗
 - Game soundtrack
 - Music / In progress
 - Writing and mixing music for a friend’s TTRPG indie game.

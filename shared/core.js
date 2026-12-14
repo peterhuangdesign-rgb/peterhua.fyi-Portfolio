@@ -203,8 +203,7 @@ const DATA={
     {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
     {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
-    {t:"Speakeasy",ctx:["visual exploration","In progress"],art:"branch",open:["Try the demo","fun/speakeasy/"],line:"A daily game, designed for couples in long-distance relationships."},
-    {t:"Iceberg",ctx:["Concept","Prototype"],art:"berg",open:["Open","fun/iceberg/"],line:"Themed analysis, voice journaling, a concept app for audio processing."},
+    {t:"Stone journal",ctx:["Concept","Prototype"],art:"cairn",open:["Open","fun/stone/"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},
     {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
