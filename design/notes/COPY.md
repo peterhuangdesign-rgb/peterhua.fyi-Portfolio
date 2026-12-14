@@ -1,6 +1,6 @@
 # Portfolio copy
 
-Every line of text on peterhua.fyi, page by page, plus what changed and why. Generated 11 Dec 2026 from branch `copy-edits-and-merge` with `/home/claude/copy/extract3.py` (Playwright walks each route) and `gen_copymd.py`. Chart labels, tooltips, data tables and the indie Detail card are drawn from data and left out. Regenerate after any copy change.
+Every line of text on peterhua.fyi, page by page, plus what changed and why. Generated 11 Dec 2026 from branch `copy-edits-and-merge` with `/home/claude/copy/extract3.py` (Playwright walks each route) and `gen_copymd.py`. Chart labels, tooltips, data tables and the indie Detail card are drawn from data and left out. Regenerate after any copy change. Rail, Side Projects and the three Steam-study pages re-extracted 14 Dec 2026 with the same walker (`design/notes/steam-study/`); other pages are as of 11 Dec.
 
 ## How Peter edits (follow these when writing new copy)
 
@@ -14,6 +14,11 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Title case for disciplines and named methods: Applied Psychology, Research and Design, Well-being, Game Psychology, Pixel Art, Haptic Feedback, Agile Methodologies.
 - Frame games work around how players perceive, review or purchase a game.
 - Wording that felt disjointed and was cut: stacked qualifiers, two-part slogans, sentences that tell the reader what to conclude.
+
+## Changelog, 14 Dec 2026
+
+- **Blog:** new rail and bottom-bar item (sixth), `#blog` lists posts; first post `#blog/what-sells-an-indie-game` (Odds, Measures, Platforms, AI, Method, Sources). Share links `/blog/` and `/blog/what-sells-an-indie-game/`.
+- **Side Projects:** new first card, What sells a game on Steam (`#sells`, share link `/sells/`): a census of 134,077 listed games and a 2% sample of 1,573. Copy and every number are built from the data by `design/notes/steam-study/build_site.py`.
 
 ## Changelog, 11 Dec 2026
 
@@ -112,6 +117,7 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Profile
 - Contact
 - Side Projects
+- Blog
 - Résumé
 - Email
 
@@ -606,10 +612,13 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 ### Side Projects (`#fun`)
 
 - Side Projects
+- What sells a game on Steam
+- Research + data / Steam census
+- Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games.
+- Open →
 - Game Psychology
 - Research + data / In progress
 - What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?
-- Open →
 - Heuristic evaluation for games
 - Games user research / Method template
 - A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built.
@@ -624,15 +633,9 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Iceberg
 - Concept / Prototype
 - Themed analysis, voice journaling, a concept app for audio processing.
-- Agent oversight
-- Research / Prototype
-- Supervise an AI assistant's 20 actions, then see what you caught, missed, and believed you missed.
 - Game soundtrack
 - Music / In progress
 - Writing and mixing music for a friend’s TTRPG indie game.
-- Open questions
-- Research / Planning
-- How people decide and act under pressure, and how a place shapes whether we feel at home there.
 
 ### What 40 indie hits and 40 misses look like (`#indie`)
 
@@ -831,3 +834,223 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Pinelle, D., Wong, N., & Stach, T. (2008). Heuristic evaluation for games: Usability principles for video game design. CHI 2008, 1453–1462. doi.org/10.1145/1357054.1357282 ↗
 - Nielsen, J. Severity ratings for usability problems. nngroup.com ↗
 - Desurvire, H., Caplan, M., & Toth, J. (2004). Using heuristics to evaluate the playability of games. CHI 2004 Extended Abstracts. doi.org/10.1145/985921.986102 ↗
+
+### What sells a game on Steam (`#sells`)
+
+- ← Side Projects
+- What sells a game on Steam
+- Game Psychology / Steam data
+- Which Steam games reach players, and how do they differ from the games that never get ten reviews?
+- Aim
+- 42.9% of the 79,767 games released on Steam from 2019 to 2025 never reached 10 reviews; 8.5% reached 500. The games that reached players were more often priced at $10 or more, available in Simplified Chinese, shown with more trailers, and shipped with Steam Cloud and achievements. A demo, Early Access or the Indie label made no measurable difference.
+- Key finding
+- Listed games
+- Released 2019 to 2025
+- Detailed sample
+- Pulled
+- Dec 14, 2026
+- Source
+- Steam store, SteamSpy
+- Problem
+- Steam lists 134,077 games. 18,734 came out in 2025 and 31,670 in 2026 so far, 5,821 of them in November. Steam does not publish sales, so most advice on what sells comes from a handful of well-known hits.
+- This study counts every listed game instead: how many reach players, how many never do, and what the two groups do differently, from price and languages to the developer’s history.
+- Process
+- Pulled every game in Steam’s store listing on Dec 14, 2026: 134,077 games, each with price, release date, review summary, platforms and top 7 user tags
+- Kept the 79,767 released from Jan 1, 2019 to Dec 14, 2025, so every game had at least a year on sale
+- Drew a 2% random sample (1,573 games) and read each store page, Steam Deck status, SteamSpy totals and the developer’s other games
+- Counted 500+ reviews as reaching players and under 10 as not; Steam shows no review score below 10
+- Compared rates with 95% intervals, then fit a regression and two prediction models
+- Outcomes
+- Reviews by release year, share of games
+- Under 10 reviews
+- 10 to 499
+- 500+
+- The share that never reached 10 reviews rose from 38.4% of 2019 releases to 49.3% of 2025 releases, while releases almost tripled (6,555 to 18,734). Newer games have had less time on sale, so part of that rise is time.
+- Share of estimated revenue, paid games
+- Top 1% of games
+- Next 9% of games
+- Other 90% of games
+- Revenue is more concentrated still. Estimated from reviews (about 30 sales per review) and list price, the top 1% of paid games in the sample (13 games) took 69.2% of revenue and the top 10% took 97.1%. The bottom half took 0.08%. The median paid game grossed about $1,704, and 42.9% grossed under $1,000.
+- Factors
+- Traits travel together: games with Simplified Chinese also tend to cost more and show more trailers. The regression below holds them equal.
+- Share reaching 500 reviews, without and with: sample of 1,573 games
+- Change in review count, other factors equal
+- With year and genre held equal (paid games, n = 1,325, R² = 0.398), Simplified Chinese went with 2.42 times the reviews, an outside publisher 2.03 times, achievements 1.76 times, Steam Cloud 1.63 times, 2+ trailers 1.53 times and each doubling of price 1.36 times. A demo (×1.21), Early Access (×0.77), the Indie label (×0.95) and an AI disclosure (×0.75) showed no clear effect.
+- These are associations, not causes: publishers sign games they expect to sell, and games that sell add languages and features after launch.
+- Price
+- Price: reached 500 reviews and never reached 10
+- Reached 500
+- Under 10
+- Half of the paid games released from 2019 to 2025 cost $4.99 or less. Under $5, 62.2% never reached 10 reviews and 1.9% reached 500. At $20 to $39.99, 41.5% reached 500. Price also stands in for scope: a $3 game is usually a small one.
+- Positioning
+- Share reaching 500 reviews by user tag, highest and lowest
+- Across 206 user tags with 400+ games each, the share reaching 500 reviews runs from 1.2% (Match 3) to 27.7% (Online Co-Op). Multiplayer, co-op, open world and building tags sit near the top. Arcade, platformer and puzzle tags, which hold thousands of games each, sit near the bottom: 8,784 arcade games reached 500 reviews 2.7% of the time.
+- Adult-content tags are left out of the chart and table.
+- Experience
+- Developer’s earlier games on Steam
+- 60.8% of sampled games were their developer’s first on Steam. First games reached 500 reviews 7.8% of the time; games from developers with 1 to 19 earlier releases, 10.7%. Developers with 20+ releases stall under 10 reviews as often as first-timers (43.9%), which fits studios that release many small games. Held equal, earlier games went with 1.24 times the reviews (p = .027).
+- Across all 79,767 games, those with no developer or publisher page on Steam reached 500 reviews 3.5% of the time; those whose page lists 20+ games, 20.9%.
+- Quality
+- Games with 50+ reviews: share reaching 500, by % positive
+- Among games with 50+ reviews, those 90% positive or higher reached 500 reviews 36.1% of the time and 6.5% reached 5,000; under 70% positive, 20.3% and 2.6%. Score and review count correlate weakly (ρ = 0.13 across 21,838 games).
+- Timing
+- Share reaching 500 reviews by release day
+- Games released Tuesday to Thursday reached 500 reviews 10.5% of the time; Saturday and Sunday releases, 4.2%. Weekend releases are cheaper and less often from studios with a Steam page, so the day partly stands in for who is releasing. Release month mattered less: 7.5% to 10%.
+- AI
+- Share of games with an AI disclosure, by release year
+- Steam asks developers to disclose generative AI content that players see or hear. In the sample, 15.1% of 2024 releases and 18.4% of 2025 releases carry a disclosure. Among 2024 and 2025 releases, games with one never reached 10 reviews 54.2% of the time, against 41% without; 9.3% and 7.8% reached 500. Held equal, the effect is not clear (×0.75, 95% CI ×0.51 to ×1.09).
+- Prediction
+- A logistic regression on store-page features alone (no reviews, sales or Steam Deck status) ranks games with an AUC of 0.83 in 5-fold cross-validation. Trained on 2019 to 2023 releases and tested on 2024 and 2025, it scores 0.79, and its top 10% of picks reached 500 reviews 34.3% of the time against 8.1% overall.
+- What the model leans on: drop in AUC when a measure is shuffled
+- Applications
+- Indie studios
+- Most measures here are set during development: price and scope, languages, trailers and screenshots, Steam Cloud, achievements and controller support. Each can be checked against the games a project will sit next to on Steam before launch.
+- Larger studios
+- Studios with a track record already clear most of these bars. For them the data shows where Steam is crowded (arcade, platformer and puzzle tags) and how much of the revenue sits with a few games.
+- Publishers
+- A model built only from store-page features ranks 2024 and 2025 releases well above chance, which makes it a way to screen pitches alongside a team’s own judgment.
+- Limitations
+- Steam does not publish sales. Reviews stand in for them at roughly 30 sales per review; the ratio varies by genre, price and year.
+- The listing holds only games still for sale. Delisted games are missing, which flatters older years.
+- Store pages are read as they are today. Prices, languages, trailers and features change after launch, and games that sell add more of them, so some of these links run both ways.
+- Search rows show an English-only review count for some games reviewed mostly in other languages. Checked against SteamSpy on the sample, the census places 99.3% of games on the same side of 500 reviews.
+- Steam Deck status is set by Valve, which tests popular games first, so it is left out of the models. Wishlists, followers and marketing spend are not public and are not in the data.
+- Next
+- Pre-launch score
+- Score games before they release from their store pages, then check the score against their first month, with a time split like the one above.
+- Hype to sales
+- Track followers, wishlists and trailer views weekly before launch and model first-month reviews from them as a time series.
+- Store-page vision
+- Image models on capsule art and screenshots, with text models on the description, to measure what a shopper perceives in the first few seconds.
+- Method
+- Census: every row of Steam’s store search for Games, sorted by release date, 100 rows per request, pulled Dec 14, 2026 (134,077 games). Rows without a review summary have fewer than 10 reviews. Prices are current list prices.
+- Sample: games from the 2019 to 2025 frame whose app ID falls in the lowest 2% of an MD5 hash, 1,578 drawn and 1,573 usable. Store pages were read for languages, Steam features, controller support, trailers, screenshots, demo, developer, publisher and the AI disclosure; on the 1,364 games also checked against Steam’s API, fields matched 94% to 100% of the time. Reviews are the larger of the page’s count and SteamSpy’s all-language total. Each developer’s earlier games come from Steam’s search by developer name.
+- Rates use Wilson 95% intervals. The regression is ordinary least squares on log reviews with robust (HC3) errors; the prediction models are scikit-learn logistic regression and gradient boosting. Analysis built with Claude.
+- Download the sample (CSV) ↗
+- Read the blog post →
+- Earlier study: 40 hits and 40 misses →
+- Sources
+- Steam store search, Games (data source)
+- SteamSpy API (data source)
+- GamingOnLinux (Dec 2025): over 19,000 games released on Steam in 2025, nearly half under 10 reviews
+- Kotaku (Oct 2026): 2026 passes 2025 in Steam releases
+- PC Gamer (Jan 2026): Steam’s AI disclosure covers content players consume
+- Dexerto (Nov 2026): 49.9% of October 2026 Steam releases disclosed AI
+
+### Blog (`#blog`)
+
+- Blog
+- What sells an indie game on Steam: 10 measures
+- Game Psychology / Data essay
+- Ten measures a studio can track while the game is still in development, taken from every game listed on Steam.
+- Dec 14, 2026
+
+### What sells an indie game on Steam: 10 measures (`#blog/what-sells-an-indie-game`)
+
+- ← Blog
+- What sells an indie game on Steam: 10 measures
+- Game Psychology / Data essay
+- Published
+- Dec 14, 2026
+- Data
+- 134,077 Steam games
+- Read
+- 9 min
+- I pulled every game listed on Steam on December 14, 2026: 134,077 of them. Of the 79,767 released from 2019 to 2025, 42.9% never reached 10 reviews. Below are 10 measures a studio can track while a game is still in development, each drawn from how the games that reached players differ from the ones that didn’t. All of them can be tracked with a spreadsheet and Steam’s public store pages, with or without AI tools.
+- Odds
+- Out of every 100 games released on Steam from 2019 to 2025, 43 never reached 10 reviews, 30 reached 10 to 49, 19 reached 50 to 499, and 8 reached 500 or more. A review stands in for roughly 30 sales, so 500 reviews is about 15,000 copies.
+- Games released per year, still listed on Steam
+- The field keeps growing: 18,734 games still listed came out in 2025, and 31,670 in 2026 so far, 5,821 of them in November alone. Steam’s October 2026 Next Fest listed 7,164 demos. 49.3% of 2025’s releases have not reached 10 reviews.
+- Revenue is more concentrated than reviews. In a random sample of 1,325 paid games, the top 1% took 69.2% of estimated revenue and the bottom half took 0.08%.
+- Measures
+- Price
+- Paid games under $5 reached 500 reviews 1.9% of the time, and 62.2% never reached 10. At $10 or more, 23.8% reached 500; at $20 to $39.99, 41.5%. Half of the paid games released from 2019 to 2025 cost $4.99 or less.
+- Price against the median of the 20 closest games by tag.
+- Track
+- Simplified Chinese
+- Games with Simplified Chinese reached 500 reviews 18.1% of the time, against 4.8% without. With price, genre and features held equal, it went with 2.42 times the reviews, the largest single effect in the model.
+- Languages supported by the 20 closest games by tag.
+- Languages
+- One-language games reached 500 reviews 3.1% of the time, and 50.6% never reached 10; games in 5 to 9 languages reached 500 21.1% of the time. Most of this runs through Chinese: once it is held equal, each doubling of languages adds little (×1.07).
+- Languages with full interface and subtitles, not only a translated store page.
+- Trailers and screenshots
+- Games with 2+ trailers reached 500 reviews 19.3% of the time, against 5.6% with 0 or 1; with 3 or more, 29.8%. Each doubling of screenshots went with 1.31 times the reviews.
+- Trailers and screenshots against the 20 closest games by tag.
+- Steam features
+- Games with Steam Cloud reached 500 reviews 19% of the time, against 5.3% without; with achievements, 13.2% against 5.2%. Held equal, they went with 1.63 times and 1.76 times the reviews. Both mark a finished game as much as they cause sales.
+- Cloud saves and achievements in the launch build.
+- Controller support
+- Games with full controller support reached 500 reviews 15.8% of the time, against 6.8% without. Held equal, the effect is smaller and less certain (×1.26, p = .076).
+- Every menu working on a gamepad.
+- Tags
+- Across 206 user tags with 400+ games, the share reaching 500 reviews runs from 1.2% (Match 3) to 27.7% (Online Co-Op). Open World (26.3%) and Colony Sim (22.4%) sit near the top; 2D Platformer (3% of 6,091 games) and Arcade (2.7% of 8,784) near the bottom. Multiplayer and co-op tags rank high, though in the sample model the effect fades once price and features are held equal (×1.17).
+- The success rate of the tags a game will carry, before the design is locked.
+- Review score
+- Among games with 50+ reviews, those 90% positive or higher reached 500 reviews 36.1% of the time; under 70%, 20.3%. Score and reach correlate weakly (ρ = 0.13). Steam shows a score once a game has 10 reviews, so the first players set it.
+- Playtest sentiment and crash reports before launch.
+- Release day
+- Games released Tuesday to Thursday reached 500 reviews 10.5% of the time; on Saturday or Sunday, 4.2%. Weekend releases are cheaper and less often from studios with a Steam page, so the day partly stands in for who is releasing. Month mattered less (7.5% to 10%).
+- The release day and the other games launching that week.
+- Track record
+- 60.8% of games were their developer’s first on Steam; those reached 500 reviews 7.8% of the time, against 10.7% for developers with 1 to 19 earlier games. An outside publisher went with 2.03 times the reviews, other factors equal, though publishers choose games they expect to sell.
+- What each release teaches about the next one.
+- Share reaching 500 reviews, without and with: all games or the sample
+- Also measured, with no clear effect once the others were held equal: a demo (×1.21), Early Access (×0.77), the Indie label (×0.95) and a Mac or Linux build (×1.15).
+- Full analysis →
+- Platforms
+- This data is from Steam, where paid games earned $11.7 billion in 2025. Other stores trade reach, fees and crowding differently:
+- Epic Games Store
+- No store fee on a game’s first $1 million a year since June 2025, then 12%. More than 6,000 games; players spent $400 million on third-party games there in 2025, up 57%.
+- Nintendo eShop
+- 3,057 releases in North America across Switch and Switch 2 in 2025. The charts now rank games by revenue over 72 hours, which moves very cheap games down.
+- itch.io
+- New game pages per day doubled, from about 3,000 in August 2026 to over 6,000 by the end of October, while downloads and purchases did not.
+- Mobile
+- Games made $82 billion from in-app purchases in 2025, almost all of it free to play. Paid mobile releases rose 77% in 2025, to just under 750.
+- These figures come from each store or from industry trackers, not from this study’s data.
+- AI
+- Steam asks developers to disclose generative AI content that players see or hear; since January 2026, coding tools do not count. In the sample, 15.1% of 2024 releases and 18.4% of 2025 releases carry a disclosure. An independent count of 63,600 releases found 49.9% in October 2026.
+- Share of games with an AI disclosure, by release year
+- Among 2024 and 2025 releases, games with a disclosure never reached 10 reviews 54.2% of the time, against 41% without, and reached 500 at about the same rate (9.3% and 7.8%). Developers are split: in GDC’s November 2026 survey, 40% use generative AI at work and 55% say it is hurting the industry.
+- The newer risk is copying. In March 2026, Freya Holmér posted a 50-second video of a prototype and counted up to four AI-made versions in mobile stores within days. Digital Sun, the studio behind Moonlighter, scaled back a public playtest over the same concern. Practices studios use:
+- Keyed playtests
+- Steam Playtest and key-based builds limit who can download a build. A public demo reaches more players but hands out the files.
+- Media instead of builds
+- Video, GIFs and screenshots show a game without giving away code or assets that can be decompiled.
+- Private source and art
+- No public repositories or asset folders before launch; press builds carry a watermark or a build per key.
+- Dated records
+- Commits, art files and builds with dates show who made what first if a copy appears.
+- What copyright covers
+- Code, art, music and text, but not mechanics or ideas (Tetris Holding v. Xio, 2012), and only the human-made parts of AI-assisted work (Thaler v. Perlmutter, 2025).
+- Takedowns
+- Steam, the App Store and Google Play accept copyright complaints against copies that reuse a game’s code, art or name.
+- There is a case against hiding. Chris Zukowski, who writes How To Market A Game, argues that demos are still the best way to raise a game’s visibility and that cloners target a narrow set of games: ideas that have already gone viral, with generic art. In this sample, games with a demo reached 500 reviews 10.6% of the time, against 8.8% without, and never reached 10 30.5% of the time, against 41.5%.
+- This is not legal advice. An IP attorney can say what applies to a specific game.
+- Method
+- Census: all 134,077 games in Steam’s store search on Dec 14, 2026, with review summary, price, release date, platforms and top tags. Sample: a 2% random draw (1,573 games) of the 79,767 released from 2019 to 2025, with store pages, Steam Deck status, SteamSpy totals and each developer’s other games. Rates carry 95% intervals; effects come from a regression on log reviews with year and genre held equal. Analysis built with Claude.
+- Download the sample (CSV) ↗
+- Sources
+- Steam store search, Games (data source)
+- SteamSpy API (data source)
+- GamingOnLinux (Dec 2025): over 19,000 games released on Steam in 2025, nearly half under 10 reviews
+- Kotaku (Oct 2026): 2026 passes 2025 in Steam releases
+- GamingOnLinux (Oct 2026): Steam Next Fest October 2026 lists 7,164 demos
+- Sensor Tower: State of Gaming 2026 (Steam premium revenue $11.7B)
+- Epic Games Store: 0% store fee on the first $1,000,000 per app per year
+- Epic Games Store: 2025 Year in Review
+- Nintendo World Report: the Switch eShop 2025 in review
+- TechRadar: eShop charts now rank by revenue over 72 hours
+- PC Gamer (Nov 2026): new game pages per day on itch.io doubled
+- PocketGamer.biz: Sensor Tower State of Gaming 2026, $82bn mobile in-app revenue
+- GameDev.net: paid mobile releases up 77% in 2025 (AppMagic)
+- PC Gamer (Jan 2026): Steam’s AI disclosure covers content players consume
+- Dexerto (Nov 2026): 49.9% of October 2026 Steam releases disclosed AI
+- GamingOnLinux (Nov 2026): GDC survey, 40% of developers use generative AI
+- GamesRadar: GDC survey, 55% say generative AI has a negative impact
+- 404 Media: AI made cloning games easier than ever
+- Kotaku: people are using AI to clone games before indie developers release them
+- Game Developer: Moonlighter developer delays public playtest over AI cloning
+- How To Market A Game (Oct 2026): AI cloners are here, are indie devs cooked?
+- Tetris Holding, LLC v. Xio Interactive, Inc., 863 F. Supp. 2d 394 (D.N.J. 2012)
+- Thaler v. Perlmutter (D.C. Cir. 2025): human authorship required
