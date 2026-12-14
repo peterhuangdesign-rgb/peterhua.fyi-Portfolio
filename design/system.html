@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="land">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<base href="../">
+<title>Design system — peterhua.fyi</title>
+<link rel="icon" type="image/svg+xml" href="media/favicon.svg?v=19">
+<link rel="stylesheet" href="shared/core.css">
+<link rel="stylesheet" href="site/app.css">
+<style>
+/* the reference page only: one column, no rail; everything inside uses the site's own classes */
+main.ds{margin:0 auto;width:min(1120px,100%);padding:32px var(--gutR) 120px var(--gut)}
+.ds-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:0 0 8px}
+.ds-top .ph1{margin:0}
+.ds-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ds-sw figure{margin:0;display:grid;gap:6px}
+.ds-sw i{display:block;height:56px;border:1px solid var(--ink)}
+.ds-sw figcaption{font-size:13px;line-height:1.35}
+.ds-sw code,.ds-k code{font-size:12px;color:var(--graphite)}
+.ds-k{display:block;margin:0 0 6px}
+.ds-row{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--rule)}
+.ds-row:first-child{border-top:0;padding-top:0}
+.ds-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ds-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.ds-pg{margin:0;display:grid;gap:8px}
+.ds-fr{position:relative;aspect-ratio:1440/900;overflow:hidden;border:1px solid var(--ink);background:var(--mist)}
+.ds-fr iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.ds-case{border:1px solid var(--rule);padding:0 24px}
+@media (max-width:560px){.ds-case{padding:0 12px}}
+</style>
+</head>
+<body>
+<main class="ds" id="main">
+  <div class="ds-top">
+    <h1 class="ph1">Design system</h1>
+  </div>
+  <p class="ctx">peterhua.fyi / tokens, components, pages / spec in DESIGN.md</p>
+
+  <section class="c-sec"><h2 class="c-h">Colour</h2><div class="cb-b"><div class="ds-sw" id="ds-col"></div></div></section>
+  <section class="c-sec"><h2 class="c-h">Charts</h2><div class="cb-b"><div class="ds-sw" id="ds-chart"></div></div></section>
+  <section class="c-sec"><h2 class="c-h">Type</h2><div class="cb-b" id="ds-type"></div></section>
+  <section class="c-sec"><h2 class="c-h">Controls</h2><div class="cb-b" id="ds-ctl"></div></section>
+  <section class="c-sec"><h2 class="c-h">Openings</h2><div class="cb-b" id="ds-open"></div></section>
+  <section class="c-sec"><h2 class="c-h">Visuals</h2><div class="cb-b" id="ds-viz"></div></section>
+  <section class="c-sec"><h2 class="c-h">Parts</h2><div class="cb-b" id="ds-parts"></div></section>
+  <section class="c-sec"><h2 class="c-h">Case</h2><div class="cb-b"><span class="ds-k label">caseHTML · resilience</span><div class="ds-case case" id="ds-case"></div></div></section>
+  <section class="c-sec"><h2 class="c-h">Pages</h2><div class="cb-b"><div class="ds-pages" id="ds-pages"></div></div></section>
+</main>
+<script src="shared/core.js"></script>
+<script>
+(function(){
+const P=window.Presence,{DATA,esc,ctxHTML,awardHTML,caseHTML,wireCase}=P,$=s=>document.querySelector(s);
+const byId=id=>DATA.research.concat(DATA.design).find(p=>p.id===id);
+const key=(cls,note)=>`<span class="ds-k label">${esc(cls)}${note?` · ${esc(note)}`:""}</span>`;
+
+/* colour: values read live from the CSS, so the page always shows what the site uses */
+const COL=[["--mist","Ground"],["--ink","Text, borders"],["--graphite","Secondary text"],["--lichen","Focus, selection"],["--earth","Accent"],["--bar","Logo bar"],["--fog","Texture"],["--rule","Hairlines"]];
+const CH=[["--pos","Main series"],["--neg","Contrast series"],["--rest","Track"],["--grid","Grid"]];
+function swatches(box,list){const cs=getComputedStyle(document.documentElement);
+  box.innerHTML=list.map(([v,r])=>`<figure><i style="background:var(${v})"></i><figcaption>${esc(r)}<br><code>${v} ${esc(cs.getPropertyValue(v).trim())}</code></figcaption></figure>`).join("")}
+
+/* type: the site's own classes on real lines */
+const conn=byId("connection"),res=byId("resilience"),way=DATA.design.find(p=>p.id==="wayfarer");
+const TYPE=[[".ph1","Research","h2","ph1"],[".greet","Hello! I’m Peter Huang.","p","ph1 greet"],[".c-t",conn.t,"p","c-t long"],[".fw-t",res.t,"p","fw-t"],[".fun-t","Side Projects","p","fun-t"],
+  [".c-find",conn.finding,"p","c-find"],[".c-h","Process","p","c-h"],[".c-aim",res.body&&res.body[0]&&res.body[0].quote||"","p","c-aim"],[".ctx",null,"",""],[".label","Key finding","p","label"],["body","Albert Sans 400, 16px / 1.5.","p",""]];
+$("#ds-type").innerHTML=TYPE.map(([k,t,tag,cls])=>`<div class="ds-row">${key(k)}${k===".ctx"?ctxHTML(res.ctx):`<${tag} class="${cls}" style="margin:0">${esc(t)}</${tag}>`}</div>`).join("");
+
+/* controls */
+$("#ds-ctl").innerHTML=`<div class="ds-row">${key(".btn","default / pressed / off")}<div class="ds-ctl"><button class="btn" type="button">Download PDF</button><button class="btn" type="button" aria-pressed="true">Pressed</button><button class="btn is-off" type="button" aria-disabled="true">Off</button></div></div>
+  <div class="ds-row">${key(".ind-seg","one choice at a time")}<div class="ind-seg" role="group" aria-label="Example toggle" id="ds-seg"><button type="button" class="btn" aria-pressed="true">Art</button><button type="button" class="btn" aria-pressed="false">View</button><button type="button" class="btn" aria-pressed="false">HUD</button></div></div>
+  <div class="ds-row">${key("awardHTML","1st-place mark")}<p class="fw-t" style="margin:0">${esc(way.t)}${awardHTML(way.award)}</p></div>
+  <div class="ds-row">${key("a.btn ↗","outbound link")}<div class="ds-ctl"><a class="btn" href="https://www.linkedin.com/in/peterhuaux" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>`;
+document.querySelectorAll("#ds-seg button").forEach(b=>b.onclick=()=>document.querySelectorAll("#ds-seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
+
+/* pick real pieces out of real case renders */
+const tmp=document.createElement("div");tmp.hidden=true;document.body.appendChild(tmp);
+const render=id=>{const d=document.createElement("div");d.innerHTML=caseHTML(byId(id));tmp.appendChild(d);return d};
+const C=render("connection"),G=render("glenergy"),F=render("career-faith");
+const take=(root,sel,label,note)=>{const n=root.querySelector(sel);return n?`<div class="ds-row">${key(label,note)}${n.outerHTML}</div>`:""};
+$("#ds-open").innerHTML=take(C,".ctx",".ctx","context line")+take(C,".c-aim",".c-aim")+take(C,".c-find",".c-find")+take(C,".c-meta",".c-meta")+take(G,".c-note",".c-note")+take(C,".c-flow",".c-flow","steps")+take(C,".c-quote",".c-quote")+take(G,".c-pull",".c-pull");
+$("#ds-viz").innerHTML=take(C,".c-viz","VIZ.screen")+take(F,".c-viz","VIZ.map")+take(G,".c-viz","VIZ.dots")+take(C,".c-figs",".c-figs","figures")+take(C,"details.c-data","details.c-data","Show data");
+$("#ds-parts").innerHTML=take(C,".c-rd","connectHTML",".c-rd")+take(C,".c-part","partHTML",".c-part");
+tmp.remove();
+
+/* a whole case, wired like the site wires it */
+const caseBox=$("#ds-case");caseBox.innerHTML=caseHTML(res);wireCase(caseBox,res);
+
+/* pages: the live site itself, scaled */
+const PAGES=[["home","Home"],["research","Research"],["connection","Case"],["fun","Side Projects"],["stone","Side-project case"],["sells","Data page"],["indie","Data story"],["blog","Blog"],["profile","Profile"]];
+$("#ds-pages").innerHTML=PAGES.map(([h,l])=>`<figure class="ds-pg"><span class="ds-k label">${esc(l)} · #${h}</span><div class="ds-fr"><iframe src="index.html#${h}" title="${esc(l)} page" loading="lazy" tabindex="-1"></iframe></div></figure>`).join("");
+const fit=()=>document.querySelectorAll(".ds-fr").forEach(f=>{f.querySelector("iframe").style.transform=`scale(${f.clientWidth/1440})`});
+fit();new ResizeObserver(fit).observe($("#ds-pages"));
+
+/* colour values are read live from the CSS */
+swatches($("#ds-col"),COL);swatches($("#ds-chart"),CH);
+})();
+</script>
+</body>
+</html>
