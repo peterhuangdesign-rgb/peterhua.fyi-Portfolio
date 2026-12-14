@@ -559,3 +559,43 @@ html[data-theme="sea"] .ind-zoom span{color:#0D3640}
 .ind-opt-v.s{font:400 14px/1.35 var(--body);font-variant-numeric:tabular-nums}
 #ind-cmp .ind-seg,#ind-styles .ind-seg{margin-bottom:4px}
 #ind-looks .ind-seg+.ind-seg{margin-top:10px}
+
+/* ---------- data pages: Steam study (#sells) and blog posts (14 Dec 2026). Same chart standard as the case charts. ---------- */
+.dp .c-find{max-width:52ch}
+.dp .dp-lede{margin:0 0 8px;font-size:18px;line-height:1.5;color:var(--ink);max-width:60ch}
+.dp .cb-b>p{max-width:62ch}
+.dp .cb-b>p+.dp-chart,.dp .cb-b>.c-items+.dp-chart,.dp .cb-b>.c-flow+.dp-chart{margin-top:16px}
+.dp .dp-chart+p,.dp .dp-chart+.c-items{margin-top:20px}
+.dp .c-items+p,.dp .c-items+.c-note,.dp .c-note+.c-links,.dp p+.c-links{margin-top:16px}
+.dp .c-note{margin:12px 0 0;max-width:62ch;font-size:15px}
+.dp-ci{stroke:var(--ink);stroke-width:1.5}
+.dp-link{stroke:var(--graphite);stroke-width:2}
+.dp-wo{fill:var(--mist);stroke:var(--graphite);stroke-width:2}
+.dp-ns{fill:var(--rest);stroke:var(--graphite);stroke-width:1}
+.dp-m:focus-visible{stroke:var(--ink);stroke-width:3;paint-order:stroke}
+.viz .t{opacity:.5}
+.dp-key{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--graphite)}
+.dp-key li{display:flex;align-items:center;gap:6px}
+.dp-key i,.dp-share i{display:inline-block;width:12px;height:12px;flex:none}
+.dp-key i.v-pos,.dp-share i.v-pos{background:var(--pos)} .dp-key i.v-neg,.dp-share i.v-neg{background:var(--neg)}
+.dp-key i.v-rest,.dp-share i.v-rest{background:var(--rest);outline:1px solid var(--rule)} .dp-key i.t,.dp-share i.t{opacity:.5}
+.dp-key i.dp-wo{background:var(--mist);border:2px solid var(--graphite)}
+.dp-share{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 20px}
+.dp-share li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 8px;align-items:start}
+.dp-share i{margin-top:6px;grid-row:1/3}
+.dp-share b{font:500 15px/1.3 var(--body);font-variant-numeric:tabular-nums} .dp-share span{font-size:13px;color:var(--graphite);line-height:1.35}
+.dp-share i{margin-top:4px}
+.dp-src{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px;max-width:62ch}
+.dp-src a{overflow-wrap:anywhere}
+.blog-w .line{margin:8px 0 6px}
+.blog-d{margin:0;font-size:14px;color:var(--graphite)}
+@media (max-width:860px){
+  .nav4{grid-template-columns:repeat(6,1fr)}
+  .nav4 a{letter-spacing:.02em;padding:0 2px;text-align:center;line-height:1.15}
+}
+.dp-items li{grid-template-rows:auto auto auto}
+.dp-items li::before{grid-row:1/4}
+.dp-track{margin:8px 0 0!important;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;max-width:60ch;color:var(--ink)}
+.dp-track .label{color:var(--graphite)}
+@media (max-width:560px){.dp-items li::before{grid-row:auto}.dp-track{grid-template-columns:1fr;gap:4px}}
+@media (max-width:340px){.nav4 a{letter-spacing:0;padding:0 1px}}

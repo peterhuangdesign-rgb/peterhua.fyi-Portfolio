@@ -199,6 +199,7 @@ const DATA={
   /* Fun: side projects in progress (Peter's own; confidential and client work left out). art = line drawing key */
   /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
   fun:[
+    {t:"What sells a game on Steam",ctx:["Research + data","Steam census"],art:"tail",open:["Open","#sells"],line:"Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games."},
     {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
     {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
