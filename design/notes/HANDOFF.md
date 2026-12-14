@@ -1,3 +1,5 @@
+> **Historical (Oct–Nov 2026).** Current rules: `design/notes/CLAUDE-draft.md`, `DESIGN.md`, `DECISIONS.md`. Keep this file for background only.
+
 # peterhua.fyi — portfolio and personal brand handoff
 
 Context for a new chat. Status as of 25 Oct 2026 (portfolio artifact version 26, GitHub `main`, round 6). Peter asks to review before changes are pushed; wait for his go-ahead.

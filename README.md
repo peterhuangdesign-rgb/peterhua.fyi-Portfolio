@@ -2,6 +2,8 @@
 
 Portfolio for UXR and UXD and personal works. The repository root is the live site; `design/` holds explorations and notes.
 
+**Working on the site?** Read `design/notes/CLAUDE-draft.md` (start here; it replaces the root `CLAUDE.md`), then `DESIGN.md` (design system) and `DECISIONS.md` (what's decided).
+
 ## Edit content
 
 - **Projects, profile text, résumé, contact:** `shared/core.js` (`DATA`, `PROFILE`, `RESUME`, `CONTACT`)
