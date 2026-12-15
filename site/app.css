@@ -212,6 +212,12 @@ main{position:relative;z-index:1;margin-left:var(--rail);width:min(1040px,calc(1
 
 /* Résumé + Email: one pair everywhere. Same 6px gap as the nav, same button style. */
 .rail-foot{align-self:end}
+/* rail foot: Contact, Résumé, Email stacked, full rail width, same height and edge as the nav buttons */
+.rail-act{display:grid;gap:8px}
+.rail-act .btn{width:100%;min-height:48px;justify-content:flex-start}
+.rail-act .btn[aria-current="page"]{background:var(--ink);color:var(--mist)}
+.nav4 .m-only{display:none}
+@media (max-width:860px){.nav4 .m-only{display:block}}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta .btn{justify-content:center;width:100%}
 .hi-act .cta,.contact-act .cta{display:flex}

@@ -19,13 +19,14 @@ function setBg(k){const [t,c]=BG[k]||BG.page;S.thinT=t;S.calmT=c;S.blob=k==="hom
 S.theme=THEMES.land;document.documentElement.dataset.theme="land";
 
 /* ---------- rail ---------- */
+/* Contact sits in the rail foot with Résumé and Email on desktop (Peter, 15 Dec); on phones it stays in the bottom bar */
 nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"]]
-  .map(([id,t])=>`<li><a href="#${id}" data-sec="${id}">${t}</a></li>`).join("");
+  .map(([id,t])=>`<li${id==="contact"?' class="m-only"':""}><a href="#${id}" data-sec="${id}">${t}</a></li>`).join("");
 /* Résumé + Email: one pair, same labels and behaviour everywhere (rail, home on phones, contact).
    Résumé opens an in-site page (the PDF embedded, plus a download), so it works inside sandboxed previews.
    Email opens the mail app and also copies the address, so it still works where mailto is blocked. */
 const ctaPair=()=>`<div class="cta"><a class="btn" href="#resume" data-cta="resume">Résumé</a><a class="btn" href="mailto:${CONTACT.email}" data-cta="email">Email</a></div>`;
-$("rail-foot").innerHTML=ctaPair();
+$("rail-foot").innerHTML=`<div class="rail-act"><a class="btn" href="#contact" data-sec="contact">Contact</a><a class="btn" href="#resume" data-cta="resume">Résumé</a><a class="btn" href="mailto:${CONTACT.email}" data-cta="email">Email</a></div>`;
 async function copyEmail(){try{await navigator.clipboard.writeText(CONTACT.email);return true}catch(e){
   try{const t=document.createElement("textarea");t.value=CONTACT.email;t.setAttribute("readonly","");t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();return ok}catch(_){return false}}}
 document.addEventListener("click",async e=>{const a=e.target.closest('[data-cta="email"],#copy');if(!a)return;
@@ -233,7 +234,7 @@ function route(){
   const p0=postSlug?null:byId(h),p=p0&&p0.alias?byId(p0.alias):p0;const key=p0?p0.kind:postSlug?"post":(PAGES[h]&&h!=="post"?h:"home");
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
-    nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
+    document.querySelectorAll(".nav4 a,.rail-act a").forEach(a=>a.removeAttribute("aria-current"));{const fc=document.querySelector('.rail-act [data-sec="contact"]');if(fc&&key==="contact")fc.setAttribute("aria-current","page")}
     const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="stone"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;

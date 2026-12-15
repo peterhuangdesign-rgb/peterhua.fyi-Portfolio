@@ -17,6 +17,7 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 ## Changelog, 15 Dec 2026
 
+- **Rail:** Contact moved to the rail foot above Résumé and Email, all three stacked full width (Peter).
 - **Home fact row** (Peter): GPA removed from Education (stays on the résumé page and PDF); Next now reads "Master’s and Research".
 - **Blog removed** (Peter, final): rail and bottom-bar item, `#blog` and the post "What sells an indie game on Steam: 10 measures", and the Steam page's "Read the blog post" link.
 - **Theme:** Land only, white on every device and page (Peter, 15 Dec). Sea, the swatch picker, the short-lived device-following Night theme and its rail note are all removed.
@@ -125,8 +126,8 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Research
 - Design
 - Profile
-- Contact
 - Side Projects
+- Contact (rail foot on desktop; bottom bar on phones)
 - Résumé
 - Email
 

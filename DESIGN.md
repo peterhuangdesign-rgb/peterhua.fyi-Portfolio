@@ -74,7 +74,7 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 
 - **Scale:** 4px steps (4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 72).
 - **Gutters:** `--gut` / `--gutR` = max(20px, safe-area inset).
-- **Rail:** `--rail` = min(30vw, 360px), fixed left: Research · Design · Profile · Contact · Side Projects. Phones: top bar plus a five-column bottom bar. No Blog (removed 15 Dec).
+- **Rail:** `--rail` = min(30vw, 360px), fixed left: Research · Design · Profile · Side Projects; the rail foot stacks Contact · Résumé · Email (`.rail-act`, full rail width, 48px, same edges as the nav buttons; Contact shows the current-page fill). Phones: top bar plus a five-column bottom bar that keeps Contact (`.m-only`). No Blog (removed 15 Dec).
 - **Main column:** up to 1040px, right of the rail.
 - **Case sections:** 200px heading column + body; one column under 560px.
 - **Breakpoints:** 560 (one column), 640, 700 (sheet), 860 (rail to top bar). Test at 375, 768 and 1440.
