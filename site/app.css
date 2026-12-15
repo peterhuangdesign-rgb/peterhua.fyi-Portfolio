@@ -381,23 +381,23 @@ html.story-snap{scroll-snap-type:y mandatory}
 .fun-b .ctx{margin:0 0 10px}
 .fun-b p{margin:0;font-size:16px;line-height:1.5;max-width:46ch}
 @media (prefers-reduced-motion:reduce){.fun-art>*{transition:none}}
-/* Side Projects groups (15 Dec): Indie Games (facts, progress chart, cards, dated log), Tools, Music */
+/* Side Projects groups (15 Dec): Indie Games, Tools, Music */
+.mu{margin:32px 0 0;max-width:760px}
+.mu-yt{margin:0 0 24px}
+.mu-h{margin:0 0 4px;font:500 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--graphite)}
+.fun-b .mu-p{margin:16px 0 0}
+.mu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--rule)}
+.mu-row .trk{border-bottom:0}
+.mu-row .trk:focus-visible,.mu-dl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mu-dl{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:0 10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 12px/1 var(--body);letter-spacing:.12em}
+.mu-dl:hover{background:var(--ink);color:var(--mist)}
+.mu-p .trk{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"g t d" "g n d";row-gap:2px}
+.mu-p .trk .glyph{grid-area:g}.mu-p .trk .tt{grid-area:t}.mu-p .trk .tn{grid-area:n}.mu-p .trk .td{grid-area:d}
+.fun-b .mu-p .trk .tt{font-size:19px}
 .fg{margin:56px 0 0}
 .fg:first-of-type{margin-top:32px}
 .fg-h{margin:0 0 16px;font:400 clamp(36px,4vw,56px)/1 var(--display);letter-spacing:-.005em}
 .fg .fun{margin-top:24px}
-.fg-meta{margin:0 0 20px}
-.fg-chart{margin:0 0 8px;max-width:760px}
-.fg-sub{margin:40px 0 8px;font:500 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--graphite)}
-.gl{list-style:none;margin:0;padding:0;max-width:760px}
-.gl>li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rule)}
-.gl-d{margin:0;font-size:14px;color:var(--graphite);font-variant-numeric:tabular-nums}
-.gl ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.gl ul li{font-size:15px;line-height:1.45;color:var(--graphite)}
-.gl ul a{color:var(--ink);font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px}
-.gl-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px}
-@media (max-width:560px){.gl>li{grid-template-columns:1fr}}
-.dp-lane{stroke:var(--ink);stroke-width:1.5}
 
 
 /* fun: open buttons */

@@ -19,7 +19,8 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 - **Blog removed** (Peter, 15 Dec): rail and bottom-bar item, `#blog` routes, `site/blog.js`, `media/blog/`, the `/blog/` share links, and the "Read the blog post" link on the Steam study. `#blog` now falls back to Home. The post is in git history (`backup/before-indie-games`).
 - **Home:** GPA removed from the fact row (Peter, 15 Dec); the résumé page and PDF keep 3.57 overall / 3.73 major. The site map tried on the branch was removed before release.
-- **Side Projects** in three groups (the recommended option from 15 Dec, with Peter's name for the first): **Indie Games** (What sells a game on Steam, Game Psychology, What 75 Game Awards trailers did on YouTube), **Tools** (Heuristic evaluation for games, Thrive, Stone journal), **Music** (Game soundtrack). Indie Games opens with a facts row (Studies, Sections, Since, Updated), a chart of sections added and data collected by study over time, the cards, and a dated Log. All of it is built from `site/games.js`.
+- **Side Projects** in three groups (the recommended option from 15 Dec, with Peter's name for the first): **Indie Games** (What sells a game on Steam, Game Psychology, What 75 Game Awards trailers did on YouTube), **Tools** (Heuristic evaluation for games, Thrive, Stone journal), **Music** (Game soundtrack). A progress chart and dated log were tried and removed the same day.
+- **Music:** a YouTube ↗ button, MP3 players in the Game soundtrack card and an "Unreleased" list, each track with an MP3 download (`site/music.js`). Waiting on Peter's channel URL and MP3s; nothing shows until they are in.
 - **New study:** What 75 Game Awards trailers did on YouTube (`#tga`, share link `/tga/`, line drawing `wave`). Page copy and every number are built from `media/tga/uploads.csv` by `design/notes/tga-study/build_site.py`.
 
 ## Changelog, 14 Dec 2026
@@ -620,12 +621,9 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 - Side Projects
 - Indie Games
-- Studies / Sections / Since / Updated (values computed from `site/games.js`)
-- Sections added and data collected, by study
-- Section added · Data collected · Today
-- Log (entries generated from `site/games.js`: date, study, "N sections: …" or "Data: …")
 - Tools (heading before Heuristic evaluation for games)
 - Music (heading before Game soundtrack)
+- YouTube ↗ · Unreleased · MP3 (shown once `site/music.js` has a URL and tracks)
 - What sells a game on Steam
 - Research + data / Steam census
 - Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games.

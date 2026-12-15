@@ -109,10 +109,10 @@ const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
     <div class="fw-h"><span class="fw-t">${esc(p.t)}${p.award?awardHTML(p.award,1):""}</span>${ARR}</div>
     ${ctxHTML(p.ctx)}
     ${f.img?`<img class="fw-img" src="${f.img}" alt="${esc(f.alt||"")}" loading="lazy"${f.w?` width="${f.w}" height="${f.h}"`:""}>`:""}</a></article>`}).join("");
-/* Side Projects groups (Peter, 15 Dec): Indie Games holds the research-and-data studies on video games (site/games.js keeps their dated log);
-   cards are matched by title, so a card not listed here still shows, after the groups. */
-const FUN_GROUPS=[["Indie Games",Games.titles],["Tools",["Heuristic evaluation for games","Thrive","Stone journal"]],["Music",["Game soundtrack"]]];
-const funCard=f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h3 class="fun-t">${esc(f.t)}</h3>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`;
+/* Side Projects groups (Peter, 15 Dec): Indie Games (research and data on video games), Tools, Music (YouTube and MP3s from site/music.js).
+   Cards are matched by title, so a card not listed here still shows, after the groups. */
+const FUN_GROUPS=[["Indie Games",["What sells a game on Steam","Game Psychology","What 75 Game Awards trailers did on YouTube"]],["Tools",["Heuristic evaluation for games","Thrive","Stone journal"]],["Music",["Game soundtrack"]]];
+const funCard=f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h3 class="fun-t">${esc(f.t)}</h3>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.t==="Game soundtrack"?Music.card():""}${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`;
 /* Fun: line drawings, one per project. Lines ease in when the card enters view (opacity only); reduced motion shows them at once. */
 const FUNART={
   wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="fill"/><rect x="38" y="88" width="8" height="64" class="fill"/><rect x="54" y="72" width="8" height="96" class="fill"/><rect x="70" y="92" width="8" height="56" class="fill"/><rect x="86" y="108" width="8" height="24" class="fill"/><path d="M104 150L124 140L144 116L162 82L176 48" class="acc"/><rect x="170" y="36" width="14" height="14" class="fill acc"/><path d="M124 178V140M144 178V116M162 178V82" class="fade"/>`,
@@ -137,9 +137,7 @@ const PAGES={
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
     <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
   fun:()=>{const used=new Set(FUN_GROUPS.flatMap(g=>g[1])),rest=DATA.fun.filter(f=>!used.has(f.t)),cards=ts=>ts.map(t=>DATA.fun.find(f=>f.t===t)).filter(Boolean).map(funCard).join("");
-    return `<h1 class="ph1">Side Projects</h1>${FUN_GROUPS.map(([h,ts],i)=>`<section class="fg" id="fg-${i}" aria-labelledby="fg-h${i}"><h2 class="fg-h" id="fg-h${i}">${esc(h)}</h2>${h==="Indie Games"?
-      `<dl class="c-meta fg-meta">${Games.facts().map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><div class="c-viz dp-chart fg-chart"></div><div class="fun">${cards(ts)}</div><h3 class="fg-sub">Log</h3>${Games.log()}`
-      :`<div class="fun">${cards(ts)}</div>`}</section>`).join("")}${rest.length?`<div class="fun">${rest.map(funCard).join("")}</div>`:""}`},
+    return `<h1 class="ph1">Side Projects</h1>${FUN_GROUPS.map(([h,ts],i)=>`<section class="fg" id="fg-${i}" aria-labelledby="fg-h${i}"><h2 class="fg-h" id="fg-h${i}">${esc(h)}</h2><div class="fun">${cards(ts)}</div>${h==="Music"?Music.after():""}</section>`).join("")}${rest.length?`<div class="fun">${rest.map(funCard).join("")}</div>`:""}`},
   indie:()=>Indie.html(),
   sells:()=>"",
   tga:()=>"",
@@ -260,7 +258,7 @@ function route(){
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
     document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
-    if(key==="fun"){wireFun(main);const gc=main.querySelector(".fg-chart");if(gc)DataPage.chart(gc,Games.chart())}
+    if(key==="fun"){wireFun(main);Music.wire(main)}
     if(key==="indie")Indie.mount(main);
     if(key==="heuristics")Heuristics.mount(main);
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
