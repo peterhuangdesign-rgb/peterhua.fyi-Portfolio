@@ -15,6 +15,11 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Frame games work around how players perceive, review or purchase a game.
 - Wording that felt disjointed and was cut: stacked qualifiers, two-part slogans, sentences that tell the reader what to conclude.
 
+## Changelog, 15 Dec 2026
+
+- **Stone journal case (`#stone`):** the Side Projects card now opens a case page (`DATA.stone` in `shared/core.js`, `PAGES.stone` in `site/app.js`) in the case structure: Aim, Key finding, hero, meta row, then Problem, Constraints, Direction, Gate, Testing, Product, Onboarding, Limits, Prototype. It ends on "Open the prototype" → `fun/stone/?tour=1`. All text is new and drafted from the prototype's spec and test log and its research doc; Peter to edit. Images in `media/stone/` are rendered from the prototype and the design canvas boards with the real fonts.
+- **Stone journal prototype:** a first-visit onboarding tour (welcome, then Check in, Home, Today, Wall, Places, Feelings, Research, Search and Settings, done), forced by `?tour`, replayed from Settings. Synced to the claude.ai artifact and to `fun/stone/`.
+
 ## Changelog, 14 Dec 2026
 
 - **Blog:** new rail and bottom-bar item (sixth), `#blog` lists posts; first post `#blog/what-sells-an-indie-game` (Odds, Measures, Platforms, AI, Method, Sources). Share links `/blog/` and `/blog/what-sells-an-indie-game/`.
@@ -630,10 +635,127 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Stone journal
 - Concept / Prototype
 - A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test.
-- Open ↗
+- Open →
 - Game soundtrack
 - Music / In progress
 - Writing and mixing music for a friend’s TTRPG indie game.
+### Stone journal (`#stone`)
+
+- ← Side Projects
+- Stone journal
+- Concept / Prototype
+- Aim
+- Can a journal tell one person which places, hours and body states go with how they feel, and stay silent until the evidence holds?
+- Key finding
+- Round 1 passed every automated check and still had 15 real problems, found by reading screenshots and tracing the logic. The worst counted four check-ins on one day as four pieces of evidence.
+- Focus
+- Product design, research
+- Date
+- Dec 2026
+- Role
+- Product designer, researcher
+- Status
+- Concept prototype, sample data
+- Tools
+- Claude, HTML, CSS, JavaScript, Playwright, axe-core
+- Problem
+- Journaling apps record how people feel, and trackers show patterns, but none join where a person was, what their body read and how they felt, with a stated bar for evidence before a pattern is shown.
+- Large studies such as Mappiness found people happier in natural and scenic places, but those are averages across thousands of people. One person needs to know about their own places, at their own hours.
+- How nearby apps handle place, body and evidence, from their own pages
+- App | Place | Body | Bar before a pattern shows
+- Notion | No | No | None built in
+- Apple Journal | Significant places, to suggest what to write | Workouts and heart rate | Not stated
+- How We Feel | Not stated | Sleep and exercise | Not stated
+- Bearable | Collected | Symptoms, sleep, energy | 3 days with a factor and 3 without
+- Exist | Used for weather | Fitbit, Oura, Garmin and others | Not stated
+- Stone journal | Named places with photos | Calm, moving or activated, plus sleep | 30 check-ins over 14 days, 8 days a side, q < .05, g ≥ 0.4, both halves agree
+- Constraints
+- I set four rules before designing.
+- 01
+- Copy names only what the person entered, what sensors recorded, and findings that passed. Nothing names automation, and every view is scanned for 27 terms in testing.
+- 02
+- Nothing leaves the device by default, and no advertising code ships with it.
+- 03
+- A pattern shows a direction only after it passes the gate. Nobody, the person included, can lower the bar.
+- 04
+- Detailed behaviour data is recorded only in developer mode, on the device, and never includes the words typed.
+- Direction
+- The visual language started from stone: a moodboard of 16 generated stone surfaces, then 30 boards pairing six of them with five interface styles. I chose Empress green marble, and round 2 put 20 component boards in it (type, colour, the feeling picker, a month view, a place card, a phone sheet), with 30 more boards trying other screens on the remaining five stones. Headlines use Bugaki where it is installed, and Fraunces otherwise.
+- Moodboard: 16 generated stone surfaces
+- Round 1: six stones, one interface style
+- Round 2: components in Empress green
+- Gate
+- A question becomes a finding only when all seven conditions hold. Before that, Research shows counts and nothing about direction.
+- Questions cover each place against elsewhere, mornings and evenings, the body activated while still, weekends, short sleep, and what entries mention. A hidden ridge regression on words, places, time and body only nominates extra word questions: it never reaches the screen, and its questions face the same seven conditions.
+- The seven conditions
+- Condition | Threshold | Why
+- Data overall | 30 check-ins over 14 days | Enough in-the-moment reports across different days before anything is tested
+- Unit | Each day counts once on each side | Ten check-ins on one bad day would otherwise count as ten pieces of evidence
+- Group size | 8 days on each side | Below this, a test on one person’s days is too noisy to mean much
+- Test | Welch t-test, two-sided | The two sides differ in size and spread
+- Many questions | Benjamini–Hochberg q < .05 | Around 20 questions run at once
+- Size | Hedges g of at least 0.4 | Keeps only differences a person could feel
+- Repeat | Same direction in both halves of the days | One unusual stretch cannot carry a finding alone
+- Testing
+- Every round ran the same checks: logic tests on the statistics, axe-core accessibility scans (WCAG 2.0 to 2.2, A and AA) on every state, a scan of all copy for automation terms, and screenshots at desktop and 390 px phone width.
+- Round 1
+- 21 of 21 flow checks and 0 axe-core violations across 11 states, with 15 real problems underneath: check-ins counted as separate evidence, overlapping findings, a wall that was mostly empty slots, and no way to switch off the C shortcut.
+- Round 2
+- Every comparison moved to days, overlapping questions are asked once, and the wall starts at the first week with data. 36 of 36 checks, 0 violations across 15 states.
+- Comment round
+- I reviewed the live prototype in comments, and each one was built in: a Home dashboard, places with photos, a wall from a week to a whole life, a question of the day, a legend for the body chart. 83 checks, 0 violations across 26 states, and a click-through of 137 controls with no errors.
+- The prototype runs on simulated people with planted patterns: the tests show the gate behaves as designed, not that it finds true patterns in real lives.
+- Round 1: 21 days in 91 fixed slots
+- Round 2: starts at the first week with data
+- Product
+- Everything runs on one screen: a sidebar, a main view, a day page and dialogs. On phones the sidebar becomes a tab bar and Check in a floating button.
+- Check in
+- Today
+- Wall
+- Day page
+- Places
+- Feelings
+- Research
+- Phone
+- Onboarding
+- A first visit opens a tour of every feature, in place. Each step switches to the view it describes, dims the rest and keeps the parts it names visible, then ends on the main action, Check in. It can be replayed from Settings.
+- 01
+- Welcome
+- 02
+- Check in
+- 03
+- Home
+- 04
+- Today
+- 05
+- Wall
+- 06
+- Places
+- 07
+- Feelings
+- 08
+- Research
+- 09
+- Search, Settings
+- 10
+- Done
+- Tested on desktop and a 390 px phone, keyboard only and with reduced motion: 72 checks, 0 axe-core violations, and none of the 27 terms in its copy.
+- Tour on desktop
+- Tour on a phone
+- Limits
+- Body signals
+- Calm, moving and activated are simulated. Real watch data needs a per-person baseline before “activated” means anything.
+- Shared days
+- Both sides of a place comparison draw on the same days. Production should use a mixed-effects model with day as a random effect.
+- Confounding
+- Work days and weekdays overlap, so one finding may only restate another. A regression with weekday, sleep and place together would separate them.
+- Thresholds
+- 30 check-ins, 14 days, 8 days a side and g of 0.4 are design choices, not a published standard for one person’s data. Next: simulate people with no real effects and count how often a false finding gets through.
+- Missing days
+- People skip check-ins on their worst days, which no test here corrects for.
+- Prototype
+- It opens with the tour, on a sample person’s last three months.
+- Open the prototype ↗
 
 ### What 40 indie hits and 40 misses look like (`#indie`)
 

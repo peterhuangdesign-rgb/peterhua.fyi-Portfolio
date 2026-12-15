@@ -203,7 +203,7 @@ const DATA={
     {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
     {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
-    {t:"Stone journal",ctx:["Concept","Prototype"],art:"cairn",open:["Open","fun/stone/"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},
+    {t:"Stone journal",ctx:["Concept","Prototype"],art:"cairn",open:["Open","#stone"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},
     {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
@@ -228,6 +228,69 @@ if(!SHOW_MUSIC)DATA.tracks=[];
 /* Work and research experience on Profile come from RESUME.experience (one source for Profile, the résumé page and the PDF). */
 DATA.researchAll=[...DATA.research]; /* field work (Nordoff-Robbins, DOROT) lives on Profile, not here */
 DATA.all=[...DATA.researchAll,...DATA.design];
+/* Side-project case (Side Projects → #stone). Not in DATA.all, so it stays off Research and Design. Facts from the prototype's spec and test log and its research doc (Dec 2026). */
+DATA.stone={id:"stone",t:"Stone journal",short:"Stone journal",ctx:["Concept","Prototype"],
+  finding:"Round 1 passed every automated check and still had 15 real problems, found by reading screenshots and tracing the logic. The worst counted four check-ins on one day as four pieces of evidence.",
+  meta:[["Focus","Product design, research"],["Date","Dec 2026"],["Role","Product designer, researcher"],["Status","Concept prototype, sample data"],["Tools","Claude, HTML, CSS, JavaScript, Playwright, axe-core"]],
+  hero:{src:"media/stone/hero.webp",alt:"Stone journal Home screen on green marble: Today with a body chart, a wall of coloured day tiles, feelings over 14 days and three findings",w:1800,h:1125},
+  body:[
+    {h:"Question",quote:"Can a journal tell one person which places, hours and body states go with how they feel, and stay silent until the evidence holds?"},
+    {h:"Problem",p:["Journaling apps record how people feel, and trackers show patterns, but none join where a person was, what their body read and how they felt, with a stated bar for evidence before a pattern is shown.",
+        "Large studies such as Mappiness found people happier in natural and scenic places, but those are averages across thousands of people. One person needs to know about their own places, at their own hours."],
+      table:{cap:"How nearby apps handle place, body and evidence, from their own pages",cols:["App","Place","Body","Bar before a pattern shows"],num:[],rows:[
+        ["Notion","No","No","None built in"],
+        ["Apple Journal","Significant places, to suggest what to write","Workouts and heart rate","Not stated"],
+        ["How We Feel","Not stated","Sleep and exercise","Not stated"],
+        ["Bearable","Collected","Symptoms, sleep, energy","3 days with a factor and 3 without"],
+        ["Exist","Used for weather","Fitbit, Oura, Garmin and others","Not stated"],
+        ["Stone journal","Named places with photos","Calm, moving or activated, plus sleep","30 check-ins over 14 days, 8 days a side, q < .05, g ≥ 0.4, both halves agree"]]},},
+    {h:"Constraints",p:["I set four rules before designing."],steps:[
+        "Copy names only what the person entered, what sensors recorded, and findings that passed. Nothing names automation, and every view is scanned for 27 terms in testing.",
+        "Nothing leaves the device by default, and no advertising code ships with it.",
+        "A pattern shows a direction only after it passes the gate. Nobody, the person included, can lower the bar.",
+        "Detailed behaviour data is recorded only in developer mode, on the device, and never includes the words typed."]},
+    {h:"Direction",p:["The visual language started from stone: a moodboard of 16 generated stone surfaces, then 30 boards pairing six of them with five interface styles. I chose Empress green marble, and round 2 put 20 component boards in it (type, colour, the feeling picker, a month view, a place card, a phone sheet), with 30 more boards trying other screens on the remaining five stones. Headlines use Bugaki where it is installed, and Fraunces otherwise."],
+      figs:[{src:"media/stone/moodboard.webp",alt:"Sixteen stone textures in two rows of eight, from agate and terrazzo to onyx, marble, granite, river stones, slate and raked sand",cap:"Moodboard: 16 generated stone surfaces",w:1920,h:480}],
+      figs2:[{src:"media/stone/round1.webp",alt:"Six boards with the same glass entry field, feeling chips and buttons over terrazzo, onyx, Calacatta marble, night terrazzo, Empress green and slate",cap:"Round 1: six stones, one interface style",w:1800,h:900},
+        {src:"media/stone/round2.webp",alt:"Six Empress green boards: type scale, colour tokens with contrast ratios, feeling picker, May calendar, place card and phone check-in sheet",cap:"Round 2: components in Empress green",w:1800,h:826}]},
+    {h:"Gate",p:["A question becomes a finding only when all seven conditions hold. Before that, Research shows counts and nothing about direction."],
+      table:{cap:"The seven conditions",cols:["Condition","Threshold","Why"],num:[],rows:[
+        ["Data overall","30 check-ins over 14 days","Enough in-the-moment reports across different days before anything is tested"],
+        ["Unit","Each day counts once on each side","Ten check-ins on one bad day would otherwise count as ten pieces of evidence"],
+        ["Group size","8 days on each side","Below this, a test on one person’s days is too noisy to mean much"],
+        ["Test","Welch t-test, two-sided","The two sides differ in size and spread"],
+        ["Many questions","Benjamini–Hochberg q < .05","Around 20 questions run at once"],
+        ["Size","Hedges g of at least 0.4","Keeps only differences a person could feel"],
+        ["Repeat","Same direction in both halves of the days","One unusual stretch cannot carry a finding alone"]]},
+      p2:["Questions cover each place against elsewhere, mornings and evenings, the body activated while still, weekends, short sleep, and what entries mention. A hidden ridge regression on words, places, time and body only nominates extra word questions: it never reaches the screen, and its questions face the same seven conditions."]},
+    {h:"Testing",p:["Every round ran the same checks: logic tests on the statistics, axe-core accessibility scans (WCAG 2.0 to 2.2, A and AA) on every state, a scan of all copy for automation terms, and screenshots at desktop and 390 px phone width."],
+      items:[["Round 1","21 of 21 flow checks and 0 axe-core violations across 11 states, with 15 real problems underneath: check-ins counted as separate evidence, overlapping findings, a wall that was mostly empty slots, and no way to switch off the C shortcut."],
+        ["Round 2","Every comparison moved to days, overlapping questions are asked once, and the wall starts at the first week with data. 36 of 36 checks, 0 violations across 15 states."],
+        ["Comment round","I reviewed the live prototype in comments, and each one was built in: a Home dashboard, places with photos, a wall from a week to a whole life, a question of the day, a legend for the body chart. 83 checks, 0 violations across 26 states, and a click-through of 137 controls with no errors."]],
+      pair:[{src:"media/stone/r1-wall.webp",alt:"Round 1 wall: 21 days of coloured tiles squeezed into the right edge of 91 fixed slots, most of them empty outlines",cap:"Round 1: 21 days in 91 fixed slots",w:1800,h:1125},
+        {src:"media/stone/r2-wall.webp",alt:"Round 2 wall: the same 21 days as large tiles that start at the first week with data",cap:"Round 2: starts at the first week with data",w:1800,h:1125}],
+      note:"The prototype runs on simulated people with planted patterns: the tests show the gate behaves as designed, not that it finds true patterns in real lives."},
+    {h:"Product",p:["Everything runs on one screen: a sidebar, a main view, a day page and dialogs. On phones the sidebar becomes a tab bar and Check in a floating button."],
+      gallery:[{src:"media/stone/checkin.webp",alt:"Check-in dialog: seven feeling circles with pleasant chosen, words for pleasant, and a note field",cap:"Check in",w:1800,h:1125},
+        {src:"media/stone/today.webp",alt:"Today: notes, a writing field with dictation, a question of the day, and where you have been so far",cap:"Today",w:1800,h:1125},
+        {src:"media/stone/wall-year.webp",alt:"Wall, year view: one tile per day coloured by feeling, with Week to Life and Feeling, Place, Body switches",cap:"Wall",w:1800,h:1125},
+        {src:"media/stone/day.webp",alt:"Day page: the day’s entry and check-ins, places with times, and a body chart with calm and activated zones",cap:"Day page",w:1800,h:1125},
+        {src:"media/stone/places.webp",alt:"Places: eight place cards with colour, kind, days and check-ins, an Add place button and an edit pen",cap:"Places",w:1800,h:1125},
+        {src:"media/stone/feelings.webp",alt:"Feelings: words on a four-quadrant feeling map sized by use, threads from places to feelings, and a feeling by body table",cap:"Feelings",w:1800,h:1125},
+        {src:"media/stone/research.webp",alt:"Research: findings with their difference on a −1 to +1 scale, a 95% range, day counts and a Try suggestion",cap:"Research",w:1800,h:1125},
+        {src:"media/stone/phones.webp",alt:"Three phone screens: Home, Wall and Research, each with a tab bar and a floating Check in button",cap:"Phone",w:1500,h:1029}]},
+    {h:"Onboarding",p:["A first visit opens a tour of every feature, in place. Each step switches to the view it describes, dims the rest and keeps the parts it names visible, then ends on the main action, Check in. It can be replayed from Settings."],
+      steps:["Welcome","Check in","Home","Today","Wall","Places","Feelings","Research","Search, Settings","Done"],
+      p2:["Tested on desktop and a 390 px phone, keyboard only and with reduced motion: 72 checks, 0 axe-core violations, and none of the 27 terms in its copy."],
+      figs:[{src:"media/stone/tour.webp",alt:"Tour step 1 of 8 on desktop: the Check in button lit, the rest dimmed, and a card with the seven feeling colours",cap:"Tour on desktop",w:1800,h:1125},
+        {src:"media/stone/tour-phones.webp",alt:"Three phone tour steps: the welcome card, Check in with the floating button lit, and Wall with its tab lit",cap:"Tour on a phone",w:1500,h:1029}]},
+    {h:"Limits",items:[["Body signals","Calm, moving and activated are simulated. Real watch data needs a per-person baseline before “activated” means anything."],
+        ["Shared days","Both sides of a place comparison draw on the same days. Production should use a mixed-effects model with day as a random effect."],
+        ["Confounding","Work days and weekdays overlap, so one finding may only restate another. A regression with weekday, sleep and place together would separate them."],
+        ["Thresholds","30 check-ins, 14 days, 8 days a side and g of 0.4 are design choices, not a published standard for one person’s data. Next: simulate people with no real effects and count how often a false finding gets through."],
+        ["Missing days","People skip check-ins on their worst days, which no test here corrects for."]]},
+    {h:"Prototype",p:["It opens with the tour, on a sample person’s last three months."],links:[["Open the prototype","fun/stone/?tour=1"]]}
+  ]};
 
 /* From the human factors résumé (Resume_Peter_HuangHF.pdf). */
 const RESUME={

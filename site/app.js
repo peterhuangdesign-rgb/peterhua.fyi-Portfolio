@@ -134,6 +134,7 @@ const PAGES={
   fun:()=>`<h1 class="ph1">Side Projects</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
   indie:()=>Indie.html(),
   sells:()=>"",
+  stone:()=>`<p class="back"><a class="back-a" href="#fun" aria-label="Back to Side Projects">← Side Projects</a></p><div class="case">${caseHTML(DATA.stone,{h:"h1"})}</div>`,
   blog:()=>Blog.index(),
   post:()=>"",
   heuristics:()=>Heuristics.html(),
@@ -244,7 +245,7 @@ function route(){
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"?"fun":key==="post"?"blog":key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="stone"?"fun":key==="post"?"blog":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -253,7 +254,7 @@ function route(){
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
     const bp=postSlug&&Blog.bySlug(postSlug);
-    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="post"?`${bp?bp.t:"Blog"} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="stone"?"Stone journal — Peter Huang":key==="post"?`${bp?bp.t:"Blog"} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
     if(key==="indie")Indie.mount(main);
@@ -261,8 +262,9 @@ function route(){
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
     if(key==="post")Blog.post(postSlug,main.querySelector(".page"),current!==null);
     if(p)wireCase(main,p);
+    if(key==="stone")wireCase(main,DATA.stone);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="post"?"page":key==="fun"||key==="blog"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="stone"||key==="post"?"page":key==="fun"||key==="blog"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}

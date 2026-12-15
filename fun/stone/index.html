@@ -359,6 +359,42 @@ dialog[open]::backdrop{animation:fade-in var(--t-enter) ease-out}
 .toast.out{animation:toast-out var(--t-exit) ease-in forwards}
 .dev:not([hidden]){animation:fade-up var(--t-enter) var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition:none !important;animation:none !important}}
+
+/* onboarding tour: a modal layer that dims the app, leaves the parts being described visible, and walks through each feature */
+dialog.tour{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;background:transparent;overflow:hidden}
+dialog.tour::backdrop{background:transparent}
+.tour-dim{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tour-dim .shade{fill:rgba(10,20,16,.58)}
+.tour-dim .ring{fill:none;stroke:#fff;stroke-width:2}
+.tour-dim .ring2{fill:none;stroke:var(--acc);stroke-width:4;opacity:.9}
+.tour-card{position:absolute;width:380px;max-width:calc(100vw - 24px);padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.tour-card.center{left:50%;top:50%;transform:translate(-50%,-50%);width:460px}
+.tour-top{display:flex;align-items:center;gap:8px;min-height:34px;margin:-6px -6px 0 0}
+.tour-top .label{flex:1}
+.tour-card h2{font:600 26px/1.15 var(--head);letter-spacing:-.01em}
+.tour-card.center h2{font-size:32px}
+.tour-card p{margin:0;font:400 15px/22px var(--body)}
+.tour-x:empty{display:none}
+.tour-streams{display:flex;flex-direction:column;gap:6px;margin:4px 0 2px;padding:0;list-style:none}
+.tour-streams li{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:var(--r2);background:var(--well);box-shadow:inset 0 0 0 1px var(--line);font:500 14px/1.2 var(--body)}
+.tour-scale{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:center;margin:2px 0}
+.tour-scale i{display:block;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(28,43,38,.2)}
+.tour-scale span{grid-column:span 3;font:500 12px/16px var(--body);color:var(--muted)}
+.tour-scale span:last-child{grid-column:5/span 3;text-align:right}
+.tour-dots{display:flex;gap:5px;flex:1;align-items:center}
+.tour-dots[hidden]{display:flex;visibility:hidden}
+.tour-dots b{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.tour-dots b.on{background:var(--ink);width:16px;border-radius:3px}
+.tour-nav{display:flex;align-items:center;gap:8px;margin-top:4px}
+.tour-nav .btn{height:42px}
+.tour-card.swap{animation:fade-up var(--t-enter) var(--ease)}
+.tour-card.center.swap{animation:fade-in var(--t-enter) ease-out}
+@media (max-width:860px){
+  .tour-card{left:10px;right:10px;width:auto;max-width:none}
+  .tour-card.center{left:10px;right:10px;top:auto;bottom:84px;transform:none;width:auto}
+  .tour-card h2{font-size:24px}.tour-card.center h2{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.tour-card.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -402,6 +438,16 @@ dialog[open]::backdrop{animation:fade-in var(--t-enter) ease-out}
 <dialog id="dlgConfirm" aria-labelledby="cfTitle"><div class="glass" style="width:400px;max-width:100%"></div></dialog>
 <dialog id="dlgPlace" aria-labelledby="apTitle"><div class="glass" style="width:440px;max-width:100%"></div></dialog>
 
+<dialog id="dlgTour" class="tour" aria-labelledby="tourT" aria-describedby="tourB">
+  <svg class="tour-dim" id="tourDim" aria-hidden="true"></svg>
+  <div class="tour-card glass" id="tourCard">
+    <div class="tour-top"><span class="label num" id="tourN"></span><button class="ibtn" id="tourX" aria-label="Close tour" data-t="tour.close"></button></div>
+    <h2 id="tourT" tabindex="-1"></h2>
+    <p id="tourB"></p>
+    <div class="tour-x" id="tourExtra"></div>
+    <div class="tour-nav"><div class="tour-dots" id="tourDots" aria-hidden="true"></div><button class="btn g" id="tourBack" data-t="tour.back"></button><button class="btn p" id="tourNext" data-t="tour.next"></button></div>
+  </div>
+</dialog>
 <section class="dev" id="dev" aria-label="Developer mode" hidden></section>
 
 <script>
@@ -812,7 +858,7 @@ function vWall() {
         const dl = `--d:${Math.floor(i / 7) * 18}ms`, out = keys.month && (k < keys.month[0] || k > keys.month[1]);
         const dn = new Date(k + 'T12:00'), num = dn.getDate(), wd = dn.toLocaleDateString('en-US', { weekday: 'short' });
         if (out) return `<button class="tile empty out" tabindex="-1" aria-hidden="true" disabled></button>`;
-        if (!have.has(k)) return emptyTile(k, dl, sc === 'week' ? 'wcell' : 'mcell').replace('></button>', `><span class="cnum">${sc === 'week' ? wd + ' ' : ''}${num}</span></button>`);
+        if (!have.has(k)) return emptyTile(k, dl, sc === 'week' ? 'wcell' : 'mcell').replace('aria-label="', sc === 'week' ? `aria-label="${wd} ${num}, ` : 'aria-label="').replace('></button>', `><span class="cnum">${sc === 'week' ? wd + ' ' : ''}${num}</span></button>`);
         const t = tileData(k, ctx);
         const inner = sc === 'week'
           ? `<span class="cnum">${wd} ${num}</span><span class="wdots">${t.cs.map(c => `<i style="background:${VCOL[vIndex(c.v)]}" title="${hm(c.h)} ${esc(c.label)}"></i>`).join('')}</span>${S.places ? `<span class="wstrip">${t.d.visits.filter(v => !S.hidden.has(v.p)).map(v => `<i style="flex:${(v.e - v.s).toFixed(2)};background:${DATA.places[v.p].color}"></i>`).join('')}</span>` : ''}`
@@ -1420,8 +1466,10 @@ function openSettings() {
       <div class="hrow" style="flex-wrap:nowrap"><label for="setBirth" style="flex:1;font-weight:500">Birthday</label><input type="date" id="setBirth" class="fld" value="${S.birth}" max="${todayKey()}" style="width:170px" data-t="settings.birth"></div>
       <div class="hrow" style="flex-wrap:nowrap;margin-top:8px"><span style="flex:1;font-weight:500" id="lenL">Length</span><div class="seg" role="group" aria-labelledby="lenL">${[80, 90, 100].map(n => `<button type="button" data-len="${n}" aria-pressed="${S.lifeYears === n}">${n} years</button>`).join('')}</div></div>
       ${sw('setAhead', S.showAhead, 'Show weeks ahead', 'A count beside weeks lived')}</fieldset>
+    <div class="hrow" style="min-height:52px;border-top:1px solid var(--line);flex-wrap:nowrap"><div style="flex:1"><span style="font-weight:500" id="tourL">Tour</span><div class="label">Every feature, one step at a time</div></div><button type="button" class="btn s" id="setTour" aria-describedby="tourL" data-t="settings.tour">Start the tour</button></div>
     <fieldset style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Evening nudge</legend><div class="hrow">${['21:00', '21:30', '22:00', 'off'].map(t => `<label style="display:flex;gap:6px;align-items:center"><input type="radio" name="nudge" value="${t}" ${S.nudge === t ? 'checked' : ''} style="accent-color:#285d4b;width:18px;height:18px">${t === 'off' ? 'Off' : t}</label>`).join('')}</div></fieldset>`;
   $('#stX').onclick = () => dlg.close();
+  $('#setTour').onclick = () => { dlg.onclose = null; dlg.close(); startTour('settings'); };
   $('#setPlaces').onchange = e => { S.places = e.target.checked; track('setting', { places: S.places }); render(); };
   $('#setBody').onchange = e => { S.bodyOn = e.target.checked; track('setting', { body: S.bodyOn }); render(); };
   $('#setDev').onchange = e => setDev(e.target.checked);
@@ -1572,6 +1620,96 @@ document.addEventListener('keydown', e => {
   if (S.keys && e.key === 'c' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); openCheckin('key'); }
 });
 
+
+/* ====================================================================
+   12b. onboarding tour
+   Opens on a first visit (and with ?tour), replays from Settings. Each step switches to the view it describes,
+   dims everything else, and keeps the parts it names visible. Esc, the close button or Skip end it.
+   ==================================================================== */
+const TOUR = [
+  { id: 'welcome', center: true, title: 'Welcome to your journal',
+    body: 'Check in a few times a day. Over weeks, the journal shows which places, hours and body states go with how you feel, once there is enough to be sure.',
+    extra: () => `<ul class="tour-streams"><li>${ico('pin')}Where you were</li><li>${ico('heart')}What your body read</li><li>${ico('wave')}How you felt</li></ul>`,
+    back: 'Skip', next: 'Start the tour' },
+  { id: 'checkin', view: 'home', anchors: [['#ckSide', '#ckFab']], title: 'Check in',
+    body: 'Pick one of seven feelings, a word for it, and a note if you like. Where you are and what your body reads are added for you. Press C to check in from anywhere.',
+    extra: () => `<div class="tour-scale" role="img" aria-label="Seven feelings, from very unpleasant to very pleasant">${VCOL.map(c => `<i style="background:${c}"></i>`).join('')}<span>very unpleasant</span><span>very pleasant</span></div>` },
+  { id: 'home', view: 'home', anchors: [['.side [data-view=home]']], areas: ['.main'], title: 'Home',
+    body: 'Today, your wall, your feelings over the last 14 days and any findings, on one page. The arrow on each card opens its page.' },
+  { id: 'today', view: 'today', anchors: [['.side [data-view=today]']], areas: ['.main'], title: 'Today',
+    body: 'Your check-ins in time order, a space to write or dictate, a question for the day to answer or skip, and your body so far: calm, moving or activated, and where you were.' },
+  { id: 'wall', view: 'wall', anchors: [['.side [data-view=wall]']], areas: ['.main'], title: 'Wall',
+    body: 'One tile per day. Step out from a week to a month, a year, 5 years, a decade or your whole life, and colour the days by feeling, place or body. Open any day to see its entries, places and body chart.' },
+  { id: 'places', view: 'places', anchors: [['.side [data-view=places]']], areas: ['.main'], title: 'Places',
+    body: 'The places your days pass through, each with a name, colour and photo. Add your own, or use the pen to rename them, change colours and add photos.' },
+  { id: 'feelings', view: 'feelings', anchors: [['.side [data-view=feelings]']], areas: ['.main'], title: 'Feelings',
+    body: 'Your words on the feeling map, larger the more you use them. Select a place and a feeling to see how often they meet, and on which days.' },
+  { id: 'research', view: 'research', anchors: [['.side [data-view=research]']], areas: ['.main'], title: 'Research',
+    body: 'Every question the journal asks of your days. None shows a direction until it passes: 30 check-ins over 14 days, 8 days on each side, a clear difference, and the same result in both halves of your days. Try a finding for 14 days to see if it holds for you.' },
+  { id: 'tools', view: 'home', anchors: [['#openPalette', '#topSearch'], ['#openSettings', '#topSettings']], title: 'Search and Settings',
+    body: 'Find days, places and actions with Search (⌘K). In Settings, turn place recording, body signals and shortcuts on or off, set your birthday for the Life view, and pick an evening reminder.' },
+  { id: 'done', center: true, title: 'Everything stays on this device',
+    body: 'This prototype opens on a sample person’s last three months. Check in to add your own day, or look around first. The tour stays in Settings.',
+    back: 'Look around', next: 'Check in' },
+];
+const TR = { i: 0, on: false };
+const firstMatch = sels => { for (const q of sels) { const el = $(q); if (el && el.getClientRects().length) return el; } return null; };
+function tourDraw() {
+  const st = TOUR[TR.i], card = $('#tourCard'), svg = $('#tourDim'), vw = innerWidth, vh = innerHeight;
+  const pad = 6, R = 14, rr = (r, p) => { const x = r.left - p, y = r.top - p, w = r.width + 2 * p, h = r.height + 2 * p, k = Math.min(R, w / 2, h / 2);
+    return `M${x + k} ${y}H${x + w - k}Q${x + w} ${y} ${x + w} ${y + k}V${y + h - k}Q${x + w} ${y + h} ${x + w - k} ${y + h}H${x + k}Q${x} ${y + h} ${x} ${y + h - k}V${y + k}Q${x} ${y} ${x + k} ${y}Z`; };
+  const anchors = (st.anchors || []).map(firstMatch).filter(Boolean).map(e => e.getBoundingClientRect());
+  const areas = (st.areas || []).map(q => $(q)).filter(Boolean).map(e => e.getBoundingClientRect());
+  svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  svg.innerHTML = `<path class="shade" fill-rule="evenodd" d="M0 0H${vw}V${vh}H0Z ${areas.map(r => rr(r, 0)).join(' ')} ${anchors.map(r => rr(r, pad)).join(' ')}"/>`
+    + anchors.map(r => `<path class="ring2" d="${rr(r, pad + 1)}"/><path class="ring" d="${rr(r, pad)}"/>`).join('');
+  card.classList.toggle('center', !!st.center);
+  ['left', 'top', 'right', 'bottom'].forEach(k => card.style[k] = '');
+  if (st.center || !anchors.length) return;
+  const a = anchors[0], m = 12;
+  if (vw <= 860) { const mid = a.top + a.height / 2; if (mid > vh / 2) card.style.top = m + 'px'; else card.style.bottom = '84px'; return; }
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  let x = a.right + pad + 18; if (x + cw > vw - m) x = Math.max(m, a.left - pad - 18 - cw);
+  const y = Math.max(m, Math.min(vh - ch - m, a.top - 12));
+  card.style.left = x + 'px'; card.style.top = y + 'px';
+}
+function tourStep(i) {
+  TR.i = Math.max(0, Math.min(TOUR.length - 1, i)); const st = TOUR[TR.i], n = TOUR.length;
+  if (st.view && S.view !== st.view) setView(st.view, false);
+  main.scrollTop = 0;
+  $('#tourN').textContent = st.center && TR.i === 0 ? 'Tour' : `${TR.i} of ${n - 2}`;
+  if (st.id === 'done') $('#tourN').textContent = 'Done';
+  $('#tourT').textContent = st.title; $('#tourB').textContent = st.body;
+  $('#tourExtra').innerHTML = st.extra ? st.extra() : '';
+  $('#tourDots').innerHTML = TOUR.slice(1, -1).map((_, k) => `<b class="${k + 1 === TR.i ? 'on' : ''}"></b>`).join('');
+  $('#tourDots').hidden = !!st.center;
+  $('#tourBack').textContent = st.back || 'Back'; $('#tourNext').textContent = st.next || 'Next';
+  const card = $('#tourCard'); card.classList.remove('swap'); void card.offsetWidth; if (!REDUCED.matches) card.classList.add('swap');
+  tourDraw(); $('#tourT').focus({ preventScroll: true });
+  track('tour_step', { step: st.id });
+}
+function startTour(from = 'settings') {
+  const dlg = $('#dlgTour'); if (dlg.open) return;
+  $$('dialog[open]').forEach(d => d.close()); closeMenu && closeMenu(); hideHover();
+  if (!$('#drawer').hidden) { $('#drawer').hidden = true; S.sel = null; }
+  TR.on = true; $('#tourX').innerHTML = ico('x'); dlg.showModal(); track('tour_start', { from }); tourStep(0);
+}
+function endTour(then) {
+  const dlg = $('#dlgTour'); if (!dlg.open) return;
+  try { localStorage.setItem('journal.toured', '1'); } catch (_) {}
+  track('tour_end', { step: TOUR[TR.i].id, then: then || 'close' });
+  TR.on = false; dlg.close(); if (S.view !== 'home') setView('home', false);
+  if (then === 'checkin') openCheckin('tour'); else (firstMatch(['#ckSide', '#ckFab']) || $('#viewTitle')).focus();
+}
+$('#tourNext').onclick = () => { const id = TOUR[TR.i].id; if (id === 'done') endTour('checkin'); else tourStep(TR.i + 1); };
+$('#tourBack').onclick = () => { const id = TOUR[TR.i].id; if (id === 'welcome' || id === 'done') endTour(); else tourStep(TR.i - 1); };
+$('#tourX').onclick = () => endTour();
+$('#dlgTour').addEventListener('cancel', e => { e.preventDefault(); endTour(); });
+$('#dlgTour').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && TR.i < TOUR.length - 1) { e.preventDefault(); tourStep(TR.i + 1); }
+  if (e.key === 'ArrowLeft' && TR.i > 0) { e.preventDefault(); tourStep(TR.i - 1); }
+});
+addEventListener('resize', () => { if (TR.on) tourDraw(); });
 /* ====================================================================
    13. start
    ==================================================================== */
@@ -1579,7 +1717,9 @@ paintIcons();
 load('month3');
 try { if (localStorage.getItem('journal.dev') === '1' || location.hash === '#dev') setDev(true); } catch (_) {}
 setView('home', false);
-window.__app = { S, T, DATA: () => DATA, computeResearch, load, setView, openCheckin, openDay, CRIT, W, setDev };
+{ let seen = false; try { seen = localStorage.getItem('journal.toured') === '1'; } catch (_) {}
+  if (/[?&]tour\b/.test(location.search) || location.hash === '#tour') startTour('link'); else if (!seen && location.hash !== '#dev') startTour('first'); }
+window.__app = { S, T, DATA: () => DATA, computeResearch, load, setView, openCheckin, openDay, CRIT, W, setDev, startTour, endTour, TOUR };
 </script>
 </body>
 </html>
