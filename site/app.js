@@ -13,20 +13,15 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const S=Fog($("gl"),{blob:true,blobAt:()=>[.95,.5]});
 /* per-page background strength: thin 1 = plain page colour, calm 1 = lens subdued */
 const BG={story:[.45,0],home:[.72,0],research:[.84,.3],design:[.84,.3],page:[.97,1]};
-function setBg(k){const [t,c]=BG[k]||BG.page;S.thinT=t;S.calmT=c;S.blob=k==="home"&&innerWidth>1560?1:0;S.pause=!BG[k]||k==="page";S.wake&&S.wake()}
+function setBg(k){const [t,c]=BG[k]||BG.page;S.thinT=t;S.calmT=c;S.blob=k==="home"&&innerWidth>1560&&document.documentElement.dataset.theme!=="night"?1:0;S.pause=!BG[k]||k==="page";S.wake&&S.wake()}
 
-/* ---------- themes: Land ⇄ Sea, one toggle ----------
-   The button shows the swatch of the theme it switches TO. */
-const themesEl=document.querySelector(".themes");
-const TNAMES={land:"Land",sea:"Sea"};
-const tbtn=document.createElement("button");tbtn.className="th";tbtn.type="button";tbtn.innerHTML=`<i aria-hidden="true"></i>`;themesEl.appendChild(tbtn);
-tbtn.onclick=()=>setTheme(document.documentElement.dataset.theme==="sea"?"land":"sea",true);
-function setTheme(id,save){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
+/* ---------- themes: Land (light) and Night (dark), chosen by the device's colour setting; no picker (Peter, 15 Dec) ---------- */
+const darkMQ=matchMedia("(prefers-color-scheme: dark)");
+function setTheme(id){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
   /* switch every colour in the same frame: hover transitions would otherwise lag behind the text */
-  const R=document.documentElement;R.classList.add("theme-switch");requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove("theme-switch")));document.documentElement.dataset.theme=id;S.theme=THEMES[id];S.wake&&S.wake();
-  const next=id==="sea"?"land":"sea";tbtn.dataset.t=next;tbtn.setAttribute("aria-label",`Switch to ${TNAMES[next]} theme`);tbtn.title=`${TNAMES[next]} theme`;
-  if(save){store.set("ph-theme",id);if(!S.still&&!reduce){S.revT=1;S.wake&&S.wake();setTimeout(()=>S.revT=0,600)}}}
-setTheme(store.get("ph-theme")||"land");
+  const R=document.documentElement;R.classList.add("theme-switch");requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove("theme-switch")));R.dataset.theme=id;S.theme=THEMES[id];if(id==="night")S.blob=0;S.wake&&S.wake()}
+setTheme(darkMQ.matches?"night":"land");
+darkMQ.addEventListener("change",e=>setTheme(e.matches?"night":"land"));
 
 /* ---------- rail ---------- */
 nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"],["blog","Blog"]]
@@ -118,7 +113,7 @@ const FUNART={
   watch:`<rect x="30" y="30" width="28" height="28"/><rect x="72" y="30" width="28" height="28" class="fill"/><rect x="114" y="30" width="28" height="28"/><rect x="156" y="30" width="14" height="28" class="fade"/><rect x="30" y="72" width="28" height="28" class="fill"/><rect x="72" y="72" width="28" height="28"/><rect x="114" y="72" width="28" height="28" class="fill acc"/><rect x="156" y="72" width="14" height="28" class="fade"/><rect x="30" y="114" width="28" height="28"/><rect x="72" y="114" width="28" height="28" class="fill"/><rect x="114" y="114" width="28" height="28" class="fade2"/><rect x="156" y="114" width="14" height="28" class="fade2"/><path d="M30 166H170"/>`,
   codes:`<rect x="34" y="22" width="132" height="156"/><path d="M52 52H148"/><path d="M52 72H130" class="fade"/><path d="M52 92H142"/><path d="M52 112H120" class="fade"/><path d="M52 132H146"/><path d="M52 152H110" class="fade"/><rect x="170" y="46" width="12" height="12" class="fill acc"/><rect x="170" y="86" width="12" height="12" class="fill"/><rect x="170" y="126" width="12" height="12" class="fill acc"/>`,
   heur:`<rect x="34" y="26" width="132" height="148"/><path d="M34 63H166M34 100H166M34 137H166"/><path d="M74 26V174" class="fade"/><rect x="46" y="37" width="16" height="16" class="fill acc"/><rect x="46" y="74" width="16" height="16" class="fill"/><rect x="46" y="111" width="16" height="16"/><rect x="46" y="148" width="16" height="16" class="fill"/><path d="M86 45H150M86 82H134M86 119H156M86 156H118" class="fade"/>`,
-  cairn:`<path d="M14 178H186"/><path d="M30 178L42 142L80 124L140 122L172 146L168 178"/><path d="M52 160L104 146L158 154" class="fade"/><path d="M72 120L78 94L108 80L136 86L150 108L146 118Z"/><path d="M90 106L136 100" class="fade2"/><path d="M94 78L100 52L118 42L134 54L130 76Z" class="acc"/>`,
+  cairn:`<path d="M14 140H58" class="fade2"/><path d="M146 136H186" class="fade2"/><path d="M24 150H48" class="fade2"/><path d="M14 186C22 170 44 158 72 155C90 153 112 154 130 159C154 165 174 176 186 186" class="s"/><path d="M54 175C78 168 106 168 132 173" class="fade"/><path d="M103 113C115 113 124 121 124 133C124 146 115 155 102 155C89 155 81 146 81 134C81 122 90 113 103 113Z" class="s"/><path d="M90 76L134 58L155 99L104 115Z" class="s acc"/><path d="M82 14C104 12 119 30 117 49C115 64 105 75 92 76L72 72Z" class="s"/>`,
   tail:`<path d="M18 178H186"/><rect x="26" y="34" width="18" height="144" class="fill acc"/><rect x="52" y="98" width="18" height="80"/><rect x="78" y="128" width="18" height="50"/><rect x="104" y="146" width="18" height="32" class="fade"/><rect x="130" y="156" width="18" height="22" class="fade"/><rect x="156" y="164" width="18" height="14" class="fade2"/>`,
   rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}

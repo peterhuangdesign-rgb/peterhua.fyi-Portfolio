@@ -169,7 +169,7 @@ a{color:var(--ink);text-underline-offset:4px}
 
 /* ---------- case charts (9 Nov). Colours validated for CVD and contrast on both grounds. ---------- */
 :root{--pos:#00839C;--neg:#BA5F1A;--rest:#DADDD7;--grid:#15181A14}
-html[data-theme="sea"]{--pos:#18A39B;--neg:#CC7E38;--rest:#2C5A63;--grid:#F5FCFA1C}
+html[data-theme="night"]{--pos:#18A39B;--neg:#CC7E38;--rest:#3A3F41;--grid:#F2F3EF1C}
 .cb-b{container-type:inline-size}
 .c-viz{display:grid;gap:8px;margin:4px 0 8px}
 .c-viz svg.viz{display:block;width:100%;height:auto;overflow:visible}

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="media/favicon.svg?v=19">
 <link rel="icon" type="image/png" sizes="32x32" href="media/favicon-32.png?v=19">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png?v=19">
-<script>try{let t=localStorage.getItem('ph-theme');t={light:'land',dark:'sea',fx:'sky'}[t]||t;if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='night'}catch(e){}</script>
 <link rel="preload" href="media/fonts/darker-grotesque-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/darker-grotesque-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/fonts/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <nav aria-label="Main"><ul class="nav4" id="nav4"></ul></nav>
   <nav class="sub" id="sub" aria-label="In this section" hidden><span class="track" aria-hidden="true"><i id="prog"></i></span><ol id="sub-list"></ol></nav>
   <div class="rail-foot" id="rail-foot"></div>
-  <div class="themes" role="group" aria-label="Theme"></div>
+  <p class="theme-note">Follows your device’s light or dark setting</p>
 </header>
 <main id="main" tabindex="-1"></main>
 <section class="story" id="story" hidden aria-label="Introduction"></section>
