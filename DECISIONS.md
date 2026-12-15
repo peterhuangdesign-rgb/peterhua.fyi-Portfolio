@@ -4,11 +4,13 @@ What was decided for peterhua.fyi and why, newest first. One line each. Add a li
 
 | Date | Decision | Why / note |
 |---|---|---|
+| 2026-12-15 | Blog removed for good: rail and bottom-bar item, `#blog` routes, `site/blog.js`, `/blog/` pages and the post data; the Steam page no longer links to it. Don't bring it back | Peter: "remove the blog, this is a final decision." Old `#blog` links fall through to Home |
+| 2026-12-15 | Stone journal drawing stays the river balance (`cairn`) from Peter's stone photo; the six-option exploration was not used | Peter: "just keep the one before" |
 | 2026-12-15 | One theme: Land, white, on every device and page; Sea, the theme picker and a device-following Night theme (live about 15 minutes) removed | Peter: "the theme should just be white from now on, keep it white across all cases" |
 | 2026-12-15 | Chart colours are validated on Land only | Follows from one theme |
 | 2026-12-15 | Stone journal gets a case page (`#stone`) ending on the prototype with an onboarding tour | Side-project case; facts from the prototype's spec and test log |
 | 2026-12-14 | Side Projects: Stone journal added; Speakeasy and Iceberg removed (files unlisted under `fun/`) | Peter |
-| 2026-12-14 | Blog section added to the rail; first post "What sells an indie game on Steam: 10 measures"; Side Projects gets the Steam census page (`#sells`) | Data pages are JSON built by script (`design/notes/steam-study/`), rendered by `site/datapage.js` |
+| 2026-12-14 | (Superseded 15 Dec: blog removed) Blog section added to the rail; first post "What sells an indie game on Steam: 10 measures"; Side Projects gets the Steam census page (`#sells`) | Data pages are JSON built by script (`design/notes/steam-study/`), rendered by `site/datapage.js` |
 | 2026-12-14 | Docs split into an entry file (`design/notes/CLAUDE-draft.md` until Peter copies it to the root `CLAUDE.md`, which this environment can't edit), `DESIGN.md` (system), `DECISIONS.md` (this log), `design/notes/COPY.md` (all text); `design/system.html` shows the components live | One entry file for every chat; details where they belong |
 | 2026-12-12 | Home always shows three projects; the third is the resilience paper (mixed methods) | Peter. Card image is drawn from the case's own charts |
 | 2026-12-12 | Agent oversight and Open questions removed from Side Projects | Peter. `fun/oversight/` stays, unlinked |

@@ -259,7 +259,7 @@ case = {"head": {
     {"p": f"Census: every row of Steam's store search for Games, sorted by release date, 100 rows per request, pulled Dec 14, 2026 ({N(listed)} games). Rows without a review summary have fewer than 10 reviews. Prices are current list prices."},
     {"p": f"Sample: games from the 2019 to 2025 frame whose app ID falls in the lowest 2% of an MD5 hash, {N(drawn)} drawn and {N(n_s)} usable. Store pages were read for languages, Steam features, controller support, trailers, screenshots, demo, developer, publisher and the AI disclosure; on the {N(api_n)} games also checked against Steam's API, fields matched 94% to 100% of the time. Reviews are the larger of the page's count and SteamSpy's all-language total. Each developer's earlier games come from Steam's search by developer name."},
     {"p": "Rates use Wilson 95% intervals. The regression is ordinary least squares on log reviews with robust (HC3) errors; the prediction models are scikit-learn logistic regression and gradient boosting. Analysis built with Claude."},
-    {"links": [["Download the sample (CSV)", CSV_URL], ["Read the blog post", POST_URL], ["Earlier study: 40 hits and 40 misses", "#indie"]]}]},
+    {"links": [["Download the sample (CSV)", CSV_URL], ["Earlier study: 40 hits and 40 misses", "#indie"]]}]},
   {"h": "Sources", "parts": [{"sources": [SRC[k] for k in ("steam", "spy", "gol19k", "kotaku26", "ai_form", "ai_half")]}]}
 ]}
 
@@ -328,11 +328,11 @@ def curly(o):
     return o
 case, post = curly(case), curly(post)
 import os
-os.makedirs(f"{R}/media/sells", exist_ok=True); os.makedirs(f"{R}/media/blog", exist_ok=True)
+os.makedirs(f"{R}/media/sells", exist_ok=True)  # the blog was removed 15 Dec: the post is no longer written
 json.dump(case, open(f"{R}/media/sells/case.json", "w"), ensure_ascii=False, separators=(",", ":"))
-json.dump(post, open(f"{R}/media/blog/what-sells-an-indie-game.json", "w"), ensure_ascii=False, separators=(",", ":"))
+# blog removed (Peter, 15 Dec): post not written
 cols = ["appid", "name", "store_url", "date", "price", "is_free", "reviews", "pos_share", "n_langs", "zh", "n_movies", "n_screens", "cloud", "achievements",
         "full_controller", "multi", "coop", "demo", "early_access", "indie", "publisher", "ai", "deck", "dev_name", "dev_prior", "mac", "linux", "tags"]
 out = smp[cols].copy(); out["pos_share"] = out["pos_share"].round(3); out["tags"] = out["tags"].fillna("").map(lambda t: ";".join(t.split(";")[:8]))
 out.to_csv(f"{R}/media/sells/steam-sample.csv", index=False, quoting=csv.QUOTE_MINIMAL)
-print("wrote case.json", os.path.getsize(f"{R}/media/sells/case.json"), "post", os.path.getsize(f"{R}/media/blog/what-sells-an-indie-game.json"), "csv", os.path.getsize(f"{R}/media/sells/steam-sample.csv"))
+print("wrote case.json", os.path.getsize(f"{R}/media/sells/case.json"), "csv", os.path.getsize(f"{R}/media/sells/steam-sample.csv"))

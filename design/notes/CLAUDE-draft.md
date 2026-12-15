@@ -45,15 +45,14 @@ If the code and these files disagree, the code is the truth: fix the file in the
 
 ```
 index.html, home/          the site (hash routes) and the /home redirect
-blog/, sells/              shareable entry pages with their own preview tags; they forward to #blog/<slug> and #sells
+sells/                     shareable entry page with its own preview tags; forwards to #sells
 site/app.js                router, pages, FEATURED, PAIRS, STORY, FUNART
 site/app.css               Land tokens, layout, rail, Home, profile, side projects, data stories, data pages
 site/indie.js, heuristics.js  data-story pages (#indie, #heuristics)
-site/datapage.js           JSON-driven data pages: #sells and blog posts
-site/blog.js               blog list (POSTS) and post routing
+site/datapage.js           JSON-driven data page: #sells
 shared/core.js             content (DATA, DATA.stone, RESUME, PROFILE, CONTACT), case renderer, charts (VIZ), codebook, background
 shared/core.css            base tokens, shared components, charts
-media/                     fonts, logo, photos, case images, PDFs, data (indie/, sells/, blog/)
+media/                     fonts, logo, photos, case images, PDFs, data (indie/, sells/)
 fun/<name>/                hosted side-project apps (own design systems); stone is linked, others unlisted
 thrive/                    Thrive tool (see below)
 design/system.html         living component reference (unlisted, noindex)

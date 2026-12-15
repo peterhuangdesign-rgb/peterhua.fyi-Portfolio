@@ -88,7 +88,7 @@ tmp.remove();
 const caseBox=$("#ds-case");caseBox.innerHTML=caseHTML(res);wireCase(caseBox,res);
 
 /* pages: the live site itself, scaled */
-const PAGES=[["home","Home"],["research","Research"],["connection","Case"],["fun","Side Projects"],["stone","Side-project case"],["sells","Data page"],["indie","Data story"],["blog","Blog"],["profile","Profile"]];
+const PAGES=[["home","Home"],["research","Research"],["connection","Case"],["fun","Side Projects"],["stone","Side-project case"],["sells","Data page"],["indie","Data story"],["profile","Profile"]];
 $("#ds-pages").innerHTML=PAGES.map(([h,l])=>`<figure class="ds-pg"><span class="ds-k label">${esc(l)} · #${h}</span><div class="ds-fr"><iframe src="index.html#${h}" title="${esc(l)} page" loading="lazy" tabindex="-1"></iframe></div></figure>`).join("");
 const fit=()=>document.querySelectorAll(".ds-fr").forEach(f=>{f.querySelector("iframe").style.transform=`scale(${f.clientWidth/1440})`});
 fit();new ResizeObserver(fit).observe($("#ds-pages"));

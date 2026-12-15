@@ -577,10 +577,8 @@ html.story-snap{scroll-snap-type:y mandatory}
 .dp-share i{margin-top:4px}
 .dp-src{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px;max-width:62ch}
 .dp-src a{overflow-wrap:anywhere}
-.blog-w .line{margin:8px 0 6px}
-.blog-d{margin:0;font-size:14px;color:var(--graphite)}
 @media (max-width:860px){
-  .nav4{grid-template-columns:repeat(6,1fr)}
+  .nav4{grid-template-columns:repeat(5,1fr)}
   .nav4 a{letter-spacing:.02em;padding:0 2px;text-align:center;line-height:1.15}
 }
 .dp-items li{grid-template-rows:auto auto auto}

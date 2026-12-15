@@ -74,7 +74,7 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 
 - **Scale:** 4px steps (4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 72).
 - **Gutters:** `--gut` / `--gutR` = max(20px, safe-area inset).
-- **Rail:** `--rail` = min(30vw, 360px), fixed left: Research · Design · Profile · Contact · Side Projects · Blog. Phones: top bar plus a six-column bottom bar.
+- **Rail:** `--rail` = min(30vw, 360px), fixed left: Research · Design · Profile · Contact · Side Projects. Phones: top bar plus a five-column bottom bar. No Blog (removed 15 Dec).
 - **Main column:** up to 1040px, right of the rail.
 - **Case sections:** 200px heading column + body; one column under 560px.
 - **Breakpoints:** 560 (one column), 640, 700 (sheet), 860 (rail to top bar). Test at 375, 768 and 1440.
@@ -114,7 +114,7 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 | Open arrow | `ARR` in `site/app.js` | The square arrow box on cards. Never "Learn more" or inline arrows after titles. |
 | Résumé + Email pair | `ctaPair()` | Same pair everywhere it appears. |
 | Segmented toggle | `.ind-seg` + `seg()` | Buttons with `aria-pressed`; one choice at a time. |
-| Back link | `.back-a` | "← Side Projects" / "← Blog" above pages that live inside a section. |
+| Back link | `.back-a` | "← Side Projects" above pages that live inside a section. |
 | Context line | `ctxHTML(ctx)` → `.ctx` | Under every title: lowercase parts joined by " / ", e.g. ux research / research paper. No dates or fields. |
 | Aim | `.c-aim` | The case's opening question or prompt, taken from the first `quote` block so it isn't repeated. |
 | Key finding | `.c-find` | One or two sentences, between rules. Comes straight after the aim. |
@@ -139,7 +139,7 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 | Connection map | `connectHTML` → `.c-rd` | Findings → design decisions, three columns; stacks on phones. |
 | Part | `partHTML` → `.c-part#part-<id>` | A second project inside a case (Wayfarer in the Technology paper): own title, award, aim (`aimLabel`), finding, stats, hero, meta. |
 | Home card | `featBlocks()` → `.fw` | Title, context line, one image (frame 1414/920, cropped from the top). Exactly three. |
-| List card | `workBlock()` → `.work` | Research and Design lists: title, context line, line, optional image. Blog list uses the same card (`.work.blog-w`) plus a date. |
+| List card | `workBlock()` → `.work` | Research and Design lists: title, context line, line, optional image. |
 | Data page | `DataPage.mount()` → `.case.dp` | JSON-driven page: case opening (title, context line, Aim, Key finding, meta, lede), then one-word sections of parts. |
 | Side-project card | `.fun-c` + `FUNART[art]` | Line drawing (ink + one earth accent), title, context line, one line, open button pinned to the foot. |
 | Fact row | `.hi-facts` | Home: Education · Now · Next. |
@@ -187,8 +187,7 @@ All site content is data in `shared/core.js` (`DATA`, `RESUME`, `PROFILE`, `CONT
 - `PROFILE`: `about, memory, why, path, substack`.
 - `CONTACT`: `email, linkedin, linkedinLabel, resume, city`.
 - `DATA.stone`: a side-project case with the project shape, rendered by `caseHTML` at `#stone`; kept out of `DATA.all` so it stays off Research and Design.
-- `Blog.POSTS[]` (`site/blog.js`): `{slug, t, ctx, date, line}`; the body is `media/blog/<slug>.json`. Each post also gets `blog/<slug>/index.html`, a small page with its own preview tags that forwards to `#blog/<slug>`.
-- **Data page JSON** (`#sells`: `media/sells/case.json`; posts: `media/blog/<slug>.json`), built by script, never typed by hand: `{head: {t, ctx, aim, finding, meta, lede}, sections: [{h, parts: [part]}], charts: {id: chart}}`. Parts: `p`, `chart` (id), `steps`, `items` ([bold, text, track?]), `note`, `links`, `sources`.
+- **Data page JSON** (`#sells`: `media/sells/case.json`), built by script, never typed by hand: `{head: {t, ctx, aim, finding, meta, lede}, sections: [{h, parts: [part]}], charts: {id: chart}}`. Parts: `p`, `chart` (id), `steps`, `items` ([bold, text, track?]), `note`, `links`, `sources`.
 - Data stories keep their own files: `media/indie/games.json` (indie), `site/heuristics.js` (heuristics), `media/sells/` (Steam census).
 
 ## 6. Page templates
@@ -203,8 +202,7 @@ All site content is data in `shared/core.js` (`DATA`, `RESUME`, `PROFILE`, `CONT
 | `#contact` | Heading, one line, email with Résumé / Email / Copy email, then LinkedIn and Based in |
 | `#fun` (Side Projects) | Grid of side-project cards |
 | `#stone` | Side-project case (`caseHTML`), back link to Side Projects; ends on "Open the prototype" → `fun/stone/?tour=1` |
-| `#sells`, `#blog/<slug>` | Data pages (`site/datapage.js`) |
-| `#blog` | `.ph1` title, then post cards with dates |
+| `#sells` | Data page (`site/datapage.js`) |
 | `#indie`, `#heuristics` | Data stories: case opening (aim, key finding, meta), then one-word sections with charts and Show data |
 | `#story` | Optional scroll story (`STORY`); nothing links to it now |
 
@@ -249,7 +247,6 @@ Peter's rules, from his own edits: plain facts; no slogan bold leads, no advice 
 | Career within spirituality and religion | Research | One participant |
 | Wayfarer | Design list (alias) | Opens inside the Technology page |
 | Side Projects | `#fun` | What sells a game on Steam (`#sells`), Game Psychology (`#indie`), Heuristic evaluation for games (`#heuristics`), Thrive (`/thrive/`), Stone journal (`#stone`), Game soundtrack |
-| Blog | `#blog` | "What sells an indie game on Steam: 10 measures" (14 Dec 2026) |
 | Profile, Résumé, Contact | | Chorvivo appears here only (confidential) |
 
 **Retired** (don't bring back without Peter asking)
@@ -278,7 +275,6 @@ Peter's rules, from his own edits: plain facts; no slogan bold leads, no advice 
 - **Change Home:** edit `FEATURED` in `site/app.js`. Keep exactly three; each needs a real image at about 1414×920.
 - **Add a side project:** add `{t, ctx, art, open, line}` to `DATA.fun` and a line drawing to `FUNART`; host the app under `fun/<name>/`.
 - **Add a data story:** prefer a data page (JSON in `media/<name>/`, built by a script in `design/notes/<name>/`, mounted with `DataPage.mount` from a route in `PAGES`). Write a page module like `site/indie.js` only for interaction a data page can't do.
-- **Add a blog post:** an entry in `Blog.POSTS`, the body at `media/blog/<slug>.json`, and `blog/<slug>/index.html` with its preview tags.
 - **Refresh the Stone prototype:** `fun/stone/` is a static copy of Peter's "Stone journal prototype" artifact with sample data; copy it again when the artifact changes. The tour runs on a first visit (`journal.toured` in localStorage); `?tour` forces it.
 - **Change a token:** change the Land block in `site/app.css`, recheck contrast (§2), update §2 and `design/system.html`.
 - **Retire something:** remove it from the data, move it to Retired in §10 with the date and reason, and log it in `DECISIONS.md`.
