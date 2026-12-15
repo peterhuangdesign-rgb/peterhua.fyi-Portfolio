@@ -4,6 +4,7 @@ What was decided for peterhua.fyi and why, newest first. One line each. Add a li
 
 | Date | Decision | Why / note |
 |---|---|---|
+| 2026-12-15 | Home: no GPA in the fact row (résumé page and PDF keep 3.57 / 3.73); Next reads "Master’s and Research" | Peter. Supersedes the 10 Dec "no copy promises a master’s" line for Home |
 | 2026-12-15 | Blog removed for good: rail and bottom-bar item, `#blog` routes, `site/blog.js`, `/blog/` pages and the post data; the Steam page no longer links to it. Don't bring it back | Peter: "remove the blog, this is a final decision." Old `#blog` links fall through to Home |
 | 2026-12-15 | Stone journal drawing stays the river balance (`cairn`) from Peter's stone photo; the six-option exploration was not used | Peter: "just keep the one before" |
 | 2026-12-15 | One theme: Land, white, on every device and page; Sea, the theme picker and a device-following Night theme (live about 15 minutes) removed | Peter: "the theme should just be white from now on, keep it white across all cases" |

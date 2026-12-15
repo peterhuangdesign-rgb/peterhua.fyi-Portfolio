@@ -15,8 +15,8 @@ If the code and these files disagree, the code is the truth: fix the file in the
 
 ## Owner and reader
 
-- **Peter Huang.** B.S. Applied Psychology (NYU, May 2026), minor in Integrated Design & Media (HCI/UX). No Philosophy minor anywhere. GPA 3.57 overall / 3.73 major: Home shows 3.57 only; the résumé page and PDF show both.
-- **Positioning:** researcher first, designer second; open to research and design roles. No copy promises human factors or a master's.
+- **Peter Huang.** B.S. Applied Psychology (NYU, May 2026), minor in Integrated Design & Media (HCI/UX). No Philosophy minor anywhere. GPA 3.57 overall / 3.73 major: the résumé page and PDF show both; Home shows no GPA (Peter, 15 Dec).
+- **Positioning:** researcher first, designer second. Home's Next reads "Master’s and Research" (Peter, 15 Dec); Profile's Path still says research and design roles. No copy promises human factors.
 - **Contact:** peterhuangdesign@gmail.com · linkedin.com/in/peterhuaux · Orange County, California.
 - **Résumé:** `media/resume-human-factors.pdf`, built from `RESUME` by `design/notes/build-resume-pdf.js`. Change `RESUME`, rebuild the PDF.
 - **Reader:** a hiring researcher or design lead with about 90 seconds: what Peter studies, how, and one proof of outcome.

@@ -17,6 +17,7 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 ## Changelog, 15 Dec 2026
 
+- **Home fact row** (Peter): GPA removed from Education (stays on the résumé page and PDF); Next now reads "Master’s and Research".
 - **Blog removed** (Peter, final): rail and bottom-bar item, `#blog` and the post "What sells an indie game on Steam: 10 measures", and the Steam page's "Read the blog post" link.
 - **Theme:** Land only, white on every device and page (Peter, 15 Dec). Sea, the swatch picker, the short-lived device-following Night theme and its rail note are all removed.
 - **Side Projects:** the Stone journal drawing is redrawn from Peter's stone-balance photo: a round stone on a boulder, a slab balanced on its corner (earth accent), a half-disc on the slab's corner, river lines behind.
@@ -134,12 +135,12 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Hello! I’m Peter Huang.
 - I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.
 - Education
-- NYU, B.S. Applied Psychology · GPA 3.57
+- NYU, B.S. Applied Psychology
 - Minor: Integrated Design & Media (HCI)
 - Now
 - Founding Designer at Chorvivo
 - Next
-- Open to Research and Design roles
+- Master’s and Research
 - Résumé
 - Email
 - Projects
