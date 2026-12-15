@@ -29,7 +29,7 @@ function setTheme(id,save){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
 setTheme(store.get("ph-theme")||"land");
 
 /* ---------- rail ---------- */
-nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"],["blog","Blog"]]
+nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"]]
   .map(([id,t])=>`<li><a href="#${id}" data-sec="${id}">${t}</a></li>`).join("");
 /* Résumé + Email: one pair, same labels and behaviour everywhere (rail, home on phones, contact).
    Résumé opens an in-site page (the PDF embedded, plus a download), so it works inside sandboxed previews.
@@ -109,34 +109,10 @@ const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
     <div class="fw-h"><span class="fw-t">${esc(p.t)}${p.award?awardHTML(p.award,1):""}</span>${ARR}</div>
     ${ctxHTML(p.ctx)}
     ${f.img?`<img class="fw-img" src="${f.img}" alt="${esc(f.alt||"")}" loading="lazy"${f.w?` width="${f.w}" height="${f.h}"`:""}>`:""}</a></article>`}).join("");
-/* Map (Home, 15 Dec): every project by section, with a line where one piece led to another (Wayfarer from the Technology paper,
-   the blog essay from the Steam census). Wide: four columns, lines drawn between them. Narrow: each linked piece nested under its source.
-   Built from DATA and Blog.POSTS. Thrive stays off (map:false): it is linked from Side Projects only. */
-const mapNode=(x,rel)=>{const ext=!/^#/.test(x.href);return `<a class="sm-i" href="${x.href}" data-k="${esc(x.k)}"${ext?' target="_blank" rel="noopener"':""}><i class="sm-n" aria-hidden="true"></i><span class="sm-t">${esc(x.t)}${rel&&rel.length?`<span class="sr sm-rel">, led to ${esc(rel.map(r=>r.t).join(" and "))}</span>`:""}${ext?'<span class="sr"> (opens in a new tab)</span>':""}</span></a>`};
-function mapData(){
-  const R=DATA.research.map(p=>({k:"#"+p.id,t:p.short,href:"#"+p.id})),
-    D=DATA.design.map(p=>({k:"#"+p.id,t:p.short,href:"#"+p.id,from:p.alias?"#"+p.alias:null})),
-    F=DATA.fun.filter(f=>f.map!==false).map(f=>({k:f.open?f.open[1]:"#fun/"+f.short,t:f.short||f.t,href:f.open?f.open[1]:"#fun",grp:f.grp})),
-    B=Blog.POSTS.map(p=>({k:"#blog/"+p.slug,t:p.short||p.t,href:"#blog/"+p.slug,from:p.from||null})),all=[...R,...D,...F,...B];
-  return {all,links:all.filter(x=>x.from&&all.some(y=>y.k===x.from)).map(x=>[x.from,x.k]),
-    cols:[["Research","#research",[["",R]]],["Design","#design",[["",D]]],["Side Projects","#fun",["Games","Tools","Music"].map(g=>[g,F.filter(f=>f.grp===g)]).filter(g=>g[1].length)],["Blog","#blog",[["",B]]]]}}
-function mapHTML(){const M=mapData(),kids=k=>M.links.filter(l=>l[0]===k).map(l=>M.all.find(x=>x.k===l[1]));
-  const li=x=>{const c=kids(x.k);return `<li>${mapNode(x,c)}${c.length?`<ul class="sm-sub">${c.map(y=>`<li>${mapNode(y)}</li>`).join("")}</ul>`:""}</li>`};
-  return `<section class="smap" aria-labelledby="map-h"><h2 class="label feat-h" id="map-h">Map</h2><div class="sm-cols">${M.cols.map(([h,href,groups])=>`<div class="sm-col"><h3 class="sm-h"><a href="${href}">${esc(h)}</a></h3>${groups.map(([g,items])=>`${g?`<h4 class="sm-g">${esc(g)}</h4>`:""}<ul class="sm-l">${items.map(li).join("")}</ul>`).join("")}</div>`).join("")}<svg class="sm-w" aria-hidden="true"></svg></div></section>`}
-let mapRO=null;
-function wireMap(root){const m=root.querySelector(".smap");if(!m)return;const box=m.querySelector(".sm-cols"),svg=m.querySelector(".sm-w"),M=mapData();
-  const top=k=>[...box.querySelectorAll(".sm-l>li>.sm-i")].find(e=>e.dataset.k===k);
-  const draw=()=>{svg.innerHTML="";if(getComputedStyle(box).getPropertyValue("--wide").trim()!=="1")return;
-    const b=box.getBoundingClientRect();svg.setAttribute("width",b.width);svg.setAttribute("height",b.height);svg.setAttribute("viewBox",`0 0 ${b.width} ${b.height}`);
-    M.links.forEach(([a,z])=>{const A=top(a),Z=top(z);if(!A||!Z)return;
-      const t=A.querySelector(".sm-t").getBoundingClientRect(),n=Z.querySelector(".sm-n").getBoundingClientRect(),ca=A.closest(".sm-col").getBoundingClientRect(),cz=Z.closest(".sm-col").getBoundingClientRect();
-      const x1=Math.round(t.right-b.left+10),y1=Math.round(t.top+t.height/2-b.top),x2=Math.round(n.left-b.left-6),y2=Math.round(n.top+n.height/2-b.top),xm=Math.round((ca.right+cz.left)/2-b.left),d=`data-a="${esc(a)}" data-z="${esc(z)}"`;
-      svg.insertAdjacentHTML("beforeend",`<path d="M${x1} ${y1}H${xm}V${y2}H${x2}" ${d}/><rect x="${x1-3}" y="${y1-3}" width="6" height="6" ${d}/>`)})};
-  const lit=k=>{const s=new Set();M.links.forEach(([a,z])=>{if(a===k||z===k){s.add(a);s.add(z)}});
-    box.querySelectorAll(".sm-i").forEach(e=>e.classList.toggle("on",s.has(e.dataset.k)));svg.querySelectorAll("[data-a]").forEach(e=>e.classList.toggle("on",e.dataset.a===k||e.dataset.z===k))};
-  box.querySelectorAll(".sm-i").forEach(a=>{const k=a.dataset.k;a.addEventListener("pointerenter",()=>lit(k));a.addEventListener("pointerleave",()=>lit(""));a.addEventListener("focus",()=>lit(k));a.addEventListener("blur",()=>lit(""))});
-  draw();if(document.fonts)document.fonts.ready.then(()=>{if(box.isConnected)draw()});
-  if(mapRO)mapRO.disconnect();let t=0;mapRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(box.isConnected)draw();else mapRO.disconnect()},80)});mapRO.observe(box)}
+/* Side Projects groups (Peter, 15 Dec): Indie Games holds the research-and-data studies on video games (site/games.js keeps their dated log);
+   cards are matched by title, so a card not listed here still shows, after the groups. */
+const FUN_GROUPS=[["Indie Games",Games.titles],["Tools",["Heuristic evaluation for games","Thrive","Stone journal"]],["Music",["Game soundtrack"]]];
+const funCard=f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h3 class="fun-t">${esc(f.t)}</h3>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`;
 /* Fun: line drawings, one per project. Lines ease in when the card enters view (opacity only); reduced motion shows them at once. */
 const FUNART={
   wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="fill"/><rect x="38" y="88" width="8" height="64" class="fill"/><rect x="54" y="72" width="8" height="96" class="fill"/><rect x="70" y="92" width="8" height="56" class="fill"/><rect x="86" y="108" width="8" height="24" class="fill"/><path d="M104 150L124 140L144 116L162 82L176 48" class="acc"/><rect x="170" y="36" width="14" height="14" class="fill acc"/><path d="M124 178V140M144 178V116M162 178V82" class="fade"/>`,
@@ -155,18 +131,18 @@ function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
-    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology · GPA 3.57<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div><div><dt>Next</dt><dd>Open to Research and Design roles</dd></div></dl>
+    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div><div><dt>Next</dt><dd>Open to Research and Design roles</dd></div></dl>
     <div class="hi-act">${ctaPair()}</div></div>
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
-    <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>
-    ${mapHTML()}`,
-  fun:()=>`<h1 class="ph1">Side Projects</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
+    <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
+  fun:()=>{const used=new Set(FUN_GROUPS.flatMap(g=>g[1])),rest=DATA.fun.filter(f=>!used.has(f.t)),cards=ts=>ts.map(t=>DATA.fun.find(f=>f.t===t)).filter(Boolean).map(funCard).join("");
+    return `<h1 class="ph1">Side Projects</h1>${FUN_GROUPS.map(([h,ts],i)=>`<section class="fg" id="fg-${i}" aria-labelledby="fg-h${i}"><h2 class="fg-h" id="fg-h${i}">${esc(h)}</h2>${h==="Indie Games"?
+      `<dl class="c-meta fg-meta">${Games.facts().map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl><div class="c-viz dp-chart fg-chart"></div><div class="fun">${cards(ts)}</div><h3 class="fg-sub">Log</h3>${Games.log()}`
+      :`<div class="fun">${cards(ts)}</div>`}</section>`).join("")}${rest.length?`<div class="fun">${rest.map(funCard).join("")}</div>`:""}`},
   indie:()=>Indie.html(),
   sells:()=>"",
   tga:()=>"",
-  blog:()=>Blog.index(),
-  post:()=>"",
   heuristics:()=>Heuristics.html(),
   research:()=>`<h1 class="ph1">Research</h1>${DATA.research.map(workBlock).join("")}`,
   design:()=>`<h1 class="ph1">Design</h1>${DATA.design.map(workBlock).join("")}`,
@@ -270,12 +246,11 @@ function route(){
   if(h==="story"){if(!storyOn)openStory();return}
   if(storyOn)storyCleanup();
   /* an alias (Wayfarer) opens the case it lives in, at its part */
-  const postSlug=h.startsWith("blog/")?h.slice(5):null;
-  const p0=postSlug?null:byId(h),p=p0&&p0.alias?byId(p0.alias):p0;const key=p0?p0.kind:postSlug?"post":(PAGES[h]&&h!=="post"?h:"home");
+  const p0=byId(h),p=p0&&p0.alias?byId(p0.alias):p0;const key=p0?p0.kind:(PAGES[h]?h:"home");
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="tga"?"fun":key==="post"?"blog":key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="tga"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -283,19 +258,16 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    const bp=postSlug&&Blog.bySlug(postSlug);
-    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="post"?`${bp?bp.t:"Blog"} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
-    if(key==="fun")wireFun(main);
-    if(key==="home")wireMap(main);
+    if(key==="fun"){wireFun(main);const gc=main.querySelector(".fg-chart");if(gc)DataPage.chart(gc,Games.chart())}
     if(key==="indie")Indie.mount(main);
     if(key==="heuristics")Heuristics.mount(main);
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
     if(key==="tga")DataPage.mount(main.querySelector(".page"),"media/tga/case.json",["Side Projects","#fun"],"What 75 Game Awards trailers did on YouTube",current!==null);
-    if(key==="post")Blog.post(postSlug,main.querySelector(".page"),current!==null);
     if(p)wireCase(main,p);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="tga"||key==="post"?"page":key==="fun"||key==="blog"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="tga"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}

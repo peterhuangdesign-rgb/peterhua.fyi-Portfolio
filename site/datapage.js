@@ -1,4 +1,4 @@
-/* Data pages: the Steam case study (#sells) and blog posts (#blog/<slug>).
+/* Data pages: the Steam case study (#sells) and the Game Awards trailers study (#tga).
    Each page is one JSON file: a header, then sections of parts (paragraphs, charts, steps, items, notes, links, sources).
    Every number and every chart comes from the data (built by design/notes/steam-study/build_site.py); nothing is typed in here.
    Chart standard (CLAUDE.md rule 11): real data only, a tooltip on every mark by hover and keyboard, Show data, one axis, no explainer captions. */
@@ -90,6 +90,23 @@ const CH={
         if(ly<h.y-6)g+=`<line x1="${end?lx+3:lx-3}" y1="${ly-4}" x2="${h.x+(end?-4:4)}" y2="${h.y-4}" class="dp-lead"/>`;
         g+=T(lx,ly,h.p.label,end?"end":"start","",12)})}
     return key([[c.fit?c.fit.label:"","dp-dash"],[c.hotLabel,"v-pos"]].filter(k=>k[0]))+svgW(W,B+46,c.title,g)},
+  /* one lane per study on a time axis; each square is one section added (filled) or one data collection (outlined).
+     Squares stack eight high, then start a new column; columns never overlap; a dashed line marks today */
+  lanes(c,W){const nar=W<520,L=nar?0:180,R=W-6,u=nar?7:9,g=2,st=u+g,cap=8,D=864e5,X=t=>L+(t-c.t0)/(c.t1-c.t0)*(R-L);let y=c.today?24:4,s="",tops=[];
+    c.lanes.forEach(ln=>{const hmax=Math.min(cap,Math.max(1,...ln.cols.map(m=>m.kind==="add"?m.tips.length:1))),head=nar?36:0,lh=Math.max(nar?0:42,hmax*st)+head+16,base=y+lh-12;
+      s+=nar?T(0,y+14,ln.label,"start","",13,500)+T(0,y+29,ln.sub,"start","v-mut",12):T(0,base-24,ln.label,"start","",13,500)+T(0,base-8,ln.sub,"start","v-mut",12);
+      let prev=-1e9,x0=null,x1=null,marks="";
+      ln.cols.forEach(m=>{const n=m.kind==="add"?m.tips.length:1,cols=Math.ceil(n/cap),w=cols*st-g;let x=Math.max(X(m.t)-u/2,prev+3);prev=x+w;if(x0===null)x0=x+u/2;x1=x+w-u/2;
+        for(let i=0;i<n;i++){const cx=x+Math.floor(i/cap)*st,cy=base-(i%cap+1)*st;
+          marks+=m.kind==="add"?`<rect x="${cx}" y="${cy}" width="${u}" height="${u}"${mk(m.tips[i],"v-pos")}/>`:`<rect x="${cx+1}" y="${cy+1}" width="${u-2}" height="${u-2}"${mk(m.tips[i],"dp-wo")}/>`}});
+      s+=`<line x1="${x0}" x2="${Math.max(x1,x0)}" y1="${base+3}" y2="${base+3}" class="dp-lane"/>`+marks;tops.push(y);y+=lh});
+    const bot=y+2,span=(c.t1-c.t0)/D,tk=[];
+    if(span<=75){const step=span<=10?1:span<=21?2:7;for(let t=c.t0+D;t<c.t1;t+=step*D)tk.push(t)}
+    else{const d=new Date(c.t0);for(let m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));m.getTime()<c.t1;m=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,1)))tk.push(m.getTime())}
+    const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],lab=t=>{const d=new Date(t);return span<=75?`${MON[d.getUTCMonth()]} ${d.getUTCDate()}`:MON[d.getUTCMonth()]+(d.getUTCMonth()===0?` ${d.getUTCFullYear()}`:"")};
+    let ax=tk.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${c.today?18:0}" y2="${bot}" class="v-grid"/>${T(X(t),bot+18,lab(t),"middle","v-mut",12)}`).join("");
+    if(c.today&&c.today<c.t1)ax+=`<line x1="${X(c.today)}" x2="${X(c.today)}" y1="14" y2="${bot}" class="v-mean"/>${T(Math.min(X(c.today),W-2),10,"Today",X(c.today)>W-40?"end":"middle","",12)}`;
+    return key(c.key||[])+svgW(W,bot+26,c.title,ax+s)},
   /* one 100% bar split into a few parts, labels under it */
   share(c,W){const X=v=>v/100*W,bh=34;let acc=0,g="",lab="";
     c.segs.forEach((s,i)=>{const x0=X(acc),x1=X(acc+s.v);g+=`<rect x="${x0}" y="0" width="${Math.max(1,x1-x0-(i<c.segs.length-1?2:0))}" height="${bh}"${mk(s.tip,s.cls)}/>`;acc+=s.v});
@@ -129,5 +146,9 @@ function mount(el,src,back,title,nav){
     if(ro)ro.disconnect();let t=0;ro=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(el.isConnected)draw(el,D);else ro.disconnect()},120)});
     const first=el.querySelector(".cb-b");if(first)ro.observe(first)})
   .catch(()=>{if(el.isConnected)el.querySelector(".case").innerHTML+=`<p class="c-note">The data didn’t load. Refresh to try again.</p>`})}
-window.DataPage={mount,load};
+/* one chart outside a data page (Side Projects › Indie Games); redrawn when its box changes width */
+function chart(el,c){const go=()=>{const W=Math.max(300,Math.min(c.wmax||760,Math.round(el.clientWidth||640)));if(el._w===W)return;el._w=W;
+    const open=el.querySelector("details[open]");el.innerHTML=chartHTML(c,W);if(open)el.querySelector("details").open=true;el.querySelectorAll("svg.viz").forEach(roving)};
+  go();const ro=new ResizeObserver(()=>{if(!el.isConnected){ro.disconnect();return}go()});ro.observe(el)}
+window.DataPage={mount,load,chart};
 })();

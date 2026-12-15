@@ -199,13 +199,13 @@ const DATA={
   /* Fun: side projects in progress (Peter's own; confidential and client work left out). art = line drawing key */
   /* Fun: side projects (Peter's own; confidential, client and personal work left out). art = line drawing key; open = [label, href] */
   fun:[
-    {t:"What sells a game on Steam",short:"What sells on Steam",grp:"Games",ctx:["Research + data","Steam census"],art:"tail",open:["Open","#sells"],line:"Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games."},
-    {t:"Game Psychology",short:"Indie hits and misses",grp:"Games",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
-    {t:"What 75 Game Awards trailers did on YouTube",short:"Game Awards trailers",grp:"Games",ctx:["Research + data","In progress"],art:"wave",open:["Open","#tga"],line:"Which of the 75 trailers shown at The Game Awards 2026 kept drawing views after the first day? Views, likes, comments and replays across 147 YouTube uploads."},
-    {t:"Heuristic evaluation for games",short:"Heuristic evaluation",grp:"Games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
-    {t:"Thrive",grp:"Tools",map:false,ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
-    {t:"Stone journal",short:"Stone journal",grp:"Tools",ctx:["Concept","Prototype"],art:"cairn",open:["Open","fun/stone/"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},
-    {t:"Game soundtrack",short:"Game soundtrack",grp:"Music",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."}],
+    {t:"What sells a game on Steam",ctx:["Research + data","Steam census"],art:"tail",open:["Open","#sells"],line:"Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games."},
+    {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
+    {t:"What 75 Game Awards trailers did on YouTube",ctx:["Research + data","In progress"],art:"wave",open:["Open","#tga"],line:"Which of the 75 trailers shown at The Game Awards 2026 kept drawing views after the first day? Views, likes, comments and replays across 147 YouTube uploads."},
+    {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
+    {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
+    {t:"Stone journal",ctx:["Concept","Prototype"],art:"cairn",open:["Open","fun/stone/"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},
+    {t:"Game soundtrack",ctx:["Music","In progress"],art:"staff",line:"Writing and mixing music for a friend’s TTRPG indie game."}],
   me:["Jazz Piano","Videogame Music Production","Climbing","Weightlifting","Meditating","Photography"],
   tracks:[
     {t:"Lorem study no. 1",note:"Piano",src:"media/track-01.mp3"},
