@@ -17,7 +17,7 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 
 ## Changelog, 15 Dec 2026
 
-- **Themes:** the Sea theme and the swatch picker are gone (Peter, 15 Dec). The site follows the device's light or dark setting: Land for light, Night (a dark Land, no teal) for dark. The rail foot now reads "Follows your device’s light or dark setting" (hidden on phones).
+- **Theme:** Land only, white on every device and page (Peter, 15 Dec). Sea, the swatch picker, the short-lived device-following Night theme and its rail note are all removed.
 - **Side Projects:** the Stone journal drawing is redrawn from Peter's stone-balance photo: a round stone on a boulder, a slab balanced on its corner (earth accent), a half-disc on the slab's corner, river lines behind.
 - **Stone journal case (`#stone`):** the Side Projects card now opens a case page (`DATA.stone` in `shared/core.js`, `PAGES.stone` in `site/app.js`) in the case structure: Aim, Key finding, hero, meta row, then Problem, Constraints, Direction, Gate, Testing, Product, Onboarding, Limits, Prototype. It ends on "Open the prototype" → `fun/stone/?tour=1`. All text is new and drafted from the prototype's spec and test log and its research doc; Peter to edit. Images in `media/stone/` are rendered from the prototype and the design canvas boards with the real fonts.
 - **Stone journal prototype:** a first-visit onboarding tour (welcome, then Check in, Home, Today, Wall, Places, Feelings, Research, Search and Settings, done), forced by `?tour`, replayed from Settings. Synced to the claude.ai artifact and to `fun/stone/`.
@@ -128,7 +128,6 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Blog
 - Résumé
 - Email
-- Follows your device’s light or dark setting
 
 ### Home (`#home`)
 

@@ -564,9 +564,8 @@ const Lightbox=(()=>{let el,i=0,from=null,set=null;
    (Sky was removed; saved "sky"/"fx" fall back to land) */
 const THEMES={
   land:{mode:0,bg:"#FCFCFA",fog:"#DADDD7",line:"#585E62",acc:"#5F6E2E",alt:"#7A5636"},
-  night:{mode:0,bg:"#15181A",fog:"#262B2D",line:"#5C6366",acc:"#6B7743",alt:"#7C5F45"},
 };
-const THEME_ALIAS={light:"land",dark:"night",sea:"night",fx:"land",sky:"land"};
+const THEME_ALIAS={light:"land",dark:"land",sea:"land",night:"land",fx:"land",sky:"land"};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const FS=`precision highp float;uniform vec2 r,m,b;uniform float t,lens,rev,bs,thin,blob,mode,calm,dpr,amp,rmax,soft,gm;uniform vec3 cBg,cFog,cLine,cAcc,cAlt;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}

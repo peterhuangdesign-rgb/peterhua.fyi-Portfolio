@@ -45,7 +45,7 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 ## The site now
 
 - **Entry:** every visit opens on `#home`. The scroll story (`#story`, copy in `STORY` in `site/app.js`) is optional, opened from "Read my mission" on Profile.
-- **Rail (desktop) / bottom bar (phones, five columns):** p-over-h logo lockup with "Peter Huang" and "UX RESEARCH / HUMAN FACTORS", then Research · Design · Profile · Contact · Side Projects, the section's sub-list, Résumé and Email, and the note "Follows your device’s light or dark setting" (desktop rail only; hidden on phones).
+- **Rail (desktop) / bottom bar (phones, five columns):** p-over-h logo lockup with "Peter Huang" and "UX RESEARCH / HUMAN FACTORS", then Research · Design · Profile · Contact · Side Projects, the section's sub-list, Résumé and Email. No theme picker and no note.
 - **Logo:** "p over h" (Peter / Huang, psychology / human factors). The bar appears only in the logo, spans exactly the outer edges of p and h, equidistant between them. The animated logo on Profile cycles the only allowed pairs: peter / huang → psychology / human factors → prototype / hypothesis → product / heuristics (`PAIRS` in `site/app.js`), weight 500, Pause button, still under reduced motion.
 - **Home:** "Hello! I'm Peter Huang." → "I'm a UX researcher trained in psychology and human-computer interaction at NYU. I'm curious about how we design safer systems and more effective experiences." → fact row: Education (NYU, B.S. Applied Psychology · GPA 3.57 / Minor: Integrated Design & Media (HCI)) · Now (Founding Designer at Chorvivo) · Next (Open to Research and Design roles; Profile's Path still says "research and design") → Résumé / Email → smiling photo. Then "Projects": always three featured items in `FEATURED` (`site/app.js`: the Technology and Well-being paper with Wayfarer, Glenergy, and the Personality, resilience, and life satisfaction paper, whose card image `media/resilience-card.webp` is rendered from the case page's own Measures and Result charts). Peter, 12 Dec: Home always shows three projects, each with its context line and one image, then "All research" / "All design".
 - **Context line:** every project, job and résumé entry has one lowercase line under its title, parts joined by " / " (`ctx`, rendered by `ctxHTML`).
@@ -60,7 +60,7 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 - **Indie study (`#indie`, `site/indie.js`, `media/indie/games.json`, 11 Dec):** "What 40 indie hits and 40 misses look like". 40 hits plus 40 misses drawn at random from SteamSpy's Indie list (20 didn't land: under 70% positive; 20 flopped: 10–199 reviews). Sections: Lessons (nine, numbers computed from the rows), Comparison (chance a hit scores higher than a miss, per measure, toggle All misses / Didn't land / Flopped), Styles (share of each group by art, view, HUD, most detailed area), Trends (average-frame colors per group, brightness by genre for hits, four visual families with hits' and misses' palettes), Looks (shelf per group, shared scale), Detail (any of the 80; screenshot hotlinked from Steam's image server, never copied), Play (one hit, one miss: which is the hit?), Method (with all 80 rows and the hits-only Spearman table). How it was run, the scripts, and how to get Steam data without Firecrawl: `design/notes/indie-study/README.md`.
 - **Heuristics page (`#heuristics`, `site/heuristics.js`, 11 Dec 2026):** a games-user-research method intro built on Pinelle, Wong & Stach (CHI 2008). Intro, Origin, Problems (Table 1), Heuristics (12 problem categories → 10 heuristics, pick one to see its check-for and first-test result), Approach, Results (Table 3), Template (download `media/heuristics/game-heuristic-evaluation-template.md`, from Peter's Claude Doc "Game heuristic evaluation template"), Limits, Sources. Every number is from the paper; labels are paraphrased; one short quote only (the usability definition). Update the .md when Peter changes the doc.
 - **Résumé page (`#resume`):** Education, Experience, Research, Strengths, Skills, from `RESUME`, same renderers as the PDF build.
-- **Themes (15 Dec):** chosen by the device's colour setting (`prefers-color-scheme`), with no picker and nothing saved: Land for light (mist ground `#FCFCFA`, ink `#15181A`, earth bar `#7A5636`) and Night for dark (graphite ground `#15181A`, `#F2F3EF` letters, moss `#AFBD78`, earth `#D4AB86`; the same fog and contour background as Land). Sea and its teal were removed (Peter, 15 Dec); an old saved `ph-theme` is ignored. Night text is AA on every ground: graphite 9.5:1 on the page, at least 5.4:1 over the brightest background line. Night skips the home blob. Background: the fog and contour texture is drawn once per page, theme or resize, faded toward the page colour (`S.still` in `Fog`); no cursor lens, drift or wipe.
+- **Theme (15 Dec):** Land only, white, on every device and every page (Peter: "the theme should just be white from now on, keep it white across all cases"). Mist ground `#FCFCFA`, ink `#15181A`, earth bar `#7A5636`. No dark mode, no Sea, no picker; the device's light or dark setting and any old saved `ph-theme` are ignored. A Night theme that followed the device went live for about 15 minutes on 15 Dec and was reverted. Background: the fog and contour texture is drawn once per page, theme or resize, faded toward the page colour (`S.still` in `Fog`); no cursor lens, drift or wipe.
 - **Code:** content in `shared/core.js` (`DATA`, `RESUME`, `PROFILE`, `CONTACT`, `THEMES`, `VIZ`, codebook, case renderer), router and pages in `site/app.js`, styles in `site/app.css` and `shared/core.css`.
 
 ## Field notes (behind the scenes)
@@ -79,7 +79,7 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 ## Tooling
 
 - **Design grading:** `.claude/skills/design-grade/` (trimmed from gstack `design-review`, MIT). Run after any visual change; regrade until every page is A.
-- **Screenshots:** headless Chrome via Playwright (`/usr/bin/google-chrome`, `--use-gl=swiftshader`); pass `color_scheme='light'` or `'dark'` to the browser context for Land or Night.
+- **Screenshots:** headless Chrome via Playwright (`/usr/bin/google-chrome`, `--use-gl=swiftshader`); the site is always Land, whatever `color_scheme` the browser context reports.
 - **Figma MCP:** view-only seat; can't read layer data.
 
 ## File map
@@ -87,7 +87,7 @@ Never fabricate participant or judge quotes, results, numbers, dates or methods.
 ```
 index.html            the website (peterhua.fyi). Hash routes: #home #research #design #profile #contact #resume #story + project ids
 home/index.html       redirects /home → /#home
-site/app.js           router, pages, FEATURED, PAIRS, STORY, FUNART, device theme
+site/app.js           router, pages, FEATURED, PAIRS, STORY, FUNART
 site/indie.js         the indie-games piece (#indie)
 fun/                  hosted side-project apps (stone is linked; speakeasy, iceberg, oversight are unlinked)
 site/app.css          layout, rail, home, case openings (aim, key finding), profile, themes
@@ -115,6 +115,6 @@ Peter's customer-insights tool for the DoDance team (Nov 30, 2026). Linked from 
 
 - Change only what Peter asks for. Use Peter's words. Flag, don't fix, conflicts in his text.
 - Back up first: push a `backup/before-…` branch from `main` (tags are refused by the proxy).
-- Content first, then visuals. Work on a branch; test at 375 / 768 / 1440, both themes, reduced motion on, keyboard only; no sideways scroll, no console errors, no lorem ipsum. Regrade after every visual change.
+- Content first, then visuals. Work on a branch; test at 375 / 768 / 1440, reduced motion on, keyboard only; no sideways scroll, no console errors, no lorem ipsum. Regrade after every visual change.
 - Outside data: prefer the shell with allowed domains, then pasted URLs in WebFetch; Firecrawl is out of credits (see `design/notes/indie-study/README.md`).
 - Pushing to `main` updates the live site within a few minutes. Merge only after Peter's go-ahead for that change.

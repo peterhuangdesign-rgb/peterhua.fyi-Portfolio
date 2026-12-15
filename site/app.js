@@ -13,15 +13,10 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const S=Fog($("gl"),{blob:true,blobAt:()=>[.95,.5]});
 /* per-page background strength: thin 1 = plain page colour, calm 1 = lens subdued */
 const BG={story:[.45,0],home:[.72,0],research:[.84,.3],design:[.84,.3],page:[.97,1]};
-function setBg(k){const [t,c]=BG[k]||BG.page;S.thinT=t;S.calmT=c;S.blob=k==="home"&&innerWidth>1560&&document.documentElement.dataset.theme!=="night"?1:0;S.pause=!BG[k]||k==="page";S.wake&&S.wake()}
+function setBg(k){const [t,c]=BG[k]||BG.page;S.thinT=t;S.calmT=c;S.blob=k==="home"&&innerWidth>1560?1:0;S.pause=!BG[k]||k==="page";S.wake&&S.wake()}
 
-/* ---------- themes: Land (light) and Night (dark), chosen by the device's colour setting; no picker (Peter, 15 Dec) ---------- */
-const darkMQ=matchMedia("(prefers-color-scheme: dark)");
-function setTheme(id){id=THEME_ALIAS[id]||id;if(!THEMES[id])id="land";
-  /* switch every colour in the same frame: hover transitions would otherwise lag behind the text */
-  const R=document.documentElement;R.classList.add("theme-switch");requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.remove("theme-switch")));R.dataset.theme=id;S.theme=THEMES[id];if(id==="night")S.blob=0;S.wake&&S.wake()}
-setTheme(darkMQ.matches?"night":"land");
-darkMQ.addEventListener("change",e=>setTheme(e.matches?"night":"land"));
+/* ---------- theme: Land only, white on every device and every page; no picker, no dark mode (Peter, 15 Dec) ---------- */
+S.theme=THEMES.land;document.documentElement.dataset.theme="land";
 
 /* ---------- rail ---------- */
 nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"],["contact","Contact"],["fun","Side Projects"],["blog","Blog"]]
