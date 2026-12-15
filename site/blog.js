@@ -4,7 +4,7 @@
 const {esc,ctxHTML}=Presence;
 const ARR=`<span class="arr" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 9H15M10 4L15 9L10 14"/></svg></span>`;
 const POSTS=[
-  {slug:"what-sells-an-indie-game",t:"What sells an indie game on Steam: 10 measures",ctx:["Game Psychology","Data essay"],date:"Dec 14, 2026",
+  {slug:"what-sells-an-indie-game",t:"What sells an indie game on Steam: 10 measures",short:"What sells an indie game",from:"#sells",ctx:["Game Psychology","Data essay"],date:"Dec 14, 2026",
    line:"Ten measures a studio can track while the game is still in development, taken from every game listed on Steam."}
 ];
 const bySlug=s=>POSTS.find(p=>p.slug===s);

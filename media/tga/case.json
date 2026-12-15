@@ -1,0 +1,5181 @@
+{
+"head": {
+"t": "What 75 Game Awards trailers did on YouTube",
+"ctx": [
+"Game Psychology",
+"YouTube data"
+],
+"aim": "Does the room’s reaction to a reveal predict how much it is watched, liked and discussed online in the week after?",
+"finding": "Day-one views set the order: views on Dec 15 track views 12 to 18 hours after upload at r = .98, and growth slowed from a median 12.2% a day to 1.7% by the fifth day. The largest jump, Crossfire on IGN (+937%), drew the fewest likes per view of all 146 uploads.",
+"meta": [
+[
+"Reveals",
+"75"
+],
+[
+"Uploads",
+"147"
+],
+[
+"Snapshots",
+"Dec 11, 14, 15"
+],
+[
+"Source",
+"YouTube"
+]
+]
+},
+"sections": [
+{
+"h": "Problem",
+"parts": [
+{
+"p": "The Game Awards shows dozens of new trailers in one night, in front of a live audience. Studios and fans read the room’s cheer as a sign of interest, and read YouTube views the same way."
+},
+{
+"p": "View counts mix attention with ad spend and channel size. This study tracks every trailer upload across three channels to separate early size, later growth, and signs of real interest."
+}
+]
+},
+{
+"h": "Process",
+"parts": [
+{
+"steps": [
+"Listed every trailer upload on The Game Awards, IGN and GameSpot channels: 147 uploads of 75 reveals",
+"Counted views 12 to 18 hours after upload (Dec 11), then on Dec 14 and Dec 15",
+"Added likes, comments and YouTube’s replay heatmap on Dec 15",
+"Fit Dec 15 views against Dec 11 views; growth above the line counts as traction",
+"Compared growth and likes by channel"
+]
+}
+]
+},
+{
+"h": "Reveals",
+"parts": [
+{
+"chart": "reveals"
+},
+{
+"p": "The Witcher IV drew 17% of all 64,810,731 tracked views. The top 10 reveals drew 62%; the other 64 shared the rest."
+}
+]
+},
+{
+"h": "Views",
+"parts": [
+{
+"chart": "views"
+},
+{
+"p": "Uploads kept their day-one order: r = .98 on a log scale, and the reveal ranking held at Spearman .98. Growth slowed from a median 12.2% a day over Dec 11 to 14 to 1.7% on Dec 15."
+},
+{
+"p": "8 uploads ended more than 1.6 times above what their Dec 11 count predicts. 6 of them are IGN uploads."
+}
+]
+},
+{
+"h": "Channels",
+"parts": [
+{
+"chart": "share"
+},
+{
+"chart": "growth"
+},
+{
+"p": "IGN carried 82% of the views. Across the 43 reveals on both IGN and the official channel, the IGN upload grew more (Wilcoxon p < .001), and the two growth rates barely agree (Spearman .30). Growth reflects the channel as much as the game."
+}
+]
+},
+{
+"h": "Likes",
+"parts": [
+{
+"chart": "likes"
+},
+{
+"p": "IGN viewers liked less: a median 12.1 likes per 1,000 views, against 16.0 on the official channel and 16.8 on GameSpot."
+},
+{
+"p": "Across all 146 uploads, likes per view did not track growth above the line (Spearman .01). On the official channel they did (Spearman .30, p = .046): uploads that kept growing there were also liked more."
+},
+{
+"p": "Crossfire on IGN is the exception: the largest jump, from 89,295 to 926,051 views, with the lowest like rate of all 146 uploads. Ad views count in a video’s public view count, so bought views would look like this. The counts alone cannot prove it."
+}
+]
+},
+{
+"h": "Replays",
+"parts": [
+{
+"chart": "replays"
+},
+{
+"p": "69 uploads had a replay heatmap on Dec 15. In 33 of them the most replayed moment sits in the last 30% of the trailer; the median peak falls 64% of the way through."
+}
+]
+},
+{
+"h": "Limitations",
+"parts": [
+{
+"p": "Publishers’ own channels, reposts, Twitch, X and TikTok are not counted, so totals undercount every reveal."
+},
+{
+"p": "29 of the 75 reveals have no upload on the official channel; 25 of those rely on IGN alone."
+},
+{
+"p": "Snapshots are three points in five days. Like rates were taken once, on Dec 15. Nekome: Nazi Hunter on IGN could not be reached after Dec 11."
+}
+]
+},
+{
+"h": "Next",
+"parts": [
+{
+"items": [
+[
+"Room",
+"Measure the cheer in the seconds after each trailer ends, against the quiet before it, from the broadcast audio."
+],
+[
+"Week",
+"Count views again on Dec 17, seven days after the show."
+],
+[
+"Talk",
+"Count Reddit posts, scores and comments per reveal before Reddit’s public API closes in March 2027."
+],
+[
+"Model",
+"Test whether cheer predicts day-one views beyond franchise size, and growth beyond day-one views."
+]
+]
+}
+]
+},
+{
+"h": "Method",
+"parts": [
+{
+"p": "Dec 11 and Dec 14 view counts come from the TGA 2026 trailer views sheet, taken about 10:18 AM and 10:21 AM Pacific. Dec 15 views, likes, comments and replay heatmaps came from each video’s page through the ScrapeCreators YouTube provider, about 10:20 AM Pacific."
+},
+{
+"p": "Only trailer uploads are counted; award clips and musical performances are left out. YouTube shows comment counts above 1,000 rounded (marked * in the data). Intervals are bootstrap 95% intervals of the median (4,000 resamples). The fit is least squares on log views: slope 1.10."
+},
+{
+"links": [
+[
+"Download the data (CSV)",
+"media/tga/uploads.csv"
+]
+]
+}
+]
+},
+{
+"h": "Sources",
+"parts": [
+{
+"sources": [
+[
+"Szabo, G. and Huberman, B. A. (2010). Predicting the popularity of online content.",
+"https://arxiv.org/abs/0811.0405"
+],
+[
+"Google Ads Help. About YouTube ads and view metrics.",
+"https://support.google.com/google-ads/answer/2375431?hl=en"
+],
+[
+"Reddit Help. Changelog, December 10, 2026.",
+"https://support.reddithelp.com/hc/en-us/articles/56522817019156-Changelog-December-10-2026"
+]
+]
+}
+]
+}
+],
+"charts": {
+"reveals": {
+"type": "bars",
+"title": "Views by Dec 15, top 12 reveals, all tracked uploads",
+"f": "m",
+"tf": "m",
+"max": 12000000.0,
+"lw": 230,
+"sub": true,
+"nt": 4,
+"rows": [
+{
+"label": "The Witcher IV",
+"sub": "4 uploads · +81% since Dec 11",
+"v": 10693876.0,
+"cls": "v-pos",
+"tip": "The Witcher IV: 10,693,876 views on Dec 15 across 4 uploads, 5,894,946 on Dec 11"
+},
+{
+"label": "The Lord of the Rings: Legolas",
+"sub": "2 uploads · +153% since Dec 11",
+"v": 6027856.0,
+"cls": "v-pos",
+"tip": "The Lord of the Rings: Legolas: 6,027,856 views on Dec 15 across 2 uploads, 2,382,605 on Dec 11"
+},
+{
+"label": "The Simpsons: Hit & Run",
+"sub": "3 uploads · +89% since Dec 11",
+"v": 3832792.0,
+"cls": "v-pos",
+"tip": "The Simpsons: Hit & Run: 3,832,792 views on Dec 15 across 3 uploads, 2,028,877 on Dec 11"
+},
+{
+"label": "Injustice 3",
+"sub": "3 uploads · +53% since Dec 11",
+"v": 3810057.0,
+"cls": "v-pos",
+"tip": "Injustice 3: 3,810,057 views on Dec 15 across 3 uploads, 2,482,538 on Dec 11"
+},
+{
+"label": "Resident Evil Veronica",
+"sub": "3 uploads · +81% since Dec 11",
+"v": 3148681.0,
+"cls": "v-pos",
+"tip": "Resident Evil Veronica: 3,148,681 views on Dec 15 across 3 uploads, 1,739,931 on Dec 11"
+},
+{
+"label": "BioShock Remake",
+"sub": "3 uploads · +113% since Dec 11",
+"v": 2666167.0,
+"cls": "v-pos",
+"tip": "BioShock Remake: 2,666,167 views on Dec 15 across 3 uploads, 1,251,076 on Dec 11"
+},
+{
+"label": "Star Wars: KOTOR Remake",
+"sub": "3 uploads · +106% since Dec 11",
+"v": 2610698.0,
+"cls": "v-pos",
+"tip": "Star Wars: KOTOR Remake: 2,610,698 views on Dec 15 across 3 uploads, 1,269,958 on Dec 11"
+},
+{
+"label": "BioShock Memento Mori",
+"sub": "3 uploads · +37% since Dec 11",
+"v": 2583982.0,
+"cls": "v-pos",
+"tip": "BioShock Memento Mori: 2,583,982 views on Dec 15 across 3 uploads, 1,881,792 on Dec 11"
+},
+{
+"label": "It Takes Another Two",
+"sub": "2 uploads · +162% since Dec 11",
+"v": 2519862.0,
+"cls": "v-pos",
+"tip": "It Takes Another Two: 2,519,862 views on Dec 15 across 2 uploads, 962,472 on Dec 11"
+},
+{
+"label": "Tomb Raider: Legacy of Atlantis",
+"sub": "3 uploads · +214% since Dec 11",
+"v": 2205712.0,
+"cls": "v-pos",
+"tip": "Tomb Raider: Legacy of Atlantis: 2,205,712 views on Dec 15 across 3 uploads, 701,940 on Dec 11"
+},
+{
+"label": "Cyberpunk: Night City Stories",
+"sub": "2 uploads · +74% since Dec 11",
+"v": 1920473.0,
+"cls": "v-pos",
+"tip": "Cyberpunk: Night City Stories (animated series): 1,920,473 views on Dec 15 across 2 uploads, 1,101,304 on Dec 11"
+},
+{
+"label": "God of War Laufey",
+"sub": "3 uploads · +74% since Dec 11",
+"v": 1795659.0,
+"cls": "v-pos",
+"tip": "God of War Laufey: 1,795,659 views on Dec 15 across 3 uploads, 1,031,621 on Dec 11"
+}
+],
+"table": {
+"cap": "All 74 reveals, views summed across tracked uploads",
+"cols": [
+"Reveal",
+"Kind",
+"Uploads",
+"Dec 11",
+"Dec 14",
+"Dec 15"
+],
+"num": [
+2,
+3,
+4,
+5
+],
+"rows": [
+[
+"The Witcher IV",
+"Game",
+"4",
+"5,894,946",
+"10,306,463",
+"10,693,876"
+],
+[
+"The Lord of the Rings: Legolas",
+"Game",
+"2",
+"2,382,605",
+"5,519,343",
+"6,027,856"
+],
+[
+"The Simpsons: Hit & Run",
+"Game",
+"3",
+"2,028,877",
+"3,727,135",
+"3,832,792"
+],
+[
+"Injustice 3",
+"Game",
+"3",
+"2,482,538",
+"3,712,008",
+"3,810,057"
+],
+[
+"Resident Evil Veronica",
+"Game",
+"3",
+"1,739,931",
+"3,070,220",
+"3,148,681"
+],
+[
+"BioShock Remake",
+"Game",
+"3",
+"1,251,076",
+"2,493,853",
+"2,666,167"
+],
+[
+"Star Wars: KOTOR Remake",
+"Game",
+"3",
+"1,269,958",
+"2,490,596",
+"2,610,698"
+],
+[
+"BioShock Memento Mori",
+"Game",
+"3",
+"1,881,792",
+"2,530,785",
+"2,583,982"
+],
+[
+"It Takes Another Two",
+"Game",
+"2",
+"962,472",
+"2,409,647",
+"2,519,862"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"Game",
+"3",
+"701,940",
+"2,056,078",
+"2,205,712"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"Film or TV",
+"2",
+"1,101,304",
+"1,883,597",
+"1,920,473"
+],
+[
+"God of War Laufey",
+"Game",
+"3",
+"1,031,621",
+"1,687,282",
+"1,795,659"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"Game",
+"3",
+"1,240,917",
+"1,546,322",
+"1,565,711"
+],
+[
+"Kingdom Hearts IV",
+"Game",
+"3",
+"641,893",
+"1,166,280",
+"1,199,373"
+],
+[
+"Judas",
+"Game",
+"3",
+"479,161",
+"1,139,363",
+"1,197,376"
+],
+[
+"Fallout Season 3 (TV)",
+"Film or TV",
+"2",
+"499,007",
+"1,028,382",
+"1,101,956"
+],
+[
+"Exodus",
+"Game",
+"2",
+"538,137",
+"980,492",
+"1,030,499"
+],
+[
+"Witchfire",
+"Game",
+"1",
+"213,481",
+"802,914",
+"993,972"
+],
+[
+"Crossfire",
+"Game",
+"2",
+"115,124",
+"904,611",
+"967,091"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"Film or TV",
+"3",
+"477,707",
+"874,858",
+"924,287"
+],
+[
+"Vindictus: Defying Fate",
+"Game",
+"1",
+"218,701",
+"762,798",
+"786,831"
+],
+[
+"Dead Rising: Wreckoning",
+"Game",
+"3",
+"472,356",
+"752,916",
+"775,871"
+],
+[
+"The Duskbloods",
+"Game",
+"3",
+"408,818",
+"584,055",
+"599,613"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"Game",
+"2",
+"197,246",
+"542,243",
+"570,918"
+],
+[
+"Turok: Origins",
+"Game",
+"1",
+"277,316",
+"489,010",
+"536,205"
+],
+[
+"Street Fighter 6: Tifa",
+"Game",
+"3",
+"273,057",
+"488,467",
+"493,488"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"Game",
+"3",
+"291,007",
+"446,324",
+"467,475"
+],
+[
+"Atomic Heart: The Cube",
+"Game",
+"2",
+"270,344",
+"420,381",
+"437,122"
+],
+[
+"Metro 2039",
+"Game",
+"2",
+"241,961",
+"386,457",
+"395,834"
+],
+[
+"Ace Attorney: Next Chapter",
+"Game",
+"3",
+"217,422",
+"358,644",
+"364,347"
+],
+[
+"Spyro: A Realm Beyond",
+"Game",
+"3",
+"255,636",
+"356,754",
+"362,979"
+],
+[
+"Until Dawn 2",
+"Game",
+"3",
+"190,102",
+"333,282",
+"348,832"
+],
+[
+"Cinder City",
+"Game",
+"1",
+"147,092",
+"310,493",
+"327,948"
+],
+[
+"Warrants: A Ready or Not Story",
+"Game",
+"2",
+"118,311",
+"293,420",
+"318,402"
+],
+[
+"Final Fantasy VII Revelation",
+"Game",
+"2",
+"180,955",
+"302,989",
+"310,545"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"Game",
+"3",
+"153,834",
+"265,019",
+"306,835"
+],
+[
+"Back 4 Blood 2",
+"Game",
+"3",
+"215,300",
+"297,358",
+"302,430"
+],
+[
+"Secret Level Season 2 (TV)",
+"Film or TV",
+"1",
+"180,215",
+"254,404",
+"261,398"
+],
+[
+"Nakwon: Last Paradise",
+"Game",
+"1",
+"123,612",
+"235,967",
+"245,672"
+],
+[
+"Project Sanguis",
+"Game",
+"3",
+"169,046",
+"214,880",
+"217,532"
+],
+[
+"007 First Light: Crown of Aleph",
+"Game",
+"2",
+"139,608",
+"189,353",
+"191,731"
+],
+[
+"Lost Order",
+"Game",
+"2",
+"118,170",
+"185,588",
+"189,985"
+],
+[
+"Lords of the Fallen 2",
+"Game",
+"1",
+"93,671",
+"173,800",
+"177,481"
+],
+[
+"Tales of the Abyss: Reprise",
+"Game",
+"2",
+"118,167",
+"159,611",
+"161,141"
+],
+[
+"Silver Palace",
+"Game",
+"1",
+"79,517",
+"147,880",
+"160,908"
+],
+[
+"Sundown",
+"Game",
+"2",
+"114,993",
+"154,887",
+"157,490"
+],
+[
+"Clutch",
+"Game",
+"2",
+"111,102",
+"144,651",
+"147,379"
+],
+[
+"Fortnite x Final Fantasy VII",
+"Game",
+"2",
+"114,198",
+"139,138",
+"140,228"
+],
+[
+"Ovates of the Wheel",
+"Game",
+"2",
+"99,598",
+"134,979",
+"136,431"
+],
+[
+"Besiege Together",
+"Game",
+"2",
+"82,047",
+"132,032",
+"135,093"
+],
+[
+"Dawnfire",
+"Game",
+"2",
+"107,458",
+"132,997",
+"134,546"
+],
+[
+"Hitman (Giancarlo Esposito)",
+"Game",
+"2",
+"98,430",
+"130,055",
+"131,696"
+],
+[
+"Valorant: Operation Nightfall (animated short)",
+"Film or TV",
+"2",
+"95,925",
+"122,501",
+"123,738"
+],
+[
+"Honkai: Star Rail x FF7 Remake",
+"Game",
+"1",
+"73,864",
+"115,739",
+"123,158"
+],
+[
+"Soulframe",
+"Game",
+"1",
+"72,351",
+"93,581",
+"94,581"
+],
+[
+"ARK: Dragontopia",
+"Game",
+"1",
+"61,431",
+"90,217",
+"93,173"
+],
+[
+"TankRat",
+"Game",
+"1",
+"68,699",
+"90,331",
+"92,403"
+],
+[
+"Sword & Fairy: The Twin Blades",
+"Game",
+"1",
+"65,250",
+"89,511",
+"91,284"
+],
+[
+"Veera",
+"Game",
+"2",
+"62,260",
+"86,801",
+"88,895"
+],
+[
+"Humankind 2",
+"Game",
+"1",
+"54,778",
+"87,075",
+"88,240"
+],
+[
+"For the Stars",
+"Game",
+"1",
+"68,012",
+"84,787",
+"85,800"
+],
+[
+"Lufona: Lior's Nocturne",
+"Game",
+"2",
+"70,119",
+"85,005",
+"85,724"
+],
+[
+"Codename: Rain",
+"Game",
+"1",
+"57,678",
+"81,439",
+"82,846"
+],
+[
+"Stage Tour",
+"Game",
+"1",
+"50,957",
+"75,663",
+"77,057"
+],
+[
+"Monster Hunter Wilds: Ascendance",
+"Game",
+"1",
+"60,588",
+"76,330",
+"77,029"
+],
+[
+"Guilty Gear Strive: Ragna",
+"Game",
+"1",
+"60,541",
+"72,822",
+"73,386"
+],
+[
+"Arknights: Endfield",
+"Game",
+"1",
+"44,551",
+"62,603",
+"66,333"
+],
+[
+"The Fall of Sil Myrrha",
+"Game",
+"2",
+"51,319",
+"63,025",
+"63,703"
+],
+[
+"Windblown",
+"Game",
+"1",
+"40,656",
+"55,676",
+"56,604"
+],
+[
+"Warframe: Tau Accolades",
+"Game",
+"1",
+"42,333",
+"55,284",
+"55,797"
+],
+[
+"Wuthering Waves 4.0",
+"Game",
+"1",
+"42,209",
+"53,476",
+"54,380"
+],
+[
+"C2135",
+"Game",
+"1",
+"37,997",
+"48,671",
+"49,220"
+],
+[
+"Nautus",
+"Game",
+"1",
+"35,537",
+"47,916",
+"48,463"
+],
+[
+"007 First Light DLC",
+"Game",
+"1",
+"29,022",
+"46,870",
+"48,451"
+]
+]
+}
+},
+"views": {
+"type": "scatter",
+"title": "Views on Dec 11 against Dec 15, one dot per upload",
+"x": {
+"label": "Dec 11, 12 to 18 hours after upload",
+"log": true,
+"min": 10000.0,
+"max": 10000000.0,
+"ticks": [
+10000.0,
+100000.0,
+1000000.0,
+10000000.0
+],
+"f": "k"
+},
+"y": {
+"label": "Dec 15",
+"log": true,
+"min": 10000.0,
+"max": 10000000.0,
+"ticks": [
+10000.0,
+100000.0,
+1000000.0,
+10000000.0
+],
+"f": "k"
+},
+"fit": {
+"a": -0.3162575474817766,
+"b": 1.104679847210908,
+"label": "Predicted from Dec 11"
+},
+"hotLabel": "8 uploads above 1.6× their prediction",
+"pts": [
+{
+"x": 608861.0,
+"y": 646069.0,
+"tip": "Resident Evil Requiem: Echoes of Spencer · GameSpot: 608,861 views on Dec 11, 646,069 on Dec 15 (+6%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 1739437.0,
+"y": 2376600.0,
+"tip": "BioShock Memento Mori · IGN: 1,739,437 views on Dec 11, 2,376,600 on Dec 15 (+37%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 824092.0,
+"y": 1048964.0,
+"tip": "Resident Evil Veronica · GameSpot: 824,092 views on Dec 11, 1,048,964 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 183772.0,
+"y": 211346.0,
+"tip": "Resident Evil: Fragments (animated series) · GameSpot: 183,772 views on Dec 11, 211,346 on Dec 15 (+15%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 2310546.0,
+"y": 3563089.0,
+"tip": "Injustice 3 · IGN: 2,310,546 views on Dec 11, 3,563,089 on Dec 15 (+54%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 5060743.0,
+"y": 8550166.0,
+"tip": "The Witcher IV · IGN: 5,060,743 views on Dec 11, 8,550,166 on Dec 15 (+69%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 94384.0,
+"y": 109879.0,
+"tip": "Injustice 3 · GameSpot: 94,384 views on Dec 11, 109,879 on Dec 15 (+16%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 232007.0,
+"y": 302895.0,
+"tip": "BioShock Remake · The Game Awards: 232,007 views on Dec 11, 302,895 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 170287.0,
+"y": 216370.0,
+"tip": "The Duskbloods · GameSpot: 170,287 views on Dec 11, 216,370 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 54703.0,
+"y": 63033.0,
+"tip": "Dawnfire · The Game Awards: 54,703 views on Dec 11, 63,033 on Dec 15 (+15%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 74030.0,
+"y": 88777.0,
+"tip": "Fortnite x Final Fantasy VII · IGN: 74,030 views on Dec 11, 88,777 on Dec 15 (+20%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 99599.0,
+"y": 123238.0,
+"tip": "Resident Evil Requiem: Echoes of Spencer · The Game Awards: 99,599 views on Dec 11, 123,238 on Dec 15 (+24%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 967203.0,
+"y": 1521044.0,
+"tip": "Cyberpunk: Night City Stories (animated series) · GameSpot: 967,203 views on Dec 11, 1,521,044 on Dec 15 (+57%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 81497.0,
+"y": 99916.0,
+"tip": "Star Wars: KOTOR Remake · GameSpot: 81,497 views on Dec 11, 99,916 on Dec 15 (+23%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 532457.0,
+"y": 796404.0,
+"tip": "Resident Evil Requiem: Echoes of Spencer · IGN: 532,457 views on Dec 11, 796,404 on Dec 15 (+50%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 112669.0,
+"y": 143408.0,
+"tip": "Project Sanguis · IGN: 112,669 views on Dec 11, 143,408 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 60541.0,
+"y": 73386.0,
+"tip": "Guilty Gear Strive: Ragna · IGN: 60,541 views on Dec 11, 73,386 on Dec 15 (+21%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 50282.0,
+"y": 60301.0,
+"tip": "Lufona: Lior's Nocturne · IGN: 50,282 views on Dec 11, 60,301 on Dec 15 (+20%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 39005.0,
+"y": 45911.0,
+"tip": "Kingdom Hearts IV · GameSpot: 39,005 views on Dec 11, 45,911 on Dec 15 (+18%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 71665.0,
+"y": 90206.0,
+"tip": "Valorant: Operation Nightfall (animated short) · IGN: 71,665 views on Dec 11, 90,206 on Dec 15 (+26%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 106243.0,
+"y": 139605.0,
+"tip": "Dead Rising: Wreckoning · The Game Awards: 106,243 views on Dec 11, 139,605 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 71935.0,
+"y": 90946.0,
+"tip": "The Duskbloods · The Game Awards: 71,935 views on Dec 11, 90,946 on Dec 15 (+26%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 59374.0,
+"y": 73576.0,
+"tip": "The Witcher IV · GameSpot: 59,374 views on Dec 11, 73,576 on Dec 15 (+24%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 68012.0,
+"y": 85800.0,
+"tip": "For the Stars · IGN: 68,012 views on Dec 11, 85,800 on Dec 15 (+26%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 158409.0,
+"y": 220095.0,
+"tip": "Back 4 Blood 2 · IGN: 158,409 views on Dec 11, 220,095 on Dec 15 (+39%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 108414.0,
+"y": 144971.0,
+"tip": "God of War Laufey · The Game Awards: 108,414 views on Dec 11, 144,971 on Dec 15 (+34%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 37249.0,
+"y": 44876.0,
+"tip": "The Fall of Sil Myrrha · IGN: 37,249 views on Dec 11, 44,876 on Dec 15 (+20%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 60588.0,
+"y": 77029.0,
+"tip": "Monster Hunter Wilds: Ascendance · IGN: 60,588 views on Dec 11, 77,029 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 197451.0,
+"y": 284346.0,
+"tip": "Spyro: A Realm Beyond · IGN: 197,451 views on Dec 11, 284,346 on Dec 15 (+44%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 71853.0,
+"y": 93297.0,
+"tip": "Fallout Season 3 (TV) · The Game Awards: 71,853 views on Dec 11, 93,297 on Dec 15 (+30%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 95118.0,
+"y": 127363.0,
+"tip": "Clutch · IGN: 95,118 views on Dec 11, 127,363 on Dec 15 (+34%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 72351.0,
+"y": 94581.0,
+"tip": "Soulframe · IGN: 72,351 views on Dec 11, 94,581 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 180215.0,
+"y": 261398.0,
+"tip": "Secret Level Season 2 (TV) · IGN: 180,215 views on Dec 11, 261,398 on Dec 15 (+45%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 121434.0,
+"y": 170049.0,
+"tip": "007 First Light: Crown of Aleph · IGN: 121,434 views on Dec 11, 170,049 on Dec 15 (+40%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 73166.0,
+"y": 97192.0,
+"tip": "Hitman (Giancarlo Esposito) · IGN: 73,166 views on Dec 11, 97,192 on Dec 15 (+33%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 90531.0,
+"y": 123407.0,
+"tip": "Sundown · IGN: 90,531 views on Dec 11, 123,407 on Dec 15 (+36%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 117436.0,
+"y": 166647.0,
+"tip": "The Witcher IV · GameSpot: 117,436 views on Dec 11, 166,647 on Dec 15 (+42%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 27401.0,
+"y": 33392.0,
+"tip": "Spyro: A Realm Beyond · GameSpot: 27,401 views on Dec 11, 33,392 on Dec 15 (+22%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 84255.0,
+"y": 115709.0,
+"tip": "It Takes Another Two · The Game Awards: 84,255 views on Dec 11, 115,709 on Dec 15 (+37%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 68699.0,
+"y": 92403.0,
+"tip": "TankRat · IGN: 68,699 views on Dec 11, 92,403 on Dec 15 (+35%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 40168.0,
+"y": 51451.0,
+"tip": "Fortnite x Final Fantasy VII · The Game Awards: 40,168 views on Dec 11, 51,451 on Dec 15 (+28%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 42209.0,
+"y": 54380.0,
+"tip": "Wuthering Waves 4.0 · IGN: 42,209 views on Dec 11, 54,380 on Dec 15 (+29%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 21685.0,
+"y": 26065.0,
+"tip": "Metro 2039 · GameSpot: 21,685 views on Dec 11, 26,065 on Dec 15 (+20%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 96217.0,
+"y": 135263.0,
+"tip": "BioShock Memento Mori · The Game Awards: 96,217 views on Dec 11, 135,263 on Dec 15 (+41%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 1707250.0,
+"y": 3247960.0,
+"tip": "The Simpsons: Hit & Run · IGN: 1,707,250 views on Dec 11, 3,247,960 on Dec 15 (+90%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 236453.0,
+"y": 366386.0,
+"tip": "Dead Rising: Wreckoning · IGN: 236,453 views on Dec 11, 366,386 on Dec 15 (+55%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 18174.0,
+"y": 21682.0,
+"tip": "007 First Light: Crown of Aleph · GameSpot: 18,174 views on Dec 11, 21,682 on Dec 15 (+19%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 77105.0,
+"y": 107307.0,
+"tip": "Tales of the Abyss: Reprise · IGN: 77,105 views on Dec 11, 107,307 on Dec 15 (+39%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 37997.0,
+"y": 49220.0,
+"tip": "C2135 · The Game Awards: 37,997 views on Dec 11, 49,220 on Dec 15 (+30%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 870921.0,
+"y": 1569020.0,
+"tip": "God of War Laufey · IGN: 870,921 views on Dec 11, 1,569,020 on Dec 15 (+80%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 52642.0,
+"y": 70720.0,
+"tip": "Atomic Heart: The Cube · The Game Awards: 52,642 views on Dec 11, 70,720 on Dec 15 (+34%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 41062.0,
+"y": 53834.0,
+"tip": "Tales of the Abyss: Reprise · The Game Awards: 41,062 views on Dec 11, 53,834 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 40893.0,
+"y": 53629.0,
+"tip": "Street Fighter 6: Tifa · The Game Awards: 40,893 views on Dec 11, 53,629 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 71578.0,
+"y": 99612.0,
+"tip": "Ovates of the Wheel · IGN: 71,578 views on Dec 11, 99,612 on Dec 15 (+39%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 42333.0,
+"y": 55797.0,
+"tip": "Warframe: Tau Accolades · IGN: 42,333 views on Dec 11, 55,797 on Dec 15 (+32%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 21284.0,
+"y": 26114.0,
+"tip": "Until Dawn 2 · GameSpot: 21,284 views on Dec 11, 26,114 on Dec 15 (+23%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 52755.0,
+"y": 71513.0,
+"tip": "Dawnfire · IGN: 52,755 views on Dec 11, 71,513 on Dec 15 (+36%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 27973.0,
+"y": 35498.0,
+"tip": "Tomb Raider: Legacy of Atlantis · GameSpot: 27,973 views on Dec 11, 35,498 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 25282.0,
+"y": 31758.0,
+"tip": "Lost Order · The Game Awards: 25,282 views on Dec 11, 31,758 on Dec 15 (+26%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 27150.0,
+"y": 34439.0,
+"tip": "Armored Core: Prisoner's Vigil · GameSpot: 27,150 views on Dec 11, 34,439 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 27714.0,
+"y": 35311.0,
+"tip": "Marvel Rivals: Doctor Doom · The Game Awards: 27,714 views on Dec 11, 35,311 on Dec 15 (+27%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 65250.0,
+"y": 91284.0,
+"tip": "Sword & Fairy: The Twin Blades · IGN: 65,250 views on Dec 11, 91,284 on Dec 15 (+40%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 129527.0,
+"y": 195650.0,
+"tip": "Kingdom Hearts IV · The Game Awards: 129,527 views on Dec 11, 195,650 on Dec 15 (+51%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 52661.0,
+"y": 72407.0,
+"tip": "Armored Core: Prisoner's Vigil · The Game Awards: 52,661 views on Dec 11, 72,407 on Dec 15 (+37%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 128277.0,
+"y": 194695.0,
+"tip": "Ace Attorney: Next Chapter · IGN: 128,277 views on Dec 11, 194,695 on Dec 15 (+52%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 31915.0,
+"y": 42091.0,
+"tip": "Project Sanguis · The Game Awards: 31,915 views on Dec 11, 42,091 on Dec 15 (+32%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 28020.0,
+"y": 36819.0,
+"tip": "Ovates of the Wheel · The Game Awards: 28,020 views on Dec 11, 36,819 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 15984.0,
+"y": 20016.0,
+"tip": "Clutch · GameSpot: 15,984 views on Dec 11, 20,016 on Dec 15 (+25%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 24462.0,
+"y": 32033.0,
+"tip": "Project Sanguis · GameSpot: 24,462 views on Dec 11, 32,033 on Dec 15 (+31%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 19837.0,
+"y": 25423.0,
+"tip": "Lufona: Lior's Nocturne · The Game Awards: 19,837 views on Dec 11, 25,423 on Dec 15 (+28%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 35537.0,
+"y": 48463.0,
+"tip": "Nautus · IGN: 35,537 views on Dec 11, 48,463 on Dec 15 (+36%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 57678.0,
+"y": 82846.0,
+"tip": "Codename: Rain · IGN: 57,678 views on Dec 11, 82,846 on Dec 15 (+44%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 20814.0,
+"y": 27005.0,
+"tip": "Warrants: A Ready or Not Story · The Game Awards: 20,814 views on Dec 11, 27,005 on Dec 15 (+30%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 40656.0,
+"y": 56604.0,
+"tip": "Windblown · IGN: 40,656 views on Dec 11, 56,604 on Dec 15 (+39%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 20032.0,
+"y": 26008.0,
+"tip": "Final Fantasy VII Revelation · GameSpot: 20,032 views on Dec 11, 26,008 on Dec 15 (+30%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 220276.0,
+"y": 369769.0,
+"tip": "Metro 2039 · IGN: 220,276 views on Dec 11, 369,769 on Dec 15 (+68%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 217702.0,
+"y": 366402.0,
+"tip": "Atomic Heart: The Cube · IGN: 217,702 views on Dec 11, 366,402 on Dec 15 (+68%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 98056.0,
+"y": 152055.0,
+"tip": "The Lord of the Rings: Legolas · The Game Awards: 98,056 views on Dec 11, 152,055 on Dec 15 (+55%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 25264.0,
+"y": 34504.0,
+"tip": "Hitman (Giancarlo Esposito) · The Game Awards: 25,264 views on Dec 11, 34,504 on Dec 15 (+37%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 211196.0,
+"y": 360629.0,
+"tip": "Armored Core: Prisoner's Vigil · IGN: 211,196 views on Dec 11, 360,629 on Dec 15 (+71%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 44917.0,
+"y": 65712.0,
+"tip": "Veera · IGN: 44,917 views on Dec 11, 65,712 on Dec 15 (+46%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 61431.0,
+"y": 93173.0,
+"tip": "ARK: Dragontopia · IGN: 61,431 views on Dec 11, 93,173 on Dec 15 (+52%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 44669.0,
+"y": 65555.0,
+"tip": "Resident Evil: Fragments (animated series) · The Game Awards: 44,669 views on Dec 11, 65,555 on Dec 15 (+47%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 24260.0,
+"y": 33532.0,
+"tip": "Valorant: Operation Nightfall (animated short) · The Game Awards: 24,260 views on Dec 11, 33,532 on Dec 15 (+38%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 17343.0,
+"y": 23183.0,
+"tip": "Veera · The Game Awards: 17,343 views on Dec 11, 23,183 on Dec 15 (+34%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 28092.0,
+"y": 39677.0,
+"tip": "Back 4 Blood 2 · GameSpot: 28,092 views on Dec 11, 39,677 on Dec 15 (+41%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 24462.0,
+"y": 34083.0,
+"tip": "Sundown · The Game Awards: 24,462 views on Dec 11, 34,083 on Dec 15 (+39%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 44551.0,
+"y": 66333.0,
+"tip": "Arknights: Endfield · IGN: 44,551 views on Dec 11, 66,333 on Dec 15 (+49%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 37279.0,
+"y": 54535.0,
+"tip": "Exodus · The Game Awards: 37,279 views on Dec 11, 54,535 on Dec 15 (+46%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 50957.0,
+"y": 77057.0,
+"tip": "Stage Tour · IGN: 50,957 views on Dec 11, 77,057 on Dec 15 (+51%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 49086.0,
+"y": 74303.0,
+"tip": "Tomb Raider: Legacy of Atlantis · The Game Awards: 49,086 views on Dec 11, 74,303 on Dec 15 (+51%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 26207.0,
+"y": 37201.0,
+"tip": "Judas · GameSpot: 26,207 views on Dec 11, 37,201 on Dec 15 (+42%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 21930.0,
+"y": 30682.0,
+"tip": "Forza Horizon 6: Racers Paradise · GameSpot: 21,930 views on Dec 11, 30,682 on Dec 15 (+40%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 14070.0,
+"y": 18827.0,
+"tip": "The Fall of Sil Myrrha · The Game Awards: 14,070 views on Dec 11, 18,827 on Dec 15 (+34%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 500858.0,
+"y": 975964.0,
+"tip": "Exodus · IGN: 500,858 views on Dec 11, 975,964 on Dec 15 (+95%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 1141306.0,
+"y": 2425759.0,
+"tip": "Star Wars: KOTOR Remake · IGN: 1,141,306 views on Dec 11, 2,425,759 on Dec 15 (+113%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 31656.0,
+"y": 46374.0,
+"tip": "Until Dawn 2 · The Game Awards: 31,656 views on Dec 11, 46,374 on Dec 15 (+46%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 30784.0,
+"y": 45241.0,
+"tip": "Spyro: A Realm Beyond · The Game Awards: 30,784 views on Dec 11, 45,241 on Dec 15 (+47%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 166596.0,
+"y": 292297.0,
+"tip": "The Duskbloods · IGN: 166,596 views on Dec 11, 292,297 on Dec 15 (+75%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 52286.0,
+"y": 81668.0,
+"tip": "God of War Laufey · GameSpot: 52,286 views on Dec 11, 81,668 on Dec 15 (+56%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 273097.0,
+"y": 508594.0,
+"tip": "The Simpsons: Hit & Run · GameSpot: 273,097 views on Dec 11, 508,594 on Dec 15 (+86%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 160923.0,
+"y": 284537.0,
+"tip": "Final Fantasy VII Revelation · IGN: 160,923 views on Dec 11, 284,537 on Dec 15 (+77%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 28799.0,
+"y": 42658.0,
+"tip": "Back 4 Blood 2 · The Game Awards: 28,799 views on Dec 11, 42,658 on Dec 15 (+48%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 48530.0,
+"y": 76238.0,
+"tip": "The Simpsons: Hit & Run · The Game Awards: 48,530 views on Dec 11, 76,238 on Dec 15 (+57%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 46138.0,
+"y": 72119.0,
+"tip": "BioShock Memento Mori · GameSpot: 46,138 views on Dec 11, 72,119 on Dec 15 (+56%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 54778.0,
+"y": 88240.0,
+"tip": "Humankind 2 · IGN: 54,778 views on Dec 11, 88,240 on Dec 15 (+61%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 92888.0,
+"y": 158227.0,
+"tip": "Lost Order · IGN: 92,888 views on Dec 11, 158,227 on Dec 15 (+70%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 473361.0,
+"y": 957812.0,
+"tip": "Kingdom Hearts IV · IGN: 473,361 views on Dec 11, 957,812 on Dec 15 (+102%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 73864.0,
+"y": 123158.0,
+"tip": "Honkai: Star Rail x FF7 Remake · IGN: 73,864 views on Dec 11, 123,158 on Dec 15 (+67%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 277316.0,
+"y": 536205.0,
+"tip": "Turok: Origins · IGN: 277,316 views on Dec 11, 536,205 on Dec 15 (+93%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 202269.0,
+"y": 385023.0,
+"tip": "Street Fighter 6: Tifa · IGN: 202,269 views on Dec 11, 385,023 on Dec 15 (+90%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 63443.0,
+"y": 107328.0,
+"tip": "Besiege Together · IGN: 63,443 views on Dec 11, 107,328 on Dec 15 (+69%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 18604.0,
+"y": 27765.0,
+"tip": "Besiege Together · The Game Awards: 18,604 views on Dec 11, 27,765 on Dec 15 (+49%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 26325.0,
+"y": 41028.0,
+"tip": "Forza Horizon 6: Racers Paradise · The Game Awards: 26,325 views on Dec 11, 41,028 on Dec 15 (+56%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 31755.0,
+"y": 51071.0,
+"tip": "Ace Attorney: Next Chapter · The Game Awards: 31,755 views on Dec 11, 51,071 on Dec 15 (+61%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 77608.0,
+"y": 137089.0,
+"tip": "Injustice 3 · The Game Awards: 77,608 views on Dec 11, 137,089 on Dec 15 (+77%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 25829.0,
+"y": 41040.0,
+"tip": "Crossfire · The Game Awards: 25,829 views on Dec 11, 41,040 on Dec 15 (+59%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 970571.0,
+"y": 2257410.0,
+"tip": "BioShock Remake · IGN: 970,571 views on Dec 11, 2,257,410 on Dec 15 (+133%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 2284549.0,
+"y": 5875801.0,
+"tip": "The Lord of the Rings: Legolas · IGN: 2,284,549 views on Dec 11, 5,875,801 on Dec 15 (+157%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 108795.0,
+"y": 205658.0,
+"tip": "Resident Evil Veronica · The Game Awards: 108,795 views on Dec 11, 205,658 on Dec 15 (+89%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 807044.0,
+"y": 1894059.0,
+"tip": "Resident Evil Veronica · IGN: 807,044 views on Dec 11, 1,894,059 on Dec 15 (+135%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 29022.0,
+"y": 48451.0,
+"tip": "007 First Light DLC · The Game Awards: 29,022 views on Dec 11, 48,451 on Dec 15 (+67%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 93671.0,
+"y": 177481.0,
+"tip": "Lords of the Fallen 2 · IGN: 93,671 views on Dec 11, 177,481 on Dec 15 (+89%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 123612.0,
+"y": 245672.0,
+"tip": "Nakwon: Last Paradise · IGN: 123,612 views on Dec 11, 245,672 on Dec 15 (+99%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 137162.0,
+"y": 276344.0,
+"tip": "Until Dawn 2 · IGN: 137,162 views on Dec 11, 276,344 on Dec 15 (+101%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 47155.0,
+"y": 85023.0,
+"tip": "Star Wars: KOTOR Remake · The Game Awards: 47,155 views on Dec 11, 85,023 on Dec 15 (+80%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 129660.0,
+"y": 269880.0,
+"tip": "Dead Rising: Wreckoning · GameSpot: 129,660 views on Dec 11, 269,880 on Dec 15 (+108%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 427154.0,
+"y": 1008659.0,
+"tip": "Fallout Season 3 (TV) · IGN: 427,154 views on Dec 11, 1,008,659 on Dec 15 (+136%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 79517.0,
+"y": 160908.0,
+"tip": "Silver Palace · IGN: 79,517 views on Dec 11, 160,908 on Dec 15 (+102%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 386807.0,
+"y": 926664.0,
+"tip": "Judas · IGN: 386,807 views on Dec 11, 926,664 on Dec 15 (+140%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 29895.0,
+"y": 54836.0,
+"tip": "Street Fighter 6: Tifa · GameSpot: 29,895 views on Dec 11, 54,836 on Dec 15 (+83%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 147092.0,
+"y": 327948.0,
+"tip": "Cinder City · IGN: 147,092 views on Dec 11, 327,948 on Dec 15 (+123%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 878217.0,
+"y": 2404153.0,
+"tip": "It Takes Another Two · IGN: 878,217 views on Dec 11, 2,404,153 on Dec 15 (+174%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 57390.0,
+"y": 118581.0,
+"tip": "Ace Attorney: Next Chapter · GameSpot: 57,390 views on Dec 11, 118,581 on Dec 15 (+107%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 105579.0,
+"y": 235125.0,
+"tip": "Forza Horizon 6: Racers Paradise · IGN: 105,579 views on Dec 11, 235,125 on Dec 15 (+123%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 48498.0,
+"y": 105862.0,
+"tip": "BioShock Remake · GameSpot: 48,498 views on Dec 11, 105,862 on Dec 15 (+118%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 249266.0,
+"y": 647386.0,
+"tip": "Resident Evil: Fragments (animated series) · IGN: 249,266 views on Dec 11, 647,386 on Dec 15 (+160%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 657393.0,
+"y": 1903487.0,
+"tip": "The Witcher IV · The Game Awards: 657,393 views on Dec 11, 1,903,487 on Dec 15 (+190%)",
+"hot": false,
+"label": null,
+"rank": null
+},
+{
+"x": 624881.0,
+"y": 2095911.0,
+"tip": "Tomb Raider: Legacy of Atlantis · IGN: 624,881 views on Dec 11, 2,095,911 on Dec 15 (+235%)",
+"hot": true,
+"label": "Tomb Raider · IGN",
+"rank": 7
+},
+{
+"x": 134101.0,
+"y": 399429.0,
+"tip": "Cyberpunk: Night City Stories (animated series) · The Game Awards: 134,101 views on Dec 11, 399,429 on Dec 15 (+198%)",
+"hot": true,
+"label": "Cyberpunk · Official",
+"rank": 6
+},
+{
+"x": 169532.0,
+"y": 535607.0,
+"tip": "Marvel Rivals: Doctor Doom · IGN: 169,532 views on Dec 11, 535,607 on Dec 15 (+216%)",
+"hot": true,
+"label": "Marvel Rivals · IGN",
+"rank": 5
+},
+{
+"x": 97497.0,
+"y": 291397.0,
+"tip": "Warrants: A Ready or Not Story · IGN: 97,497 views on Dec 11, 291,397 on Dec 15 (+199%)",
+"hot": true,
+"label": "Warrants · IGN",
+"rank": 4
+},
+{
+"x": 218701.0,
+"y": 786831.0,
+"tip": "Vindictus: Defying Fate · IGN: 218,701 views on Dec 11, 786,831 on Dec 15 (+260%)",
+"hot": true,
+"label": "Vindictus · IGN",
+"rank": 3
+},
+{
+"x": 66147.0,
+"y": 233511.0,
+"tip": "Judas · The Game Awards: 66,147 views on Dec 11, 233,511 on Dec 15 (+253%)",
+"hot": true,
+"label": "Judas · Official",
+"rank": 2
+},
+{
+"x": 213481.0,
+"y": 993972.0,
+"tip": "Witchfire · IGN: 213,481 views on Dec 11, 993,972 on Dec 15 (+366%)",
+"hot": true,
+"label": "Witchfire · IGN",
+"rank": 1
+},
+{
+"x": 89295.0,
+"y": 926051.0,
+"tip": "Crossfire · IGN: 89,295 views on Dec 11, 926,051 on Dec 15 (+937%)",
+"hot": true,
+"label": "Crossfire · IGN",
+"rank": 0
+}
+],
+"table": {
+"cap": "146 trailer uploads with all three counts",
+"cols": [
+"Reveal",
+"Channel",
+"Dec 11",
+"Dec 14",
+"Dec 15",
+"Above prediction"
+],
+"num": [
+2,
+3,
+4,
+5
+],
+"rows": [
+[
+"Crossfire",
+"IGN",
+"89,295",
+"864,392",
+"926,051",
+"×6.51"
+],
+[
+"Witchfire",
+"IGN",
+"213,481",
+"802,914",
+"993,972",
+"×2.67"
+],
+[
+"Judas",
+"The Game Awards",
+"66,147",
+"219,678",
+"233,511",
+"×2.29"
+],
+[
+"Vindictus: Defying Fate",
+"IGN",
+"218,701",
+"762,798",
+"786,831",
+"×2.06"
+],
+[
+"Warrants: A Ready or Not Story",
+"IGN",
+"97,497",
+"266,729",
+"291,397",
+"×1.86"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"IGN",
+"169,532",
+"507,231",
+"535,607",
+"×1.86"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"The Game Awards",
+"134,101",
+"380,917",
+"399,429",
+"×1.79"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"IGN",
+"624,881",
+"1,948,031",
+"2,095,911",
+"×1.72"
+],
+[
+"The Witcher IV",
+"The Game Awards",
+"657,393",
+"1,791,733",
+"1,903,487",
+"×1.48"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"IGN",
+"249,266",
+"600,506",
+"647,386",
+"×1.46"
+],
+[
+"BioShock Remake",
+"GameSpot",
+"48,498",
+"105,105",
+"105,862",
+"×1.46"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"IGN",
+"105,579",
+"194,276",
+"235,125",
+"×1.37"
+],
+[
+"Ace Attorney: Next Chapter",
+"GameSpot",
+"57,390",
+"116,855",
+"118,581",
+"×1.36"
+],
+[
+"It Takes Another Two",
+"IGN",
+"878,217",
+"2,295,336",
+"2,404,153",
+"×1.35"
+],
+[
+"Cinder City",
+"IGN",
+"147,092",
+"310,493",
+"327,948",
+"×1.33"
+],
+[
+"Street Fighter 6: Tifa",
+"GameSpot",
+"29,895",
+"54,455",
+"54,836",
+"×1.29"
+],
+[
+"Judas",
+"IGN",
+"386,807",
+"883,070",
+"926,664",
+"×1.29"
+],
+[
+"Silver Palace",
+"IGN",
+"79,517",
+"147,880",
+"160,908",
+"×1.29"
+],
+[
+"Fallout Season 3 (TV)",
+"IGN",
+"427,154",
+"936,157",
+"1,008,659",
+"×1.26"
+],
+[
+"Dead Rising: Wreckoning",
+"GameSpot",
+"129,660",
+"257,864",
+"269,880",
+"×1.26"
+],
+[
+"Star Wars: KOTOR Remake",
+"The Game Awards",
+"47,155",
+"82,586",
+"85,023",
+"×1.21"
+],
+[
+"Until Dawn 2",
+"IGN",
+"137,162",
+"262,239",
+"276,344",
+"×1.21"
+],
+[
+"Nakwon: Last Paradise",
+"IGN",
+"123,612",
+"235,967",
+"245,672",
+"×1.21"
+],
+[
+"Lords of the Fallen 2",
+"IGN",
+"93,671",
+"173,800",
+"177,481",
+"×1.18"
+],
+[
+"007 First Light DLC",
+"The Game Awards",
+"29,022",
+"46,870",
+"48,451",
+"×1.18"
+],
+[
+"Resident Evil Veronica",
+"IGN",
+"807,044",
+"1,827,861",
+"1,894,059",
+"×1.17"
+],
+[
+"Resident Evil Veronica",
+"The Game Awards",
+"108,795",
+"199,255",
+"205,658",
+"×1.16"
+],
+[
+"The Lord of the Rings: Legolas",
+"IGN",
+"2,284,549",
+"5,370,503",
+"5,875,801",
+"×1.15"
+],
+[
+"BioShock Remake",
+"IGN",
+"970,571",
+"2,090,840",
+"2,257,410",
+"×1.14"
+],
+[
+"Crossfire",
+"The Game Awards",
+"25,829",
+"40,219",
+"41,040",
+"×1.14"
+],
+[
+"Injustice 3",
+"The Game Awards",
+"77,608",
+"132,824",
+"137,089",
+"×1.13"
+],
+[
+"Ace Attorney: Next Chapter",
+"The Game Awards",
+"31,755",
+"50,077",
+"51,071",
+"×1.13"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"The Game Awards",
+"26,325",
+"40,292",
+"41,028",
+"×1.11"
+],
+[
+"Besiege Together",
+"The Game Awards",
+"18,604",
+"27,150",
+"27,765",
+"×1.10"
+],
+[
+"Besiege Together",
+"IGN",
+"63,443",
+"104,882",
+"107,328",
+"×1.10"
+],
+[
+"Street Fighter 6: Tifa",
+"IGN",
+"202,269",
+"381,197",
+"385,023",
+"×1.10"
+],
+[
+"Turok: Origins",
+"IGN",
+"277,316",
+"489,010",
+"536,205",
+"×1.08"
+],
+[
+"Honkai: Star Rail x FF7 Remake",
+"IGN",
+"73,864",
+"115,739",
+"123,158",
+"×1.07"
+],
+[
+"Kingdom Hearts IV",
+"IGN",
+"473,361",
+"928,801",
+"957,812",
+"×1.07"
+],
+[
+"Lost Order",
+"IGN",
+"92,888",
+"154,203",
+"158,227",
+"×1.07"
+],
+[
+"Humankind 2",
+"IGN",
+"54,778",
+"87,075",
+"88,240",
+"×1.06"
+],
+[
+"BioShock Memento Mori",
+"GameSpot",
+"46,138",
+"71,108",
+"72,119",
+"×1.05"
+],
+[
+"The Simpsons: Hit & Run",
+"The Game Awards",
+"48,530",
+"74,317",
+"76,238",
+"×1.05"
+],
+[
+"Back 4 Blood 2",
+"The Game Awards",
+"28,799",
+"41,652",
+"42,658",
+"×1.05"
+],
+[
+"Final Fantasy VII Revelation",
+"IGN",
+"160,923",
+"277,258",
+"284,537",
+"×1.04"
+],
+[
+"The Simpsons: Hit & Run",
+"GameSpot",
+"273,097",
+"507,225",
+"508,594",
+"×1.04"
+],
+[
+"God of War Laufey",
+"GameSpot",
+"52,286",
+"80,983",
+"81,668",
+"×1.04"
+],
+[
+"The Duskbloods",
+"IGN",
+"166,596",
+"282,925",
+"292,297",
+"×1.03"
+],
+[
+"Spyro: A Realm Beyond",
+"The Game Awards",
+"30,784",
+"44,561",
+"45,241",
+"×1.03"
+],
+[
+"Until Dawn 2",
+"The Game Awards",
+"31,656",
+"45,197",
+"46,374",
+"×1.03"
+],
+[
+"Star Wars: KOTOR Remake",
+"IGN",
+"1,141,306",
+"2,308,588",
+"2,425,759",
+"×1.02"
+],
+[
+"Exodus",
+"IGN",
+"500,858",
+"926,983",
+"975,964",
+"×1.02"
+],
+[
+"The Fall of Sil Myrrha",
+"The Game Awards",
+"14,070",
+"18,547",
+"18,827",
+"×1.02"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"GameSpot",
+"21,930",
+"30,451",
+"30,682",
+"×1.02"
+],
+[
+"Judas",
+"GameSpot",
+"26,207",
+"36,615",
+"37,201",
+"×1.01"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"The Game Awards",
+"49,086",
+"72,836",
+"74,303",
+"×1.01"
+],
+[
+"Stage Tour",
+"IGN",
+"50,957",
+"75,663",
+"77,057",
+"×1.01"
+],
+[
+"Exodus",
+"The Game Awards",
+"37,279",
+"53,509",
+"54,535",
+"×1.01"
+],
+[
+"Arknights: Endfield",
+"IGN",
+"44,551",
+"62,603",
+"66,333",
+"×1.01"
+],
+[
+"Sundown",
+"The Game Awards",
+"24,462",
+"33,486",
+"34,083",
+"×1.00"
+],
+[
+"Back 4 Blood 2",
+"GameSpot",
+"28,092",
+"39,090",
+"39,677",
+"×1.00"
+],
+[
+"Veera",
+"The Game Awards",
+"17,343",
+"22,770",
+"23,183",
+"×1.00"
+],
+[
+"Valorant: Operation Nightfall (animated short)",
+"The Game Awards",
+"24,260",
+"33,097",
+"33,532",
+"×0.99"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"The Game Awards",
+"44,669",
+"64,063",
+"65,555",
+"×0.99"
+],
+[
+"ARK: Dragontopia",
+"IGN",
+"61,431",
+"90,217",
+"93,173",
+"×0.99"
+],
+[
+"Veera",
+"IGN",
+"44,917",
+"64,031",
+"65,712",
+"×0.99"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"IGN",
+"211,196",
+"340,784",
+"360,629",
+"×0.98"
+],
+[
+"Hitman (Giancarlo Esposito)",
+"The Game Awards",
+"25,264",
+"34,037",
+"34,504",
+"×0.98"
+],
+[
+"The Lord of the Rings: Legolas",
+"The Game Awards",
+"98,056",
+"148,840",
+"152,055",
+"×0.96"
+],
+[
+"Atomic Heart: The Cube",
+"IGN",
+"217,702",
+"350,642",
+"366,402",
+"×0.96"
+],
+[
+"Metro 2039",
+"IGN",
+"220,276",
+"360,606",
+"369,769",
+"×0.96"
+],
+[
+"Final Fantasy VII Revelation",
+"GameSpot",
+"20,032",
+"25,731",
+"26,008",
+"×0.95"
+],
+[
+"Windblown",
+"IGN",
+"40,656",
+"55,676",
+"56,604",
+"×0.95"
+],
+[
+"Warrants: A Ready or Not Story",
+"The Game Awards",
+"20,814",
+"26,691",
+"27,005",
+"×0.95"
+],
+[
+"Codename: Rain",
+"IGN",
+"57,678",
+"81,439",
+"82,846",
+"×0.94"
+],
+[
+"Nautus",
+"IGN",
+"35,537",
+"47,916",
+"48,463",
+"×0.94"
+],
+[
+"Lufona: Lior's Nocturne",
+"The Game Awards",
+"19,837",
+"25,169",
+"25,423",
+"×0.94"
+],
+[
+"Project Sanguis",
+"GameSpot",
+"24,462",
+"31,638",
+"32,033",
+"×0.94"
+],
+[
+"Clutch",
+"GameSpot",
+"15,984",
+"19,866",
+"20,016",
+"×0.94"
+],
+[
+"Ovates of the Wheel",
+"The Game Awards",
+"28,020",
+"36,359",
+"36,819",
+"×0.93"
+],
+[
+"Project Sanguis",
+"The Game Awards",
+"31,915",
+"41,338",
+"42,091",
+"×0.92"
+],
+[
+"Ace Attorney: Next Chapter",
+"IGN",
+"128,277",
+"191,712",
+"194,695",
+"×0.92"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"The Game Awards",
+"52,661",
+"71,559",
+"72,407",
+"×0.91"
+],
+[
+"Kingdom Hearts IV",
+"The Game Awards",
+"129,527",
+"191,804",
+"195,650",
+"×0.91"
+],
+[
+"Sword & Fairy: The Twin Blades",
+"IGN",
+"65,250",
+"89,511",
+"91,284",
+"×0.91"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"The Game Awards",
+"27,714",
+"35,012",
+"35,311",
+"×0.90"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"GameSpot",
+"27,150",
+"33,981",
+"34,439",
+"×0.90"
+],
+[
+"Lost Order",
+"The Game Awards",
+"25,282",
+"31,385",
+"31,758",
+"×0.90"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"GameSpot",
+"27,973",
+"35,211",
+"35,498",
+"×0.90"
+],
+[
+"Dawnfire",
+"IGN",
+"52,755",
+"70,303",
+"71,513",
+"×0.90"
+],
+[
+"Until Dawn 2",
+"GameSpot",
+"21,284",
+"25,846",
+"26,114",
+"×0.90"
+],
+[
+"Warframe: Tau Accolades",
+"IGN",
+"42,333",
+"55,284",
+"55,797",
+"×0.90"
+],
+[
+"Ovates of the Wheel",
+"IGN",
+"71,578",
+"98,620",
+"99,612",
+"×0.89"
+],
+[
+"Street Fighter 6: Tifa",
+"The Game Awards",
+"40,893",
+"52,815",
+"53,629",
+"×0.89"
+],
+[
+"Tales of the Abyss: Reprise",
+"The Game Awards",
+"41,062",
+"53,282",
+"53,834",
+"×0.89"
+],
+[
+"Atomic Heart: The Cube",
+"The Game Awards",
+"52,642",
+"69,739",
+"70,720",
+"×0.89"
+],
+[
+"God of War Laufey",
+"IGN",
+"870,921",
+"1,463,392",
+"1,569,020",
+"×0.89"
+],
+[
+"C2135",
+"The Game Awards",
+"37,997",
+"48,671",
+"49,220",
+"×0.89"
+],
+[
+"Tales of the Abyss: Reprise",
+"IGN",
+"77,105",
+"106,329",
+"107,307",
+"×0.89"
+],
+[
+"007 First Light: Crown of Aleph",
+"GameSpot",
+"18,174",
+"21,530",
+"21,682",
+"×0.89"
+],
+[
+"Dead Rising: Wreckoning",
+"IGN",
+"236,453",
+"357,490",
+"366,386",
+"×0.88"
+],
+[
+"The Simpsons: Hit & Run",
+"IGN",
+"1,707,250",
+"3,145,593",
+"3,247,960",
+"×0.88"
+],
+[
+"BioShock Memento Mori",
+"The Game Awards",
+"96,217",
+"132,642",
+"135,263",
+"×0.88"
+],
+[
+"Metro 2039",
+"GameSpot",
+"21,685",
+"25,851",
+"26,065",
+"×0.88"
+],
+[
+"Wuthering Waves 4.0",
+"IGN",
+"42,209",
+"53,476",
+"54,380",
+"×0.88"
+],
+[
+"Fortnite x Final Fantasy VII",
+"The Game Awards",
+"40,168",
+"51,017",
+"51,451",
+"×0.87"
+],
+[
+"TankRat",
+"IGN",
+"68,699",
+"90,331",
+"92,403",
+"×0.87"
+],
+[
+"It Takes Another Two",
+"The Game Awards",
+"84,255",
+"114,311",
+"115,709",
+"×0.87"
+],
+[
+"Spyro: A Realm Beyond",
+"GameSpot",
+"27,401",
+"33,107",
+"33,392",
+"×0.87"
+],
+[
+"The Witcher IV",
+"GameSpot",
+"117,436",
+"163,787",
+"166,647",
+"×0.87"
+],
+[
+"Sundown",
+"IGN",
+"90,531",
+"121,401",
+"123,407",
+"×0.85"
+],
+[
+"Hitman (Giancarlo Esposito)",
+"IGN",
+"73,166",
+"96,018",
+"97,192",
+"×0.85"
+],
+[
+"007 First Light: Crown of Aleph",
+"IGN",
+"121,434",
+"167,823",
+"170,049",
+"×0.85"
+],
+[
+"Secret Level Season 2 (TV)",
+"IGN",
+"180,215",
+"254,404",
+"261,398",
+"×0.85"
+],
+[
+"Soulframe",
+"IGN",
+"72,351",
+"93,581",
+"94,581",
+"×0.84"
+],
+[
+"Clutch",
+"IGN",
+"95,118",
+"124,785",
+"127,363",
+"×0.84"
+],
+[
+"Fallout Season 3 (TV)",
+"The Game Awards",
+"71,853",
+"92,225",
+"93,297",
+"×0.83"
+],
+[
+"Spyro: A Realm Beyond",
+"IGN",
+"197,451",
+"279,086",
+"284,346",
+"×0.83"
+],
+[
+"Monster Hunter Wilds: Ascendance",
+"IGN",
+"60,588",
+"76,330",
+"77,029",
+"×0.83"
+],
+[
+"The Fall of Sil Myrrha",
+"IGN",
+"37,249",
+"44,478",
+"44,876",
+"×0.83"
+],
+[
+"God of War Laufey",
+"The Game Awards",
+"108,414",
+"142,907",
+"144,971",
+"×0.82"
+],
+[
+"Back 4 Blood 2",
+"IGN",
+"158,409",
+"216,616",
+"220,095",
+"×0.82"
+],
+[
+"For the Stars",
+"IGN",
+"68,012",
+"84,787",
+"85,800",
+"×0.82"
+],
+[
+"The Witcher IV",
+"GameSpot",
+"59,374",
+"73,149",
+"73,576",
+"×0.81"
+],
+[
+"The Duskbloods",
+"The Game Awards",
+"71,935",
+"89,901",
+"90,946",
+"×0.81"
+],
+[
+"Dead Rising: Wreckoning",
+"The Game Awards",
+"106,243",
+"137,562",
+"139,605",
+"×0.81"
+],
+[
+"Valorant: Operation Nightfall (animated short)",
+"IGN",
+"71,665",
+"89,404",
+"90,206",
+"×0.81"
+],
+[
+"Kingdom Hearts IV",
+"GameSpot",
+"39,005",
+"45,675",
+"45,911",
+"×0.81"
+],
+[
+"Lufona: Lior's Nocturne",
+"IGN",
+"50,282",
+"59,836",
+"60,301",
+"×0.80"
+],
+[
+"Guilty Gear Strive: Ragna",
+"IGN",
+"60,541",
+"72,822",
+"73,386",
+"×0.79"
+],
+[
+"Project Sanguis",
+"IGN",
+"112,669",
+"141,904",
+"143,408",
+"×0.78"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"IGN",
+"532,457",
+"780,119",
+"796,404",
+"×0.78"
+],
+[
+"Star Wars: KOTOR Remake",
+"GameSpot",
+"81,497",
+"99,422",
+"99,916",
+"×0.78"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"GameSpot",
+"967,203",
+"1,502,680",
+"1,521,044",
+"×0.77"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"The Game Awards",
+"99,599",
+"122,139",
+"123,238",
+"×0.77"
+],
+[
+"Fortnite x Final Fantasy VII",
+"IGN",
+"74,030",
+"88,121",
+"88,777",
+"×0.77"
+],
+[
+"Dawnfire",
+"The Game Awards",
+"54,703",
+"62,694",
+"63,033",
+"×0.76"
+],
+[
+"The Duskbloods",
+"GameSpot",
+"170,287",
+"211,229",
+"216,370",
+"×0.75"
+],
+[
+"BioShock Remake",
+"The Game Awards",
+"232,007",
+"297,908",
+"302,895",
+"×0.74"
+],
+[
+"Injustice 3",
+"GameSpot",
+"94,384",
+"108,162",
+"109,879",
+"×0.73"
+],
+[
+"The Witcher IV",
+"IGN",
+"5,060,743",
+"8,277,794",
+"8,550,166",
+"×0.70"
+],
+[
+"Injustice 3",
+"IGN",
+"2,310,546",
+"3,471,022",
+"3,563,089",
+"×0.69"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"GameSpot",
+"183,772",
+"210,289",
+"211,346",
+"×0.67"
+],
+[
+"Resident Evil Veronica",
+"GameSpot",
+"824,092",
+"1,043,104",
+"1,048,964",
+"×0.63"
+],
+[
+"BioShock Memento Mori",
+"IGN",
+"1,739,437",
+"2,327,035",
+"2,376,600",
+"×0.63"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"GameSpot",
+"608,861",
+"644,064",
+"646,069",
+"×0.55"
+]
+]
+}
+},
+"share": {
+"type": "share",
+"title": "Share of Dec 15 views by channel",
+"segs": [
+{
+"v": 82.18970250466701,
+"cls": "v-pos",
+"big": "82%",
+"label": "IGN, 71 uploads",
+"tip": "IGN: 82.2% of 64,810,731 views across 71 uploads"
+},
+{
+"v": 8.993749815906257,
+"cls": "v-pos t",
+"big": "9%",
+"label": "The Game Awards, 46 uploads",
+"tip": "The Game Awards: 9.0% of 64,810,731 views across 46 uploads"
+},
+{
+"v": 8.81654767942673,
+"cls": "dp-ns",
+"big": "9%",
+"label": "GameSpot, 29 uploads",
+"tip": "GameSpot: 8.8% of 64,810,731 views across 29 uploads"
+}
+]
+},
+"growth": {
+"type": "bars",
+"title": "Median growth from Dec 11 to Dec 15, with 95% interval",
+"f": "pct0",
+"tf": "pct0",
+"max": 80.0,
+"lw": 170,
+"sub": true,
+"nt": 4,
+"rows": [
+{
+"label": "IGN",
+"sub": "71 uploads",
+"v": 61.086567600131445,
+"lo": 46.296502437829766,
+"hi": 75.45259189896515,
+"cls": "v-pos",
+"tip": "IGN: median +61% from Dec 11 to Dec 15 (95% interval 46% to 75%, 71 uploads)"
+},
+{
+"label": "The Game Awards",
+"sub": "46 uploads",
+"v": 37.85786525216987,
+"lo": 33.67352822464396,
+"hi": 46.96270790020789,
+"cls": "v-pos t",
+"tip": "The Game Awards: median +38% from Dec 11 to Dec 15 (95% interval 34% to 47%, 46 uploads)"
+},
+{
+"label": "GameSpot",
+"sub": "29 uploads",
+"v": 27.28724462802696,
+"lo": 23.91956075049686,
+"hi": 41.90452672093736,
+"cls": "v-pos t",
+"tip": "GameSpot: median +27% from Dec 11 to Dec 15 (95% interval 24% to 42%, 29 uploads)"
+}
+]
+},
+"likes": {
+"type": "bars",
+"title": "Likes per 1,000 views on Dec 15",
+"f": "n1",
+"tf": "n",
+"max": 20,
+"lw": 170,
+"sub": true,
+"nt": 4,
+"rows": [
+{
+"label": "GameSpot",
+"sub": "median of 29 uploads",
+"v": 16.83184551614736,
+"lo": 14.667890568073208,
+"hi": 19.279817120402033,
+"cls": "v-pos t",
+"tip": "GameSpot: median 16.8 likes per 1,000 views (95% interval 14.7 to 19.3, 29 uploads)"
+},
+{
+"label": "The Game Awards",
+"sub": "median of 46 uploads",
+"v": 15.9869692361519,
+"lo": 15.244064375630744,
+"hi": 18.18846403240626,
+"cls": "v-pos t",
+"tip": "The Game Awards: median 16.0 likes per 1,000 views (95% interval 15.2 to 18.2, 46 uploads)"
+},
+{
+"label": "IGN",
+"sub": "median of 71 uploads",
+"v": 12.08204095552055,
+"lo": 10.363044482242023,
+"hi": 13.754927451144846,
+"cls": "v-pos t",
+"tip": "IGN: median 12.1 likes per 1,000 views (95% interval 10.4 to 13.8, 71 uploads)"
+},
+{
+"label": "Crossfire · IGN",
+"sub": "1 upload, largest jump",
+"v": 2.4221128210001392,
+"cls": "v-neg",
+"tip": "Crossfire · IGN: 2,243 likes on 926,051 views, 2.4 per 1,000"
+}
+],
+"table": {
+"cap": "146 trailer uploads, Dec 15",
+"cols": [
+"Reveal",
+"Channel",
+"Views",
+"Likes",
+"Likes per 1,000",
+"Comments"
+],
+"num": [
+2,
+3,
+4,
+5
+],
+"rows": [
+[
+"Crossfire",
+"IGN",
+"926,051",
+"2,243",
+"2.4",
+"142"
+],
+[
+"Dawnfire",
+"The Game Awards",
+"63,033",
+"178",
+"2.8",
+"16"
+],
+[
+"Stage Tour",
+"IGN",
+"77,057",
+"395",
+"5.1",
+"46"
+],
+[
+"For the Stars",
+"IGN",
+"85,800",
+"443",
+"5.2",
+"32"
+],
+[
+"Warframe: Tau Accolades",
+"IGN",
+"55,797",
+"375",
+"6.7",
+"22"
+],
+[
+"Sundown",
+"The Game Awards",
+"34,083",
+"243",
+"7.1",
+"30"
+],
+[
+"Nautus",
+"IGN",
+"48,463",
+"366",
+"7.6",
+"16"
+],
+[
+"Sundown",
+"IGN",
+"123,407",
+"949",
+"7.7",
+"101"
+],
+[
+"Humankind 2",
+"IGN",
+"88,240",
+"709",
+"8.0",
+"42"
+],
+[
+"Hitman (Giancarlo Esposito)",
+"IGN",
+"97,192",
+"797",
+"8.2",
+"39"
+],
+[
+"Dawnfire",
+"IGN",
+"71,513",
+"589",
+"8.2",
+"39"
+],
+[
+"Monster Hunter Wilds: Ascendance",
+"IGN",
+"77,029",
+"653",
+"8.5",
+"18"
+],
+[
+"ARK: Dragontopia",
+"IGN",
+"93,173",
+"790",
+"8.5",
+"86"
+],
+[
+"Sword & Fairy: The Twin Blades",
+"IGN",
+"91,284",
+"778",
+"8.5",
+"71"
+],
+[
+"Soulframe",
+"IGN",
+"94,581",
+"832",
+"8.8",
+"27"
+],
+[
+"Valorant: Operation Nightfall (animated short)",
+"IGN",
+"90,206",
+"799",
+"8.9",
+"42"
+],
+[
+"Silver Palace",
+"IGN",
+"160,908",
+"1,448",
+"9.0",
+"50"
+],
+[
+"Turok: Origins",
+"IGN",
+"536,205",
+"5,013",
+"9.3",
+"397"
+],
+[
+"Cinder City",
+"IGN",
+"327,948",
+"3,156",
+"9.6",
+"182"
+],
+[
+"Clutch",
+"IGN",
+"127,363",
+"1,239",
+"9.7",
+"87"
+],
+[
+"Project Sanguis",
+"GameSpot",
+"32,033",
+"316",
+"9.9",
+"21"
+],
+[
+"Nakwon: Last Paradise",
+"IGN",
+"245,672",
+"2,424",
+"9.9",
+"102"
+],
+[
+"Project Sanguis",
+"IGN",
+"143,408",
+"1,419",
+"9.9",
+"104"
+],
+[
+"The Lord of the Rings: Legolas",
+"IGN",
+"5,875,801",
+"58,316",
+"9.9",
+"2,700*"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"IGN",
+"235,125",
+"2,350",
+"10.0",
+"151"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"IGN",
+"2,095,911",
+"20,962",
+"10.0",
+"967"
+],
+[
+"TankRat",
+"IGN",
+"92,403",
+"928",
+"10.0",
+"36"
+],
+[
+"Vindictus: Defying Fate",
+"IGN",
+"786,831",
+"7,966",
+"10.1",
+"576"
+],
+[
+"Project Sanguis",
+"The Game Awards",
+"42,091",
+"428",
+"10.2",
+"17"
+],
+[
+"Lost Order",
+"IGN",
+"158,227",
+"1,621",
+"10.2",
+"169"
+],
+[
+"Windblown",
+"IGN",
+"56,604",
+"583",
+"10.3",
+"31"
+],
+[
+"Fortnite x Final Fantasy VII",
+"IGN",
+"88,777",
+"920",
+"10.4",
+"87"
+],
+[
+"The Duskbloods",
+"GameSpot",
+"216,370",
+"2,251",
+"10.4",
+"384"
+],
+[
+"Wuthering Waves 4.0",
+"IGN",
+"54,380",
+"569",
+"10.5",
+"31"
+],
+[
+"Hitman (Giancarlo Esposito)",
+"The Game Awards",
+"34,504",
+"364",
+"10.5",
+"21"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"GameSpot",
+"30,682",
+"326",
+"10.6",
+"47"
+],
+[
+"Lost Order",
+"The Game Awards",
+"31,758",
+"339",
+"10.7",
+"29"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"IGN",
+"535,607",
+"5,743",
+"10.7",
+"206"
+],
+[
+"Kingdom Hearts IV",
+"IGN",
+"957,812",
+"10,428",
+"10.9",
+"944"
+],
+[
+"Back 4 Blood 2",
+"The Game Awards",
+"42,658",
+"491",
+"11.5",
+"166"
+],
+[
+"Arknights: Endfield",
+"IGN",
+"66,333",
+"764",
+"11.5",
+"54"
+],
+[
+"The Fall of Sil Myrrha",
+"IGN",
+"44,876",
+"517",
+"11.5",
+"28"
+],
+[
+"C2135",
+"The Game Awards",
+"49,220",
+"574",
+"11.7",
+"38"
+],
+[
+"Clutch",
+"GameSpot",
+"20,016",
+"236",
+"11.8",
+"26"
+],
+[
+"Until Dawn 2",
+"GameSpot",
+"26,114",
+"308",
+"11.8",
+"9"
+],
+[
+"Street Fighter 6: Tifa",
+"IGN",
+"385,023",
+"4,589",
+"11.9",
+"431"
+],
+[
+"Fallout Season 3 (TV)",
+"IGN",
+"1,008,659",
+"12,052",
+"11.9",
+"962"
+],
+[
+"Honkai: Star Rail x FF7 Remake",
+"IGN",
+"123,158",
+"1,488",
+"12.1",
+"174"
+],
+[
+"007 First Light: Crown of Aleph",
+"GameSpot",
+"21,682",
+"262",
+"12.1",
+"20"
+],
+[
+"007 First Light: Crown of Aleph",
+"IGN",
+"170,049",
+"2,058",
+"12.1",
+"84"
+],
+[
+"Witchfire",
+"IGN",
+"993,972",
+"12,102",
+"12.2",
+"677"
+],
+[
+"Fortnite x Final Fantasy VII",
+"The Game Awards",
+"51,451",
+"634",
+"12.3",
+"89"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"The Game Awards",
+"41,028",
+"506",
+"12.3",
+"38"
+],
+[
+"The Duskbloods",
+"IGN",
+"292,297",
+"3,613",
+"12.4",
+"452"
+],
+[
+"The Simpsons: Hit & Run",
+"GameSpot",
+"508,594",
+"6,287",
+"12.4",
+"547"
+],
+[
+"Valorant: Operation Nightfall (animated short)",
+"The Game Awards",
+"33,532",
+"422",
+"12.6",
+"10"
+],
+[
+"Fallout Season 3 (TV)",
+"The Game Awards",
+"93,297",
+"1,189",
+"12.7",
+"53"
+],
+[
+"Final Fantasy VII Revelation",
+"IGN",
+"284,537",
+"3,716",
+"13.1",
+"303"
+],
+[
+"Warrants: A Ready or Not Story",
+"IGN",
+"291,397",
+"3,807",
+"13.1",
+"141"
+],
+[
+"It Takes Another Two",
+"IGN",
+"2,404,153",
+"31,872",
+"13.3",
+"1,000*"
+],
+[
+"Dead Rising: Wreckoning",
+"The Game Awards",
+"139,605",
+"1,864",
+"13.4",
+"428"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"IGN",
+"796,404",
+"10,753",
+"13.5",
+"576"
+],
+[
+"Tales of the Abyss: Reprise",
+"IGN",
+"107,307",
+"1,476",
+"13.8",
+"138"
+],
+[
+"The Simpsons: Hit & Run",
+"IGN",
+"3,247,960",
+"45,068",
+"13.9",
+"2,900*"
+],
+[
+"The Witcher IV",
+"GameSpot",
+"166,647",
+"2,320",
+"13.9",
+"253"
+],
+[
+"Dead Rising: Wreckoning",
+"IGN",
+"366,386",
+"5,169",
+"14.1",
+"836"
+],
+[
+"Until Dawn 2",
+"IGN",
+"276,344",
+"3,907",
+"14.1",
+"116"
+],
+[
+"Crossfire",
+"The Game Awards",
+"41,040",
+"583",
+"14.2",
+"38"
+],
+[
+"BioShock Remake",
+"The Game Awards",
+"302,895",
+"4,312",
+"14.2",
+"370"
+],
+[
+"Lufona: Lior's Nocturne",
+"IGN",
+"60,301",
+"865",
+"14.3",
+"22"
+],
+[
+"The Duskbloods",
+"The Game Awards",
+"90,946",
+"1,307",
+"14.4",
+"204"
+],
+[
+"Kingdom Hearts IV",
+"GameSpot",
+"45,911",
+"665",
+"14.5",
+"61"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"IGN",
+"360,629",
+"5,283",
+"14.6",
+"381"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"GameSpot",
+"211,346",
+"3,100",
+"14.7",
+"109"
+],
+[
+"Tales of the Abyss: Reprise",
+"The Game Awards",
+"53,834",
+"795",
+"14.8",
+"132"
+],
+[
+"Back 4 Blood 2",
+"IGN",
+"220,095",
+"3,264",
+"14.8",
+"620"
+],
+[
+"Lords of the Fallen 2",
+"IGN",
+"177,481",
+"2,636",
+"14.9",
+"166"
+],
+[
+"Spyro: A Realm Beyond",
+"IGN",
+"284,346",
+"4,224",
+"14.9",
+"272"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"GameSpot",
+"646,069",
+"9,691",
+"15.0",
+"574"
+],
+[
+"Judas",
+"IGN",
+"926,664",
+"13,956",
+"15.1",
+"665"
+],
+[
+"Star Wars: KOTOR Remake",
+"IGN",
+"2,425,759",
+"36,712",
+"15.1",
+"2,100*"
+],
+[
+"The Fall of Sil Myrrha",
+"The Game Awards",
+"18,827",
+"287",
+"15.2",
+"16"
+],
+[
+"Warrants: A Ready or Not Story",
+"The Game Awards",
+"27,005",
+"412",
+"15.3",
+"27"
+],
+[
+"Atomic Heart: The Cube",
+"The Game Awards",
+"70,720",
+"1,089",
+"15.4",
+"101"
+],
+[
+"Secret Level Season 2 (TV)",
+"IGN",
+"261,398",
+"4,036",
+"15.4",
+"263"
+],
+[
+"Until Dawn 2",
+"The Game Awards",
+"46,374",
+"718",
+"15.5",
+"44"
+],
+[
+"Kingdom Hearts IV",
+"The Game Awards",
+"195,650",
+"3,032",
+"15.5",
+"279"
+],
+[
+"BioShock Memento Mori",
+"IGN",
+"2,376,600",
+"37,067",
+"15.6",
+"2,000*"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"The Game Awards",
+"35,311",
+"551",
+"15.6",
+"16"
+],
+[
+"Lufona: Lior's Nocturne",
+"The Game Awards",
+"25,423",
+"399",
+"15.7",
+"13"
+],
+[
+"BioShock Remake",
+"IGN",
+"2,257,410",
+"35,449",
+"15.7",
+"3,000*"
+],
+[
+"Dead Rising: Wreckoning",
+"GameSpot",
+"269,880",
+"4,246",
+"15.7",
+"602"
+],
+[
+"Spyro: A Realm Beyond",
+"GameSpot",
+"33,392",
+"528",
+"15.8",
+"40"
+],
+[
+"Resident Evil Veronica",
+"IGN",
+"1,894,059",
+"30,239",
+"16.0",
+"1,200*"
+],
+[
+"Back 4 Blood 2",
+"GameSpot",
+"39,677",
+"634",
+"16.0",
+"137"
+],
+[
+"Besiege Together",
+"IGN",
+"107,328",
+"1,716",
+"16.0",
+"67"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"IGN",
+"647,386",
+"10,481",
+"16.2",
+"373"
+],
+[
+"Besiege Together",
+"The Game Awards",
+"27,765",
+"452",
+"16.3",
+"25"
+],
+[
+"Atomic Heart: The Cube",
+"IGN",
+"366,402",
+"6,032",
+"16.5",
+"314"
+],
+[
+"Ovates of the Wheel",
+"The Game Awards",
+"36,819",
+"610",
+"16.6",
+"68"
+],
+[
+"Resident Evil Veronica",
+"GameSpot",
+"1,048,964",
+"17,656",
+"16.8",
+"935"
+],
+[
+"The Witcher IV",
+"The Game Awards",
+"1,903,487",
+"32,451",
+"17.0",
+"2,400*"
+],
+[
+"Codename: Rain",
+"IGN",
+"82,846",
+"1,419",
+"17.1",
+"48"
+],
+[
+"Injustice 3",
+"IGN",
+"3,563,089",
+"61,094",
+"17.1",
+"5,500*"
+],
+[
+"Judas",
+"GameSpot",
+"37,201",
+"642",
+"17.3",
+"38"
+],
+[
+"Street Fighter 6: Tifa",
+"The Game Awards",
+"53,629",
+"942",
+"17.6",
+"71"
+],
+[
+"Final Fantasy VII Revelation",
+"GameSpot",
+"26,008",
+"461",
+"17.7",
+"20"
+],
+[
+"007 First Light DLC",
+"The Game Awards",
+"48,451",
+"859",
+"17.7",
+"42"
+],
+[
+"The Lord of the Rings: Legolas",
+"The Game Awards",
+"152,055",
+"2,700",
+"17.8",
+"139"
+],
+[
+"Metro 2039",
+"IGN",
+"369,769",
+"6,701",
+"18.1",
+"157"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"The Game Awards",
+"399,429",
+"7,265",
+"18.2",
+"327"
+],
+[
+"Injustice 3",
+"The Game Awards",
+"137,089",
+"2,510",
+"18.3",
+"309"
+],
+[
+"Metro 2039",
+"GameSpot",
+"26,065",
+"481",
+"18.5",
+"10"
+],
+[
+"Exodus",
+"IGN",
+"975,964",
+"18,100",
+"18.5",
+"1,300*"
+],
+[
+"Ovates of the Wheel",
+"IGN",
+"99,612",
+"1,849",
+"18.6",
+"168"
+],
+[
+"Street Fighter 6: Tifa",
+"GameSpot",
+"54,836",
+"1,053",
+"19.2",
+"81"
+],
+[
+"BioShock Remake",
+"GameSpot",
+"105,862",
+"2,041",
+"19.3",
+"198"
+],
+[
+"Guilty Gear Strive: Ragna",
+"IGN",
+"73,386",
+"1,417",
+"19.3",
+"124"
+],
+[
+"Exodus",
+"The Game Awards",
+"54,535",
+"1,056",
+"19.4",
+"78"
+],
+[
+"BioShock Memento Mori",
+"GameSpot",
+"72,119",
+"1,423",
+"19.7",
+"119"
+],
+[
+"God of War Laufey",
+"IGN",
+"1,569,020",
+"30,996",
+"19.8",
+"1,600*"
+],
+[
+"Star Wars: KOTOR Remake",
+"GameSpot",
+"99,916",
+"1,977",
+"19.8",
+"158"
+],
+[
+"It Takes Another Two",
+"The Game Awards",
+"115,709",
+"2,310",
+"20.0",
+"87"
+],
+[
+"The Witcher IV",
+"GameSpot",
+"73,576",
+"1,494",
+"20.3",
+"152"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"GameSpot",
+"1,521,044",
+"30,998",
+"20.4",
+"1,100*"
+],
+[
+"BioShock Memento Mori",
+"The Game Awards",
+"135,263",
+"2,782",
+"20.6",
+"122"
+],
+[
+"Veera",
+"The Game Awards",
+"23,183",
+"477",
+"20.6",
+"27"
+],
+[
+"Resident Evil Veronica",
+"The Game Awards",
+"205,658",
+"4,248",
+"20.7",
+"201"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"GameSpot",
+"35,498",
+"752",
+"21.2",
+"40"
+],
+[
+"Ace Attorney: Next Chapter",
+"GameSpot",
+"118,581",
+"2,524",
+"21.3",
+"203"
+],
+[
+"Star Wars: KOTOR Remake",
+"The Game Awards",
+"85,023",
+"1,818",
+"21.4",
+"143"
+],
+[
+"God of War Laufey",
+"GameSpot",
+"81,668",
+"1,747",
+"21.4",
+"156"
+],
+[
+"Judas",
+"The Game Awards",
+"233,511",
+"5,014",
+"21.5",
+"611"
+],
+[
+"The Witcher IV",
+"IGN",
+"8,550,166",
+"187,342",
+"21.9",
+"12,000*"
+],
+[
+"Spyro: A Realm Beyond",
+"The Game Awards",
+"45,241",
+"997",
+"22.0",
+"67"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"GameSpot",
+"34,439",
+"761",
+"22.1",
+"65"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"The Game Awards",
+"72,407",
+"1,607",
+"22.2",
+"166"
+],
+[
+"Injustice 3",
+"GameSpot",
+"109,879",
+"2,440",
+"22.2",
+"364"
+],
+[
+"God of War Laufey",
+"The Game Awards",
+"144,971",
+"3,287",
+"22.7",
+"235"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"The Game Awards",
+"123,238",
+"2,887",
+"23.4",
+"149"
+],
+[
+"Ace Attorney: Next Chapter",
+"The Game Awards",
+"51,071",
+"1,205",
+"23.6",
+"79"
+],
+[
+"Veera",
+"IGN",
+"65,712",
+"1,585",
+"24.1",
+"107"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"The Game Awards",
+"74,303",
+"1,811",
+"24.4",
+"62"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"The Game Awards",
+"65,555",
+"1,611",
+"24.6",
+"48"
+],
+[
+"Ace Attorney: Next Chapter",
+"IGN",
+"194,695",
+"4,882",
+"25.1",
+"367"
+],
+[
+"The Simpsons: Hit & Run",
+"The Game Awards",
+"76,238",
+"2,399",
+"31.5",
+"198"
+]
+]
+}
+},
+"replays": {
+"type": "cols",
+"title": "Where the most replayed moment falls, by tenth of the trailer",
+"f": "n",
+"max": 12,
+"rows": [
+{
+"label": "0–10%",
+"v": 9,
+"show": true,
+"cls": "v-pos t",
+"tip": "9 of 69 uploads peak between 0% and 10% of the trailer"
+},
+{
+"label": "10–20%",
+"v": 4,
+"show": true,
+"cls": "v-pos t",
+"tip": "4 of 69 uploads peak between 10% and 20% of the trailer"
+},
+{
+"label": "20–30%",
+"v": 4,
+"show": true,
+"cls": "v-pos t",
+"tip": "4 of 69 uploads peak between 20% and 30% of the trailer"
+},
+{
+"label": "30–40%",
+"v": 3,
+"show": true,
+"cls": "v-pos t",
+"tip": "3 of 69 uploads peak between 30% and 40% of the trailer"
+},
+{
+"label": "40–50%",
+"v": 4,
+"show": true,
+"cls": "v-pos t",
+"tip": "4 of 69 uploads peak between 40% and 50% of the trailer"
+},
+{
+"label": "50–60%",
+"v": 6,
+"show": true,
+"cls": "v-pos t",
+"tip": "6 of 69 uploads peak between 50% and 60% of the trailer"
+},
+{
+"label": "60–70%",
+"v": 6,
+"show": true,
+"cls": "v-pos t",
+"tip": "6 of 69 uploads peak between 60% and 70% of the trailer"
+},
+{
+"label": "70–80%",
+"v": 12,
+"show": true,
+"cls": "v-pos",
+"tip": "12 of 69 uploads peak between 70% and 80% of the trailer"
+},
+{
+"label": "80–90%",
+"v": 11,
+"show": true,
+"cls": "v-pos",
+"tip": "11 of 69 uploads peak between 80% and 90% of the trailer"
+},
+{
+"label": "90–100%",
+"v": 10,
+"show": true,
+"cls": "v-pos",
+"tip": "10 of 69 uploads peak between 90% and 100% of the trailer"
+}
+],
+"table": {
+"cap": "69 uploads with a replay heatmap",
+"cols": [
+"Reveal",
+"Channel",
+"Length (s)",
+"Peak at (s)",
+"Share of length"
+],
+"num": [
+2,
+3,
+4
+],
+"rows": [
+[
+"Judas",
+"The Game Awards",
+"250",
+"0.0",
+"0%"
+],
+[
+"Resident Evil Veronica",
+"GameSpot",
+"180",
+"0.0",
+"0%"
+],
+[
+"Resident Evil Veronica",
+"IGN",
+"185",
+"0.0",
+"0%"
+],
+[
+"The Duskbloods",
+"The Game Awards",
+"166",
+"0.0",
+"0%"
+],
+[
+"The Simpsons: Hit & Run",
+"GameSpot",
+"151",
+"0.0",
+"0%"
+],
+[
+"The Simpsons: Hit & Run",
+"IGN",
+"151",
+"0.0",
+"0%"
+],
+[
+"Warrants: A Ready or Not Story",
+"IGN",
+"61",
+"0.0",
+"0%"
+],
+[
+"Back 4 Blood 2",
+"IGN",
+"125",
+"2.5",
+"2%"
+],
+[
+"Crossfire",
+"IGN",
+"121",
+"10.9",
+"9%"
+],
+[
+"Star Wars: KOTOR Remake",
+"IGN",
+"133",
+"13.3",
+"10%"
+],
+[
+"Resident Evil Veronica",
+"The Game Awards",
+"203",
+"30.4",
+"15%"
+],
+[
+"Fallout Season 3 (TV)",
+"IGN",
+"45",
+"8.1",
+"18%"
+],
+[
+"God of War Laufey",
+"IGN",
+"157",
+"31.4",
+"20%"
+],
+[
+"God of War Laufey",
+"The Game Awards",
+"161",
+"32.2",
+"20%"
+],
+[
+"Project Sanguis",
+"IGN",
+"48",
+"10.1",
+"21%"
+],
+[
+"Lords of the Fallen 2",
+"IGN",
+"67",
+"16.1",
+"24%"
+],
+[
+"Cinder City",
+"IGN",
+"93",
+"25.1",
+"27%"
+],
+[
+"Atomic Heart: The Cube",
+"IGN",
+"151",
+"48.3",
+"32%"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"GameSpot",
+"60",
+"21.6",
+"36%"
+],
+[
+"Resident Evil: Fragments (animated series)",
+"IGN",
+"61",
+"23.8",
+"39%"
+],
+[
+"Armored Core: Prisoner's Vigil",
+"IGN",
+"180",
+"75.6",
+"42%"
+],
+[
+"Judas",
+"IGN",
+"149",
+"62.6",
+"42%"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"GameSpot",
+"206",
+"94.8",
+"46%"
+],
+[
+"Secret Level Season 2 (TV)",
+"IGN",
+"58",
+"26.7",
+"46%"
+],
+[
+"007 First Light: Crown of Aleph",
+"IGN",
+"43",
+"21.5",
+"50%"
+],
+[
+"Exodus",
+"IGN",
+"183",
+"91.5",
+"50%"
+],
+[
+"Nakwon: Last Paradise",
+"IGN",
+"92",
+"46.9",
+"51%"
+],
+[
+"Injustice 3",
+"The Game Awards",
+"248",
+"126.5",
+"51%"
+],
+[
+"Cyberpunk: Night City Stories (animated series)",
+"The Game Awards",
+"236",
+"120.4",
+"51%"
+],
+[
+"Witchfire",
+"IGN",
+"152",
+"85.1",
+"56%"
+],
+[
+"The Lord of the Rings: Legolas",
+"IGN",
+"52",
+"31.2",
+"60%"
+],
+[
+"The Lord of the Rings: Legolas",
+"The Game Awards",
+"50",
+"30.0",
+"60%"
+],
+[
+"Marvel Rivals: Doctor Doom",
+"IGN",
+"91",
+"56.4",
+"62%"
+],
+[
+"Sundown",
+"IGN",
+"63",
+"40.3",
+"64%"
+],
+[
+"BioShock Memento Mori",
+"The Game Awards",
+"180",
+"115.2",
+"64%"
+],
+[
+"Dead Rising: Wreckoning",
+"The Game Awards",
+"175",
+"115.5",
+"66%"
+],
+[
+"Besiege Together",
+"IGN",
+"91",
+"63.7",
+"70%"
+],
+[
+"It Takes Another Two",
+"IGN",
+"62",
+"44.0",
+"71%"
+],
+[
+"Vindictus: Defying Fate",
+"IGN",
+"123",
+"87.3",
+"71%"
+],
+[
+"It Takes Another Two",
+"The Game Awards",
+"71",
+"50.4",
+"71%"
+],
+[
+"Dead Rising: Wreckoning",
+"IGN",
+"151",
+"108.7",
+"72%"
+],
+[
+"BioShock Memento Mori",
+"IGN",
+"125",
+"90.0",
+"72%"
+],
+[
+"The Witcher IV",
+"IGN",
+"225",
+"162.0",
+"72%"
+],
+[
+"Dead Rising: Wreckoning",
+"GameSpot",
+"149",
+"107.3",
+"72%"
+],
+[
+"Street Fighter 6: Tifa",
+"IGN",
+"163",
+"117.4",
+"72%"
+],
+[
+"The Witcher IV",
+"GameSpot",
+"380",
+"300.2",
+"79%"
+],
+[
+"The Witcher IV",
+"The Game Awards",
+"395",
+"312.1",
+"79%"
+],
+[
+"The Duskbloods",
+"GameSpot",
+"154",
+"121.7",
+"79%"
+],
+[
+"Metro 2039",
+"IGN",
+"138",
+"110.4",
+"80%"
+],
+[
+"Final Fantasy VII Revelation",
+"IGN",
+"93",
+"77.2",
+"83%"
+],
+[
+"Injustice 3",
+"IGN",
+"166",
+"137.8",
+"83%"
+],
+[
+"Until Dawn 2",
+"IGN",
+"66",
+"55.4",
+"84%"
+],
+[
+"Injustice 3",
+"GameSpot",
+"166",
+"141.1",
+"85%"
+],
+[
+"Tomb Raider: Legacy of Atlantis",
+"IGN",
+"114",
+"96.9",
+"85%"
+],
+[
+"Forza Horizon 6: Racers Paradise",
+"IGN",
+"64",
+"55.0",
+"86%"
+],
+[
+"Ace Attorney: Next Chapter",
+"IGN",
+"88",
+"75.7",
+"86%"
+],
+[
+"BioShock Remake",
+"IGN",
+"150",
+"130.5",
+"87%"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"The Game Awards",
+"95",
+"84.5",
+"89%"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"GameSpot",
+"86",
+"76.5",
+"89%"
+],
+[
+"Kingdom Hearts IV",
+"The Game Awards",
+"106",
+"95.4",
+"90%"
+],
+[
+"Turok: Origins",
+"IGN",
+"65",
+"59.1",
+"91%"
+],
+[
+"The Duskbloods",
+"IGN",
+"189",
+"172.0",
+"91%"
+],
+[
+"Spyro: A Realm Beyond",
+"IGN",
+"96",
+"87.4",
+"91%"
+],
+[
+"BioShock Remake",
+"The Game Awards",
+"185",
+"170.2",
+"92%"
+],
+[
+"Resident Evil Requiem: Echoes of Spencer",
+"IGN",
+"89",
+"81.9",
+"92%"
+],
+[
+"BioShock Remake",
+"GameSpot",
+"150",
+"139.5",
+"93%"
+],
+[
+"Lost Order",
+"IGN",
+"150",
+"139.5",
+"93%"
+],
+[
+"Kingdom Hearts IV",
+"IGN",
+"87",
+"81.8",
+"94%"
+],
+[
+"Clutch",
+"IGN",
+"65",
+"63.0",
+"97%"
+]
+]
+}
+}
+}
+}

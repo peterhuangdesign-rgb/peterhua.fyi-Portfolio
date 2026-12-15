@@ -15,6 +15,11 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Frame games work around how players perceive, review or purchase a game.
 - Wording that felt disjointed and was cut: stacked qualifiers, two-part slogans, sentences that tell the reader what to conclude.
 
+## Changelog, 15 Dec 2026
+
+- **Home:** new section Map, after All research / All design: every project by section (Research, Design, Side Projects with Games, Tools and Music, Blog), with a line from the Technology and Well-being paper to Wayfarer and from What sells on Steam to the blog essay. Built from `DATA` and `Blog.POSTS` (new `short`, `grp` and `from` fields). Thrive is left off (`map:false`): Side Projects only.
+- **Side Projects:** new third card, What 75 Game Awards trailers did on YouTube (`#tga`, share link `/tga/`, line drawing `wave`). Page copy and every number are built from `media/tga/uploads.csv` by `design/notes/tga-study/build_site.py`.
+
 ## Changelog, 14 Dec 2026
 
 - **Blog:** new rail and bottom-bar item (sixth), `#blog` lists posts; first post `#blog/what-sells-an-indie-game` (Odds, Measures, Platforms, AI, Method, Sources). Share links `/blog/` and `/blog/what-sells-an-indie-game/`.
@@ -142,6 +147,26 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - UX design / Team project
 - All research
 - All design
+- Map
+- Research
+- Technology & well-being
+- Wayfarer
+- Personality & resilience
+- Career & faith
+- Design
+- Glenergy
+- Side Projects
+- Games
+- What sells on Steam
+- What sells an indie game
+- Indie hits and misses
+- Game Awards trailers
+- Heuristic evaluation
+- Tools
+- Stone journal
+- Music
+- Game soundtrack
+- Blog
 
 ### Research (`#research`)
 
@@ -620,6 +645,10 @@ Taken from his edits in the “Portfolio copy review” doc, 11 Dec 2026.
 - Game Psychology
 - Research + data / In progress
 - What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?
+- What 75 Game Awards trailers did on YouTube
+- Research + data / In progress
+- Which of the 75 trailers shown at The Game Awards 2026 kept drawing views after the first day? Views, likes, comments and replays across 147 YouTube uploads.
+- Open →
 - Heuristic evaluation for games
 - Games user research / Method template
 - A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built.

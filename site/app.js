@@ -109,8 +109,37 @@ const featBlocks=()=>FEATURED.map((f,i)=>{const p=byId(f.id);if(!p)return"";
     <div class="fw-h"><span class="fw-t">${esc(p.t)}${p.award?awardHTML(p.award,1):""}</span>${ARR}</div>
     ${ctxHTML(p.ctx)}
     ${f.img?`<img class="fw-img" src="${f.img}" alt="${esc(f.alt||"")}" loading="lazy"${f.w?` width="${f.w}" height="${f.h}"`:""}>`:""}</a></article>`}).join("");
+/* Map (Home, 15 Dec): every project by section, with a line where one piece led to another (Wayfarer from the Technology paper,
+   the blog essay from the Steam census). Wide: four columns, lines drawn between them. Narrow: each linked piece nested under its source.
+   Built from DATA and Blog.POSTS. Thrive stays off (map:false): it is linked from Side Projects only. */
+const mapNode=(x,rel)=>{const ext=!/^#/.test(x.href);return `<a class="sm-i" href="${x.href}" data-k="${esc(x.k)}"${ext?' target="_blank" rel="noopener"':""}><i class="sm-n" aria-hidden="true"></i><span class="sm-t">${esc(x.t)}${rel&&rel.length?`<span class="sr sm-rel">, led to ${esc(rel.map(r=>r.t).join(" and "))}</span>`:""}${ext?'<span class="sr"> (opens in a new tab)</span>':""}</span></a>`};
+function mapData(){
+  const R=DATA.research.map(p=>({k:"#"+p.id,t:p.short,href:"#"+p.id})),
+    D=DATA.design.map(p=>({k:"#"+p.id,t:p.short,href:"#"+p.id,from:p.alias?"#"+p.alias:null})),
+    F=DATA.fun.filter(f=>f.map!==false).map(f=>({k:f.open?f.open[1]:"#fun/"+f.short,t:f.short||f.t,href:f.open?f.open[1]:"#fun",grp:f.grp})),
+    B=Blog.POSTS.map(p=>({k:"#blog/"+p.slug,t:p.short||p.t,href:"#blog/"+p.slug,from:p.from||null})),all=[...R,...D,...F,...B];
+  return {all,links:all.filter(x=>x.from&&all.some(y=>y.k===x.from)).map(x=>[x.from,x.k]),
+    cols:[["Research","#research",[["",R]]],["Design","#design",[["",D]]],["Side Projects","#fun",["Games","Tools","Music"].map(g=>[g,F.filter(f=>f.grp===g)]).filter(g=>g[1].length)],["Blog","#blog",[["",B]]]]}}
+function mapHTML(){const M=mapData(),kids=k=>M.links.filter(l=>l[0]===k).map(l=>M.all.find(x=>x.k===l[1]));
+  const li=x=>{const c=kids(x.k);return `<li>${mapNode(x,c)}${c.length?`<ul class="sm-sub">${c.map(y=>`<li>${mapNode(y)}</li>`).join("")}</ul>`:""}</li>`};
+  return `<section class="smap" aria-labelledby="map-h"><h2 class="label feat-h" id="map-h">Map</h2><div class="sm-cols">${M.cols.map(([h,href,groups])=>`<div class="sm-col"><h3 class="sm-h"><a href="${href}">${esc(h)}</a></h3>${groups.map(([g,items])=>`${g?`<h4 class="sm-g">${esc(g)}</h4>`:""}<ul class="sm-l">${items.map(li).join("")}</ul>`).join("")}</div>`).join("")}<svg class="sm-w" aria-hidden="true"></svg></div></section>`}
+let mapRO=null;
+function wireMap(root){const m=root.querySelector(".smap");if(!m)return;const box=m.querySelector(".sm-cols"),svg=m.querySelector(".sm-w"),M=mapData();
+  const top=k=>[...box.querySelectorAll(".sm-l>li>.sm-i")].find(e=>e.dataset.k===k);
+  const draw=()=>{svg.innerHTML="";if(getComputedStyle(box).getPropertyValue("--wide").trim()!=="1")return;
+    const b=box.getBoundingClientRect();svg.setAttribute("width",b.width);svg.setAttribute("height",b.height);svg.setAttribute("viewBox",`0 0 ${b.width} ${b.height}`);
+    M.links.forEach(([a,z])=>{const A=top(a),Z=top(z);if(!A||!Z)return;
+      const t=A.querySelector(".sm-t").getBoundingClientRect(),n=Z.querySelector(".sm-n").getBoundingClientRect(),ca=A.closest(".sm-col").getBoundingClientRect(),cz=Z.closest(".sm-col").getBoundingClientRect();
+      const x1=Math.round(t.right-b.left+10),y1=Math.round(t.top+t.height/2-b.top),x2=Math.round(n.left-b.left-6),y2=Math.round(n.top+n.height/2-b.top),xm=Math.round((ca.right+cz.left)/2-b.left),d=`data-a="${esc(a)}" data-z="${esc(z)}"`;
+      svg.insertAdjacentHTML("beforeend",`<path d="M${x1} ${y1}H${xm}V${y2}H${x2}" ${d}/><rect x="${x1-3}" y="${y1-3}" width="6" height="6" ${d}/>`)})};
+  const lit=k=>{const s=new Set();M.links.forEach(([a,z])=>{if(a===k||z===k){s.add(a);s.add(z)}});
+    box.querySelectorAll(".sm-i").forEach(e=>e.classList.toggle("on",s.has(e.dataset.k)));svg.querySelectorAll("[data-a]").forEach(e=>e.classList.toggle("on",e.dataset.a===k||e.dataset.z===k))};
+  box.querySelectorAll(".sm-i").forEach(a=>{const k=a.dataset.k;a.addEventListener("pointerenter",()=>lit(k));a.addEventListener("pointerleave",()=>lit(""));a.addEventListener("focus",()=>lit(k));a.addEventListener("blur",()=>lit(""))});
+  draw();if(document.fonts)document.fonts.ready.then(()=>{if(box.isConnected)draw()});
+  if(mapRO)mapRO.disconnect();let t=0;mapRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(box.isConnected)draw();else mapRO.disconnect()},80)});mapRO.observe(box)}
 /* Fun: line drawings, one per project. Lines ease in when the card enters view (opacity only); reduced motion shows them at once. */
 const FUNART={
+  wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="fill"/><rect x="38" y="88" width="8" height="64" class="fill"/><rect x="54" y="72" width="8" height="96" class="fill"/><rect x="70" y="92" width="8" height="56" class="fill"/><rect x="86" y="108" width="8" height="24" class="fill"/><path d="M104 150L124 140L144 116L162 82L176 48" class="acc"/><rect x="170" y="36" width="14" height="14" class="fill acc"/><path d="M124 178V140M144 178V116M162 178V82" class="fade"/>`,
   branch:`<path d="M100 186V112"/><path d="M100 140L58 98"/><path d="M58 98L40 62" class="fade"/><path d="M100 124L148 80"/><path d="M148 80L160 40" class="acc"/><path d="M148 80L178 72" class="fade"/><path d="M100 112L96 30"/><path d="M96 30L72 18" class="fade2"/><path d="M58 98L24 104" class="fade2"/>`,
   lanes:`<rect x="22" y="22" width="156" height="156"/><path d="M40 160L160 40" class="acc"/><path d="M40 160V40H160"/><path d="M40 160H160V40"/><rect x="30" y="150" width="20" height="20" class="fill"/><rect x="150" y="30" width="20" height="20" class="fill"/>`,
   berg:`<path d="M12 84H188"/><path d="M70 84L92 44L106 60L118 48L134 84"/><path d="M70 84L46 132L80 176L150 168L168 118L134 84" class="fade"/><rect x="86" y="112" width="10" height="10" class="fill acc"/><rect x="116" y="132" width="10" height="10" class="fill"/><rect x="72" y="146" width="10" height="10" class="fill"/>`,
@@ -130,10 +159,12 @@ const PAGES={
     <div class="hi-act">${ctaPair()}</div></div>
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
-    <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
+    <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>
+    ${mapHTML()}`,
   fun:()=>`<h1 class="ph1">Side Projects</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
   indie:()=>Indie.html(),
   sells:()=>"",
+  tga:()=>"",
   blog:()=>Blog.index(),
   post:()=>"",
   heuristics:()=>Heuristics.html(),
@@ -244,7 +275,7 @@ function route(){
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"?"fun":key==="post"?"blog":key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="tga"?"fun":key==="post"?"blog":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -253,16 +284,18 @@ function route(){
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
     const bp=postSlug&&Blog.bySlug(postSlug);
-    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="post"?`${bp?bp.t:"Blog"} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="post"?`${bp?bp.t:"Blog"} — Peter Huang`:key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
+    if(key==="home")wireMap(main);
     if(key==="indie")Indie.mount(main);
     if(key==="heuristics")Heuristics.mount(main);
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
+    if(key==="tga")DataPage.mount(main.querySelector(".page"),"media/tga/case.json",["Side Projects","#fun"],"What 75 Game Awards trailers did on YouTube",current!==null);
     if(key==="post")Blog.post(postSlug,main.querySelector(".page"),current!==null);
     if(p)wireCase(main,p);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="post"?"page":key==="fun"||key==="blog"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="tga"||key==="post"?"page":key==="fun"||key==="blog"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}
