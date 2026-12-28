@@ -25,7 +25,6 @@ nav4.innerHTML=[["research","Research"],["design","Design"],["profile","Profile"
    Résumé opens an in-site page (the PDF embedded, plus a download), so it works inside sandboxed previews.
    Email opens the mail app and also copies the address, so it still works where mailto is blocked. */
 const ctaPair=()=>`<div class="cta"><a class="btn" href="#resume" data-cta="resume">Résumé</a><a class="btn" href="mailto:${CONTACT.email}" data-cta="email">Email</a></div>`;
-$("rail-foot").innerHTML=ctaPair();
 async function copyEmail(){try{await navigator.clipboard.writeText(CONTACT.email);return true}catch(e){
   try{const t=document.createElement("textarea");t.value=CONTACT.email;t.setAttribute("readonly","");t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();return ok}catch(_){return false}}}
 document.addEventListener("click",async e=>{const a=e.target.closest('[data-cta="email"],#copy');if(!a)return;
@@ -114,21 +113,24 @@ wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="f
   rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
   const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
-/* Quotes on Home (Peter, 28 Dec): one line that floats in under the facts. Add more to QUOTES and they take turns
-   every 12 s, pausing on hover or focus, with a Pause button (moving content past 5 s needs one). One quote: it floats in once and stays. */
-const QUOTES=[["If I had asked people what they wanted, they would have said faster horses.","Often attributed to Henry Ford"]];
-const quoteHTML=()=>`<figure class="hi-q" aria-label="Quote"><blockquote><p>${esc(QUOTES[0][0])}</p></blockquote><figcaption>${esc(QUOTES[0][1])}</figcaption>${QUOTES.length>1?`<button type="button" class="hi-q-p btn" aria-pressed="false">Pause</button>`:""}</figure>`;
-function wireQuote(root){const f=root.querySelector(".hi-q");if(!f||QUOTES.length<2||reduce)return;let i=0,paused=false,hold=false,t=0;
-  const p=f.querySelector("p"),c=f.querySelector("figcaption"),b=f.querySelector(".hi-q-p");
-  const next=()=>{if(!f.isConnected)return;if(!paused&&!hold){f.classList.add("out");setTimeout(()=>{i=(i+1)%QUOTES.length;p.textContent=QUOTES[i][0];c.textContent=QUOTES[i][1];f.classList.remove("out")},450)}t=setTimeout(next,12000)};
-  f.addEventListener("pointerenter",()=>hold=true);f.addEventListener("pointerleave",()=>hold=false);f.addEventListener("focusin",()=>hold=true);f.addEventListener("focusout",()=>hold=false);
-  b.onclick=()=>{paused=!paused;b.setAttribute("aria-pressed",String(paused));b.textContent=paused?"Play":"Pause"};t=setTimeout(next,12000)}
+/* Quotes (Peter, 28 Dec): in the rail above Résumé / Email (Home above the same buttons on phones). All quotes sit in one
+   grid cell, so the block is as tall as the longest and never jumps; they take turns every 9 s with a short fade and rise,
+   pausing on hover, focus or the Pause button (moving content past 5 s needs one). Add a quote: one line in QUOTES. */
+const QUOTES=[["If I had asked people what they wanted, they would have said faster horses.","Henry Ford"],["Making the Impossible Inevitable","Anonymous"]];
+const quoteHTML=cls=>`<figure class="q ${cls}"><div class="q-s">${QUOTES.map(([t,w],i)=>`<blockquote class="q-i${i?"":" on"}"${i?' aria-hidden="true"':""}><p>${esc(t)}</p><footer>${esc(w)}</footer></blockquote>`).join("")}</div>${QUOTES.length>1?`<button type="button" class="q-p" aria-pressed="false" aria-label="Pause quotes">Pause</button>`:""}</figure>`;
+let qI=0,qPaused=false,qT=0;
+$("rail-foot").innerHTML=quoteHTML("q-rail")+ctaPair();
+function wireQuotes(){if(QUOTES.length<2)return;clearInterval(qT);
+  const all=()=>[...document.querySelectorAll(".q")],held=()=>qPaused||all().some(q=>q.matches(":hover,:focus-within"));
+  document.querySelectorAll(".q-p").forEach(b=>{if(b.dataset.w)return;b.dataset.w=1;b.onclick=()=>{qPaused=!qPaused;
+    document.querySelectorAll(".q-p").forEach(x=>{x.setAttribute("aria-pressed",String(qPaused));x.textContent=qPaused?"Play":"Pause";x.setAttribute("aria-label",qPaused?"Play quotes":"Pause quotes")})}});
+  qT=setInterval(()=>{if(held())return;qI=(qI+1)%QUOTES.length;
+    all().forEach(q=>q.querySelectorAll(".q-i").forEach((e,i)=>{e.classList.toggle("on",i===qI);if(i===qI)e.removeAttribute("aria-hidden");else e.setAttribute("aria-hidden","true")}))},9000)}
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
     <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div></dl>
-    ${quoteHTML()}
-    <div class="hi-act">${ctaPair()}</div></div>
+    <div class="hi-act">${quoteHTML("q-home")}${ctaPair()}</div></div>
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
     <p class="fw-more"><a href="#research">All research</a><a href="#design">All design</a></p>`,
@@ -254,13 +256,13 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="stone"?"Stone journal — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"The Game Awards: Engagement — Peter Huang":key==="stone"?"Stone journal — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
     if(key==="indie")Indie.mount(main);
     if(key==="heuristics")Heuristics.mount(main);
-    if(key==="home")wireQuote(main);
-    if(key==="tga")DataPage.mount(main.querySelector(".page"),"media/tga/case.json",["Side Projects","#fun"],"What 75 Game Awards trailers did on YouTube",current!==null);
+    wireQuotes();
+    if(key==="tga")DataPage.mount(main.querySelector(".page"),"media/tga/case.json",["Side Projects","#fun"],"The Game Awards: Engagement",current!==null);
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
     if(p)wireCase(main,p);
     if(key==="stone")wireCase(main,DATA.stone);

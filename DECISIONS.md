@@ -4,7 +4,9 @@ What was decided for peterhua.fyi and why, newest first. One line each. Add a li
 
 | Date | Decision | Why / note |
 |---|---|---|
-| 2026-12-28 | Home: "Next" removed from the fact row; a quote line added under it ("If I had asked people what they wanted, they would have said faster horses.", credited "Often attributed to Henry Ford") | Peter. There is no record Ford said it, so it is not credited to him outright |
+| 2026-12-28 | Home: "Next" removed from the fact row | Peter |
+| 2026-12-28 | Quotes in the rail above Résumé / Email (on phones, on Home above the same buttons), taking turns: "If I had asked people what they wanted, they would have said faster horses." (Henry Ford) and "Making the Impossible Inevitable" (Anonymous) | Peter asked for plain "Henry Ford" and darker, lighter-lined, simpler styling |
+| 2026-12-28 | The Game Awards page is titled "The Game Awards: Engagement" | Peter |
 | 2026-12-28 | Side Projects: the Game Awards trailers data page (`#tga`) published from `feature/indie-games`; that branch's map, Indie Games / Tools / Music grouping and Music player were not taken | Peter: publish the Game Awards page, remove the music player |
 | 2026-12-15 | Home: no GPA in the fact row (résumé page and PDF keep 3.57 / 3.73); Next reads "Master’s and Research" | Peter. Supersedes the 10 Dec "no copy promises a master’s" line for Home |
 | 2026-12-15 | Blog removed for good: rail and bottom-bar item, `#blog` routes, `site/blog.js`, `/blog/` pages and the post data; the Steam page no longer links to it. Don't bring it back | Peter: "remove the blog, this is a final decision." Old `#blog` links fall through to Home |

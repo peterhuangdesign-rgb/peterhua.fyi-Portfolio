@@ -1,4 +1,4 @@
-# What 75 Game Awards trailers did on YouTube (`#tga`)
+# The Game Awards: Engagement (`#tga`)
 
 The page renders `media/tga/case.json` with `site/datapage.js`. Every number on it is computed by `build_site.py` from `media/tga/uploads.csv`; never type a number into the JSON.
 
