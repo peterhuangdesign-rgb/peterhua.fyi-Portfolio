@@ -5,6 +5,7 @@ What was decided for peterhua.fyi and why, newest first. One line each. Add a li
 | Date | Decision | Why / note |
 |---|---|---|
 | 2026-12-28 | Home: "Next" removed from the fact row | Peter |
+| 2026-12-28 | Quotes: no Pause button; they still hold while hovered or focused | Peter. Note: WCAG 2.2.2 asks for a way to pause content that changes on its own for more than 5 s |
 | 2026-12-28 | Quotes in the rail above Résumé / Email (on phones, on Home above the same buttons), taking turns: "If I had asked people what they wanted, they would have said faster horses." (Henry Ford) and "Making the Impossible Inevitable" (Anonymous) | Peter asked for plain "Henry Ford" and darker, lighter-lined, simpler styling |
 | 2026-12-28 | The Game Awards page is titled "The Game Awards: Engagement" | Peter |
 | 2026-12-28 | Side Projects: the Game Awards trailers data page (`#tga`) published from `feature/indie-games`; that branch's map, Indie Games / Tools / Music grouping and Music player were not taken | Peter: publish the Game Awards page, remove the music player |

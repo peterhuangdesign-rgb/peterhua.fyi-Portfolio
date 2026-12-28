@@ -143,7 +143,7 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 | Data page | `DataPage.mount()` → `.case.dp` | JSON-driven page: case opening (title, context line, Aim, Key finding, meta, lede), then one-word sections of parts. |
 | Side-project card | `.fun-c` + `FUNART[art]` | Line drawing (ink + one earth accent), title, context line, one line, open button pinned to the foot. |
 | Fact row | `.hi-facts` | Home: Education · Now (two columns; Next removed 28 Dec). |
-| Quotes | `QUOTES`, `quoteHTML(cls)`, `.q` | In the rail above Résumé / Email (`.q-rail`, hidden under 720px of height); on phones on Home above the same buttons (`.q-home`). Hairlines top and bottom only, ink at 14%; quote in display 400 19px ink, attribution 13px graphite, Pause beside it. All quotes share one grid cell, bottom-aligned, so the block keeps the height of the longest. They take turns every 9 s with a .6s fade and 6px rise, pausing on hover, focus or Pause. |
+| Quotes | `QUOTES`, `quoteHTML(cls)`, `.q` | In the rail above Résumé / Email (`.q-rail`, hidden under 720px of height); on phones on Home above the same buttons (`.q-home`). Hairlines top and bottom only, ink at 14%; quote in display 400 19px ink, attribution 13px graphite. The box takes each quote's height: the bottom line stays put above the buttons and the top line eases to fit (.6s). They take turns every 9 s with a .6s fade and 6px rise, pausing while hovered or focused; no Pause button (Peter, 28 Dec). |
 | Path diagram | `PROFILE.path` | Static process line on Profile; last box dashed. |
 | Photo rows | `PHOTO_ROWS` | Justified, uncropped, one lightbox. |
 | Slide-over sheet | `.sheet` | Right panel, 640px max, slides 24px. |

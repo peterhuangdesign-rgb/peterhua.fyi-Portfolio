@@ -114,18 +114,17 @@ wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="f
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
   const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
 /* Quotes (Peter, 28 Dec): in the rail above Résumé / Email (Home above the same buttons on phones). All quotes sit in one
-   grid cell, so the block is as tall as the longest and never jumps; they take turns every 9 s with a short fade and rise,
-   pausing on hover, focus or the Pause button (moving content past 5 s needs one). Add a quote: one line in QUOTES. */
+   box takes each quote's height, easing the top line; they take turns every 9 s with a short fade and rise,
+   pausing while hovered or focused. Add a quote: one line in QUOTES. */
 const QUOTES=[["If I had asked people what they wanted, they would have said faster horses.","Henry Ford"],["Making the Impossible Inevitable","Anonymous"]];
-const quoteHTML=cls=>`<figure class="q ${cls}"><div class="q-s">${QUOTES.map(([t,w],i)=>`<blockquote class="q-i${i?"":" on"}"${i?' aria-hidden="true"':""}><p>${esc(t)}</p><footer>${esc(w)}</footer></blockquote>`).join("")}</div>${QUOTES.length>1?`<button type="button" class="q-p" aria-pressed="false" aria-label="Pause quotes">Pause</button>`:""}</figure>`;
-let qI=0,qPaused=false,qT=0;
+const quoteHTML=cls=>`<figure class="q ${cls}"><div class="q-s">${QUOTES.map(([t,w],i)=>`<blockquote class="q-i${i?"":" on"}"${i?' aria-hidden="true"':""}><p>${esc(t)}</p><footer>${esc(w)}</footer></blockquote>`).join("")}</div></figure>`;
+let qI=0,qT=0;
 $("rail-foot").innerHTML=quoteHTML("q-rail")+ctaPair();
 function wireQuotes(){if(QUOTES.length<2)return;clearInterval(qT);
-  const all=()=>[...document.querySelectorAll(".q")],held=()=>qPaused||all().some(q=>q.matches(":hover,:focus-within"));
-  document.querySelectorAll(".q-p").forEach(b=>{if(b.dataset.w)return;b.dataset.w=1;b.onclick=()=>{qPaused=!qPaused;
-    document.querySelectorAll(".q-p").forEach(x=>{x.setAttribute("aria-pressed",String(qPaused));x.textContent=qPaused?"Play":"Pause";x.setAttribute("aria-label",qPaused?"Play quotes":"Pause quotes")})}});
+  const all=()=>[...document.querySelectorAll(".q")],held=()=>all().some(q=>q.matches(":hover,:focus-within"));
   qT=setInterval(()=>{if(held())return;qI=(qI+1)%QUOTES.length;
-    all().forEach(q=>q.querySelectorAll(".q-i").forEach((e,i)=>{e.classList.toggle("on",i===qI);if(i===qI)e.removeAttribute("aria-hidden");else e.setAttribute("aria-hidden","true")}))},9000)}
+    all().forEach(q=>{const h0=q.offsetHeight;q.querySelectorAll(".q-i").forEach((e,i)=>{e.classList.toggle("on",i===qI);if(i===qI)e.removeAttribute("aria-hidden");else e.setAttribute("aria-hidden","true")});
+      if(reduce||!q.offsetParent)return;q.style.height="auto";const h1=q.offsetHeight;q.style.height=h0+"px";q.offsetHeight;q.style.height=h1+"px";setTimeout(()=>{q.style.height=""},650)})},9000)}
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
