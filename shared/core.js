@@ -201,6 +201,7 @@ const DATA={
   fun:[
     {t:"What sells a game on Steam",ctx:["Research + data","Steam census"],art:"tail",open:["Open","#sells"],line:"Which games reach players on Steam, and which never get ten reviews? Price, languages, positioning and studio history across 79,767 games."},
     {t:"Game Psychology",ctx:["Research + data","In progress"],art:"lanes",open:["Open","#indie"],line:"What do 40 successful indie games look like on Steam, next to 40 that flopped or didn’t land? Are there any patterns in the visual presentation that indicate a higher purchase rate?"},
+    {t:"What 75 Game Awards trailers did on YouTube",ctx:["Research + data","In progress"],art:"wave",open:["Open","#tga"],line:"Which of the 75 trailers shown at The Game Awards 2026 kept drawing views after the first day? Views, likes, comments and replays across 147 YouTube uploads."},
     {t:"Heuristic evaluation for games",ctx:["Games user research","Method template"],art:"heur",open:["Open","#heuristics"],line:"A guideline for heuristic evaluation for video games. Using Pinelle, Wong and Stach's ten heuristics, a template for UX Research and GUR was built."},
     {t:"Thrive",ctx:["UX research tool","Live"],art:"codes",open:["Open","thrive/"],line:"Code interview transcripts against a shared codebook; every count is computed from the coding."},
     {t:"Stone journal",ctx:["Concept","Prototype"],art:"cairn",open:["Open","#stone"],line:"A journal that links place, body and mood over time. Findings appear only after 30 check-ins over 14 days, and only if they pass a significance test."},

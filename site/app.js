@@ -104,6 +104,7 @@ const FUNART={
   branch:`<path d="M100 186V112"/><path d="M100 140L58 98"/><path d="M58 98L40 62" class="fade"/><path d="M100 124L148 80"/><path d="M148 80L160 40" class="acc"/><path d="M148 80L178 72" class="fade"/><path d="M100 112L96 30"/><path d="M96 30L72 18" class="fade2"/><path d="M58 98L24 104" class="fade2"/>`,
   lanes:`<rect x="22" y="22" width="156" height="156"/><path d="M40 160L160 40" class="acc"/><path d="M40 160V40H160"/><path d="M40 160H160V40"/><rect x="30" y="150" width="20" height="20" class="fill"/><rect x="150" y="30" width="20" height="20" class="fill"/>`,
   berg:`<path d="M12 84H188"/><path d="M70 84L92 44L106 60L118 48L134 84"/><path d="M70 84L46 132L80 176L150 168L168 118L134 84" class="fade"/><rect x="86" y="112" width="10" height="10" class="fill acc"/><rect x="116" y="132" width="10" height="10" class="fill"/><rect x="72" y="146" width="10" height="10" class="fill"/>`,
+wave:`<path d="M14 178H186"/><rect x="22" y="106" width="8" height="28" class="fill"/><rect x="38" y="88" width="8" height="64" class="fill"/><rect x="54" y="72" width="8" height="96" class="fill"/><rect x="70" y="92" width="8" height="56" class="fill"/><rect x="86" y="108" width="8" height="24" class="fill"/><path d="M104 150L124 140L144 116L162 82L176 48" class="acc"/><rect x="170" y="36" width="14" height="14" class="fill acc"/><path d="M124 178V140M144 178V116M162 178V82" class="fade"/>`,
   staff:`<path d="M16 64H184"/><path d="M16 82H184"/><path d="M16 100H184"/><path d="M16 118H184"/><path d="M16 136H184"/><rect x="44" y="112" width="14" height="12" class="fill"/><path d="M58 118V70"/><rect x="84" y="94" width="14" height="12" class="fill acc"/><path d="M98 100V52"/><rect x="124" y="76" width="14" height="12" class="fill"/><path d="M138 82V34"/><rect x="156" y="104" width="14" height="12" class="fill"/><path d="M170 110V62"/>`,
   watch:`<rect x="30" y="30" width="28" height="28"/><rect x="72" y="30" width="28" height="28" class="fill"/><rect x="114" y="30" width="28" height="28"/><rect x="156" y="30" width="14" height="28" class="fade"/><rect x="30" y="72" width="28" height="28" class="fill"/><rect x="72" y="72" width="28" height="28"/><rect x="114" y="72" width="28" height="28" class="fill acc"/><rect x="156" y="72" width="14" height="28" class="fade"/><rect x="30" y="114" width="28" height="28"/><rect x="72" y="114" width="28" height="28" class="fill"/><rect x="114" y="114" width="28" height="28" class="fade2"/><rect x="156" y="114" width="14" height="28" class="fade2"/><path d="M30 166H170"/>`,
   codes:`<rect x="34" y="22" width="132" height="156"/><path d="M52 52H148"/><path d="M52 72H130" class="fade"/><path d="M52 92H142"/><path d="M52 112H120" class="fade"/><path d="M52 132H146"/><path d="M52 152H110" class="fade"/><rect x="170" y="46" width="12" height="12" class="fill acc"/><rect x="170" y="86" width="12" height="12" class="fill"/><rect x="170" y="126" width="12" height="12" class="fill acc"/>`,
@@ -113,10 +114,20 @@ const FUNART={
   rings:`<path d="M100 40C140 40 168 64 166 100C164 138 134 162 98 160C60 158 34 132 36 98C38 64 64 40 100 40Z" class="fade2"/><path d="M102 62C128 62 146 78 144 102C142 126 122 140 98 138C74 136 58 120 60 98C62 76 78 62 102 62Z" class="fade"/><path d="M104 84C116 84 124 92 123 103C122 114 112 120 101 119C90 118 83 110 84 100C85 90 93 84 104 84Z"/><rect x="98" y="96" width="10" height="10" class="fill acc"/>`};
 function wireFun(root){const cs=[...root.querySelectorAll(".fun-c")];if(reduce||!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("in"));return}
   const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ob.unobserve(e.target)}}),{threshold:.35});cs.forEach(c=>ob.observe(c))}
+/* Quotes on Home (Peter, 28 Dec): one line that floats in under the facts. Add more to QUOTES and they take turns
+   every 12 s, pausing on hover or focus, with a Pause button (moving content past 5 s needs one). One quote: it floats in once and stays. */
+const QUOTES=[["If I had asked people what they wanted, they would have said faster horses.","Often attributed to Henry Ford"]];
+const quoteHTML=()=>`<figure class="hi-q" aria-label="Quote"><blockquote><p>${esc(QUOTES[0][0])}</p></blockquote><figcaption>${esc(QUOTES[0][1])}</figcaption>${QUOTES.length>1?`<button type="button" class="hi-q-p btn" aria-pressed="false">Pause</button>`:""}</figure>`;
+function wireQuote(root){const f=root.querySelector(".hi-q");if(!f||QUOTES.length<2||reduce)return;let i=0,paused=false,hold=false,t=0;
+  const p=f.querySelector("p"),c=f.querySelector("figcaption"),b=f.querySelector(".hi-q-p");
+  const next=()=>{if(!f.isConnected)return;if(!paused&&!hold){f.classList.add("out");setTimeout(()=>{i=(i+1)%QUOTES.length;p.textContent=QUOTES[i][0];c.textContent=QUOTES[i][1];f.classList.remove("out")},450)}t=setTimeout(next,12000)};
+  f.addEventListener("pointerenter",()=>hold=true);f.addEventListener("pointerleave",()=>hold=false);f.addEventListener("focusin",()=>hold=true);f.addEventListener("focusout",()=>hold=false);
+  b.onclick=()=>{paused=!paused;b.setAttribute("aria-pressed",String(paused));b.textContent=paused?"Play":"Pause"};t=setTimeout(next,12000)}
 const PAGES={
   home:()=>`<div class="hi"><div class="hi-txt"><h1 class="ph1 greet">Hello! I’m Peter Huang.</h1>
     <p class="mission">I’m a UX researcher trained in psychology and human-computer interaction at NYU. I’m curious about how we design safer systems and more effective experiences.</p>
-    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div><div><dt>Next</dt><dd>Master’s and Research</dd></div></dl>
+    <dl class="hi-facts"><div><dt>Education</dt><dd>NYU, B.S. Applied Psychology<span class="hi-sub">Minor: Integrated Design &amp; Media (HCI)</span></dd></div><div><dt>Now</dt><dd>Founding Designer at Chorvivo</dd></div></dl>
+    ${quoteHTML()}
     <div class="hi-act">${ctaPair()}</div></div>
     <img class="hi-photo" src="media/me-smile.jpg" alt="Peter Huang, smiling, in a cap" width="556" height="520"></div>
     <h2 class="label feat-h">Projects</h2>${featBlocks()}
@@ -124,6 +135,7 @@ const PAGES={
   fun:()=>`<h1 class="ph1">Side Projects</h1><div class="fun">${DATA.fun.map(f=>`<article class="fun-c"><svg class="fun-art" viewBox="0 0 200 200" aria-hidden="true">${FUNART[f.art].replace(/<(path|rect)/g,(m,tag,k)=>m)}</svg><div class="fun-b"><h2 class="fun-t">${esc(f.t)}</h2>${ctxHTML(f.ctx)}<p>${esc(f.line)}</p>${f.open?`<p class="fun-go"><a class="btn" href="${f.open[1]}"${f.open[1][0]==="#"?"":' target="_blank" rel="noopener"'} aria-label="${esc(f.open[0])}: ${esc(f.t)}${f.open[1][0]==="#"?"":" (opens in a new tab)"}">${esc(f.open[0])}${f.open[1][0]==="#"?" →":" ↗"}</a></p>`:""}</div></article>`).join("")}</div>`,
   indie:()=>Indie.html(),
   sells:()=>"",
+  tga:()=>"",
   stone:()=>`<p class="back"><a class="back-a" href="#fun" aria-label="Back to Side Projects">← Side Projects</a></p><div class="case">${caseHTML(DATA.stone,{h:"h1"})}</div>`,
   post:()=>"",
   heuristics:()=>Heuristics.html(),
@@ -234,7 +246,7 @@ function route(){
   const html=p?projectPage(p):PAGES[key]();
   const swap=()=>{main.innerHTML=`<div class="page">${html}</div>`;const part=p0&&p0.alias&&document.getElementById("part-"+p0.id);if(part)part.scrollIntoView({block:"start"});else scrollTo(0,0);
     nav4.querySelectorAll("a").forEach(a=>a.removeAttribute("aria-current"));
-    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="stone"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
+    const act=nav4.querySelector(`[data-sec="${key==="indie"||key==="heuristics"||key==="sells"||key==="tga"||key==="stone"?"fun":key}"]`);if(act)act.setAttribute("aria-current","page");
     /* the rail list always navigates to project pages; on a section page it also tracks scroll position */
     const list=SECTIONS[key];sub.hidden=!list;
     if(list)subList.innerHTML=list.map(x=>`<li><a href="#${x.id}" data-id="${x.id}" ${p&&x.id===p.id?'aria-current="page"':""}>${esc(x.short)}</a></li>`).join("");
@@ -242,16 +254,18 @@ function route(){
     if(list&&!p){io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)subList.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===en.target.dataset.id))}),{rootMargin:"-40% 0px -55% 0px"});
       main.querySelectorAll(".work").forEach(w=>io.observe(w))}
     const h1=main.querySelector("h1");if(h1){h1.setAttribute("tabindex","-1");if(current!==null)h1.focus({preventScroll:true})}
-    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="stone"?"Stone journal — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
+    document.title=p0?`${p0.short} — Peter Huang`:key==="indie"?"What 40 indie hits and 40 misses look like — Peter Huang":key==="heuristics"?"Heuristic evaluation for games — Peter Huang":key==="sells"?"What sells a game on Steam — Peter Huang":key==="tga"?"What 75 Game Awards trailers did on YouTube — Peter Huang":key==="stone"?"Stone journal — Peter Huang":key==="home"?"Peter Huang — UX research & design":key==="fun"?"Side Projects — Peter Huang":`${key[0].toUpperCase()+key.slice(1)} — Peter Huang`;
     if(key==="profile")wireProfile(main);
     if(key==="fun")wireFun(main);
     if(key==="indie")Indie.mount(main);
     if(key==="heuristics")Heuristics.mount(main);
+    if(key==="home")wireQuote(main);
+    if(key==="tga")DataPage.mount(main.querySelector(".page"),"media/tga/case.json",["Side Projects","#fun"],"What 75 Game Awards trailers did on YouTube",current!==null);
     if(key==="sells")DataPage.mount(main.querySelector(".page"),"media/sells/case.json",["Side Projects","#fun"],"What sells a game on Steam",current!==null);
     if(p)wireCase(main,p);
     if(key==="stone")wireCase(main,DATA.stone);
     wireLogo(main);typeIntro(main);
-    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="stone"||key==="post"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
+    setBg(p||key==="profile"||key==="contact"||key==="indie"||key==="heuristics"||key==="sells"||key==="tga"||key==="stone"||key==="post"?"page":key==="fun"?"research":key);if(!S.still&&!reduce){S.revT=1;setTimeout(()=>S.revT=0,700)}onScroll();current=h};
   const old=main.querySelector(".page");if(old&&!reduce){old.classList.add("leaving");setTimeout(swap,200)}else swap();
 }
 function toast(t){const el=document.createElement("div");el.className="toast";el.setAttribute("role","status");el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}

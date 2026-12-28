@@ -319,7 +319,7 @@ html.story-snap{scroll-snap-type:y mandatory}
 
 
 /* Home: one quiet row of three facts under the intro (education, now, next). Titles lead because skimmers read titles first. */
-.hi-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule)}
+.hi-facts{margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule)}
 .hi-facts>div{display:flex;flex-direction:column;gap:4px;padding:12px 16px;min-width:0}
 .hi-facts>div:first-child{padding-left:0}
 .hi-facts>div+div{border-left:1px solid var(--rule)}
@@ -587,3 +587,13 @@ html.story-snap{scroll-snap-type:y mandatory}
 .dp-track .label{color:var(--graphite)}
 @media (max-width:560px){.dp-items li::before{grid-row:auto}.dp-track{grid-template-columns:1fr;gap:4px}}
 @media (max-width:340px){.nav4 a{letter-spacing:0;padding:0 1px}}
+
+/* Home quote (28 Dec): floats in once; with several quotes they take turns */
+.hi-q{margin:28px 0 0;max-width:38ch;animation:hiq .9s cubic-bezier(.2,.7,.2,1) .3s both;transition:opacity .45s,transform .45s}
+.hi-q blockquote{margin:0}
+.hi-q p{margin:0;font:300 clamp(22px,2vw,28px)/1.2 var(--display);color:var(--ink)}
+.hi-q figcaption{margin-top:8px;font-size:13px;color:var(--graphite)}
+.hi-q.out{opacity:0;transform:translateY(-8px)}
+.hi-q-p{margin-top:12px}
+@keyframes hiq{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hi-q{animation:none;transition:none}}

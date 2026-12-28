@@ -18,7 +18,8 @@ function roving(svg){const L=[...svg.querySelectorAll(".dp-m")];if(!L.length)ret
     if(j!==null){e.preventDefault();L[i].tabIndex=-1;L[j].tabIndex=0;L[j].focus()}})}
 const T=(x,y,t,a="start",cls="",sz=13,w)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}"${w?` font-weight="${w}"`:""}${cls?` class="${cls}"`:""}>${esc(String(t))}</text>`;
 const pct=v=>{const r=Math.round(v*10)/10;return (Number.isInteger(r)?r.toFixed(0):r.toFixed(1))+"%"};
-const fmt=(v,f)=>f==="x"?"×"+(v>=10?v.toFixed(0):v.toFixed(2).replace(/\.?0+$/,"")):f==="n"?Math.round(v).toLocaleString("en-US"):f==="n3"?v.toFixed(3).replace(/^0(?=\.)/,""):f==="pct0"?Math.round(v)+"%":pct(v);
+const big=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace(/\.0$/,"")+"M":v>=1e3?Math.round(v/1e3).toLocaleString("en-US")+"K":String(Math.round(v));
+const fmt=(v,f)=>f==="m"||f==="k"?big(v):f==="n1"?v.toFixed(1):f==="x"?"×"+(v>=10?v.toFixed(0):v.toFixed(2).replace(/\.?0+$/,"")):f==="n"?Math.round(v).toLocaleString("en-US"):f==="n3"?v.toFixed(3).replace(/^0(?=\.)/,""):f==="pct0"?Math.round(v)+"%":pct(v);
 const ticks=(max,n=4)=>{const s=max/n;return Array.from({length:n+1},(_,i)=>+(i*s).toFixed(6))};
 const svgW=(w,h,label,body)=>`<svg class="viz" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(label)}">${body}</svg>`;
 const axisX=(X,top,bot,tk,f)=>tk.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${bot}" class="${t===0?"v-base":"v-grid"}"/>${T(X(t),bot+18,f(t),"middle","v-mut",12)}`).join("");
@@ -70,6 +71,25 @@ const CH={
       if(i%every===0||i===n-1)g+=T(x+w/2,B+18,r.label,"middle","v-mut",12);
       if(r.show)g+=T(x+w/2,Y(r.v)-6,fmt(r.v,c.f),"middle","",12)});
     return svgW(W,B+28,c.title,g)},
+  /* one dot per item on two log or linear axes, an optional fitted line, highlighted dots labelled on wide screens */
+  scatter(c,W){const nar=W<460,L=nar?44:58,R=W-10,T0=26,B=nar?290:380,sx=c.x,sy=c.y,
+      tr=(a,v)=>a.log?Math.log10(v):v,X=v=>L+(tr(sx,v)-tr(sx,sx.min))/(tr(sx,sx.max)-tr(sx,sx.min))*(R-L),Y=v=>B-(tr(sy,v)-tr(sy,sy.min))/(tr(sy,sy.max)-tr(sy,sy.min))*(B-T0);
+    let g="";
+    sy.ticks.forEach(t=>g+=`<line x1="${L}" x2="${R}" y1="${Y(t)}" y2="${Y(t)}" class="v-grid"/>${T(L-8,Y(t)+4,fmt(t,sy.f),"end","v-mut",12)}`);
+    sx.ticks.forEach(t=>g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T0}" y2="${B}" class="v-grid"/>${T(X(t),B+18,fmt(t,sx.f),"middle","v-mut",12)}`);
+    g+=T(L-8,T0-12,sy.label,"start","v-mut",12)+T(R,B+38,sx.label,"end","v-mut",12);
+    if(c.fit){const f=x=>Math.pow(10,c.fit.a+c.fit.b*Math.log10(x)),x0=sx.min*1.25,x1=Math.min(sx.max,Math.pow(10,(Math.log10(sy.max)-c.fit.a)/c.fit.b));
+      g+=`<line x1="${X(x0)}" y1="${Y(f(x0))}" x2="${X(x1)}" y2="${Y(f(x1))}" class="v-mean"/>`}
+    c.pts.forEach(p=>g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.hot?5:3.5}"${mk(p.tip,p.hot?"v-pos":"dp-dot")}/>`);
+    /* labels sit left of their dot; a label that would collide moves up, with a short leader back to its dot */
+    if(!nar){const placed=[];
+      c.pts.filter(p=>p.hot&&p.label).map(p=>({p,x:X(p.x),y:Y(p.y),w:p.label.length*6.3})).sort((a,b)=>b.y-a.y).forEach(h=>{
+        const end=h.x-9-h.w>L+4,lx=end?h.x-9:h.x+9,b0=end?lx-h.w:lx,b1=end?lx:lx+h.w;let ly=h.y+4,mv=1;
+        while(mv){mv=0;for(const q of placed)if(b0<q.b1&&q.b0<b1&&Math.abs(ly-q.y)<14){ly=q.y-14;mv=1}}
+        placed.push({y:ly,b0,b1});
+        if(ly<h.y-6)g+=`<line x1="${end?lx+3:lx-3}" y1="${ly-4}" x2="${h.x+(end?-4:4)}" y2="${h.y-4}" class="dp-lead"/>`;
+        g+=T(lx,ly,h.p.label,end?"end":"start","",12)})}
+    return key([[c.fit?c.fit.label:"","dp-dash"],[c.hotLabel,"v-pos"]].filter(k=>k[0]))+svgW(W,B+46,c.title,g)},
   /* one 100% bar split into a few parts, labels under it */
   share(c,W){const X=v=>v/100*W,bh=34;let acc=0,g="",lab="";
     c.segs.forEach((s,i)=>{const x0=X(acc),x1=X(acc+s.v);g+=`<rect x="${x0}" y="0" width="${Math.max(1,x1-x0-(i<c.segs.length-1?2:0))}" height="${bh}"${mk(s.tip,s.cls)}/>`;acc+=s.v});

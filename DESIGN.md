@@ -142,7 +142,8 @@ Minimum text size 12px. Curly apostrophes and quotes. Measure: body ≤ 62ch, ai
 | List card | `workBlock()` → `.work` | Research and Design lists: title, context line, line, optional image. |
 | Data page | `DataPage.mount()` → `.case.dp` | JSON-driven page: case opening (title, context line, Aim, Key finding, meta, lede), then one-word sections of parts. |
 | Side-project card | `.fun-c` + `FUNART[art]` | Line drawing (ink + one earth accent), title, context line, one line, open button pinned to the foot. |
-| Fact row | `.hi-facts` | Home: Education · Now · Next. |
+| Fact row | `.hi-facts` | Home: Education · Now (two columns; Next removed 28 Dec). |
+| Home quote | `QUOTES`, `quoteHTML()`, `.hi-q` | Under the fact row: one quote in display 300 with its attribution. Floats in once (.9s). With two or more quotes they take turns every 12 s, pausing on hover or focus, with a Pause button. |
 | Path diagram | `PROFILE.path` | Static process line on Profile; last box dashed. |
 | Photo rows | `PHOTO_ROWS` | Justified, uncropped, one lightbox. |
 | Slide-over sheet | `.sheet` | Right panel, 640px max, slides 24px. |
@@ -246,7 +247,7 @@ Peter's rules, from his own edits: plain facts; no slogan bold leads, no advice 
 | Personality, resilience, and life satisfaction | Research, Home 3rd | Mixed methods, n = 52 + interview; resilience results held back until the scoring is re-checked |
 | Career within spirituality and religion | Research | One participant |
 | Wayfarer | Design list (alias) | Opens inside the Technology page |
-| Side Projects | `#fun` | What sells a game on Steam (`#sells`), Game Psychology (`#indie`), Heuristic evaluation for games (`#heuristics`), Thrive (`/thrive/`), Stone journal (`#stone`), Game soundtrack |
+| Side Projects | `#fun` | What sells a game on Steam (`#sells`), Game Psychology (`#indie`), What 75 Game Awards trailers did on YouTube (`#tga`), Heuristic evaluation for games (`#heuristics`), Thrive (`/thrive/`), Stone journal (`#stone`), Game soundtrack |
 | Profile, Résumé, Contact | | Chorvivo appears here only (confidential) |
 
 **Retired** (don't bring back without Peter asking)
